@@ -1,8 +1,10 @@
+no search · from the paste only
+
 🔗 🗂️ INDIVIDUAL-FILE-HEADER-SPEC.md
-https://source-sepia-alpha.vercel.app/BUILDER/REF/INDIVIDUAL-FILE-HEADER-SPEC.md
+BUILDER/REF/INDIVIDUAL-FILE-HEADER-SPEC.md
 
 🔗 REVisions. Load both, see the full picture.
-https://source-sepia-alpha.vercel.app/BUILDER/REF/REV-INDIVIDUAL-FILE-HEADER.md
+BUILDER/REF/REV-INDIVIDUAL-FILE-HEADER.md
 
 🗂️ INDIVIDUAL-FILE-HEADER-SPEC — Clean Rebuild
 Date: 2026-07-04 · Status: Active. Previous versions are fossils.

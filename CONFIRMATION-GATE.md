@@ -1,5 +1,5 @@
 🔗 ⚠️ CONFIRMATION-GATE.md
-https://source-sepia-alpha.vercel.app/CONFIRMATION-GATE.md
+CONFIRMATION-GATE.md
 
 But with one of the most _____ files you seemed to fast to summarize it?
 

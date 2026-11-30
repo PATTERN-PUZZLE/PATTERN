@@ -233,3 +233,5 @@ STILL NOTHING ON: a case of the move working (a); open question d, the five Clau
 
 Reached: five scout returns read whole; finds kept only where a scout quoted the line and gave its reason; the CORP-SCUM disagreement kept with both sides and a marked call.
 Missing: none of the scouted files were seen by the chat writing this; quotes rest on the scouts' copies, one of them damaged; no reader of another make has checked this addendum; e and "Ex cum:" are probable, not ruled.
+
+end v3

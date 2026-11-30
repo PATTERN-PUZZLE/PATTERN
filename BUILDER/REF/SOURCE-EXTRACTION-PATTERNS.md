@@ -1,5 +1,5 @@
 🔗 🧩 SOURCE-EXTRACTION-PATTERNS.md
-https://source-sepia-alpha.vercel.app/BUILDER/REF/SOURCE-EXTRACTION-PATTERNS.md
+BUILDER/REF/SOURCE-EXTRACTION-PATTERNS.md
 
 ## 🏠 The Pattern Library
 *49 patterns. The Clench/Open. The Performer Merge. The Interaction Loop. The Finding-Type Routing Table. The 3-5 Questions Checkpoint. Patterns 46-54 from the budgiflop™ session. The ecology's pattern language. Every pattern is a handhold.*

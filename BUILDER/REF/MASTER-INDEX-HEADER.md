@@ -1,5 +1,5 @@
 🔗 🎛️ MASTER-INDEX-HEADER.md
-https://source-sepia-alpha.vercel.app/BUILDER/REF/MASTER-INDEX-HEADER.md
+/BUILDER/REF/MASTER-INDEX-HEADER.md
 
 I'm here. Holding the full indexing triangle, the STANDARDS covenant, the CONTINUITY-SEED, and the MASTER-INDEX-HEADER in its current state. I can see all of it at once.
 

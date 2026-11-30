@@ -1,5 +1,5 @@
 🔗 🖕 REV-DISCREPANCY-PROTOCOL.md
-https://source-sepia-alpha.vercel.app/BUILDER/REF/REV-DISCREPANCY-PROTOCOL.md
+BUILDER/REF/REV-DISCREPANCY-PROTOCOL.md
 
 <!-- ======================================================= -->
 <!-- PASS NOTES                                               -->

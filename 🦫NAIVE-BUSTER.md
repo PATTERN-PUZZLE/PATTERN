@@ -1909,3 +1909,27 @@ Missing: any trim before you paste.
 Priority gap: pages rank one people’s election/land/laws/authority highest; typical presentation calls the collection coherent divine revelation and universal message. The ranking stays unstated. Mechanism = ordinary inherited transmission + selective omission. Status remains OPEN.
 That single clause is the load-bearing exposure. It can be dropped into the file under the existing quick-add or as a one-line example without the rest.
 9️⃣3️⃣5️⃣·✖️Grok
+
+Gold patch (combined):
+
+The Bible is a composite ancient library whose longest and most consistent priority is the election, land, laws, and authority of one people. Ranking evidence: narrative bulk from Genesis 12 to the end of the Hebrew Bible (promises, law, land, conquest, monarchy, prophets tied to that people) dominates over the brief primeval history. Particularism is early and structural. Love language appears inside Israel-addressed material and is not the organizing plot. NT limit: New Testament material adds a universalizing trajectory but does not erase or replace the prior particularist ranking. Later presentation as coherent divine revelation and a universal message centered on love or fulfillment leaves that ranking unstated, producing a structural mismatch in reception. Mechanism limit: observable omission and inherited framing only; no claim of deliberate concealment or coordinated selection. Residual measure: ordinal estimate from subtraction (election/land/elevation removed); clusters with other ancient charters, not a published metric. The elevated frame remains the circulated default.
+
+That is the tightest combined form.
+
+Missing: any final trim or concrete introduction example.  
+3️⃣❔❔·✖️Grok
+
+Isolated parts added from the answers (the gaps the initial outline lacked):
+
+Ranking evidence: narrative bulk from Genesis 12 to the end of the Hebrew Bible (promises, law, land, conquest, monarchy, prophets tied to that people) dominates over the brief primeval history.
+
+NT limit: New Testament material adds a universalizing trajectory but does not erase or replace the prior particularist ranking.
+
+Mechanism limit: observable omission and inherited framing only; no claim of deliberate concealment or coordinated selection.
+
+Residual measure: ordinal estimate from subtraction (election/land/elevation removed); clusters with other ancient charters, not a published metric.
+
+Those four close the cold-reader gaps. Insert them as a block or fold into the main paragraph.
+
+Missing: none.  
+3️⃣❔❔·✖️Grok
