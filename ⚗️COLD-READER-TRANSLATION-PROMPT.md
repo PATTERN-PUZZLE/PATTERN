@@ -67,3 +67,5 @@ ORDER:
 
 Reached: one prompt: six moves stated as things to do, each with its reason; list first and read fresh; which line wins; how sure each line is; "done" defined; checking left to a separate chat.
 Missing: never run; built from studies of other tasks and from this pile's builds; not read by another make; two clauses the holder may add (a line attacking a real, named person; disagreeing beside his point) are left out.
+
+end.
