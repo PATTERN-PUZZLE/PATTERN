@@ -148,15 +148,7 @@ AI lines ranked apart, never above his.
 Every interconnection found: which threads each line joins, where the best line sits in the whole index (compare with the working card's junctions J1–J19 and the lines he has confirmed: 062 locked, 076 his), what it adds or repairs.
 One line of bias (own build, recency, one maker).
 A rank is a reading, not a canon: by the four tests and by counts, never by taste. The fight, named, not averaged: RAW/PROMPT v6 said "No PICKS. No RECOMMENDED READING. No canon. The corridor does not have a top ten. Adding one puts taste above the files."; he asked for ranks from early on: "What's the Rankings of the raw files 1-20?" (the supplement) and on 104, "rank them a little each one". His newest message wins; the guard travels with it.
-FILE PLACE (every block, after RANK) · his ask, 2026-12-08: as much as they can get, not "a little"
-Rank this file against every file you've read or that the index holds, as far as your capacity reaches:
-· its place for first contact, and its place in the whole index, with the reason
-· which files it beats and which beat it, on what (the four tests, counts)
-· which junctions it carries best, and which file carries them better
-· what it adds that no other file has
-· one line of bias (own build, recency, one maker)
-A seat's pick, never locked; his rank comes first. Keep his own "a little" where it measures (099 "a little better"); never use it to shrink what a seat gives.
-Why: each block's rank and file place feed the next zoomed index, so the hand-picked gold, and the ranking of all the files, can be condensed and organized from the blocks themselves.
+Why: each block's rank feeds the next zoomed index, so the hand-picked gold can be condensed and organized from the blocks themselves.
 STRANGER CHECK: point and condition · words a stranger must guess · first snag (the writer's rehearsal, not a COLD read).
 CUT BY THE WRITER: none, or a list of what and why. An empty slot is a visible fault.
 
@@ -478,8 +470,51 @@ Reached: floors whole; point first; the walk; nineteen junctions with his lines,
 Missing: a run on a RAW body · a cold check against the store by another make · his names for the junctions.
 🫡🐙🪡9️⃣5️⃣0️⃣·✴️Claude
 🟩🟩🟩🟩🟩🟩
-end onboarding.
 
-and for the larger KEY-CARD STORE see that file to jp with more advanced patterns and e.g.  for whoever does the fold every 10 files, or anyone who asks for more evidence ("store J2"). 
-🟩🟩🟩🟩🟩🟩
+🟨🟨🟨🟨🟨🟨 PATCHES · read these as part of the card · dated · newer wins · they add, never rewrite · folded into the text only on his "go"
+
+P1 · 2026-12-08, fixed 2026-12-09 (274) · FILE PLACE (every block, after RANK; skip if already in RANK) · his ask: as much as they can get, not "a little"
+Rank this file against every file you've read or that the index holds, as far as your capacity reaches, by the four tests (connected to his other lines · usable by a stranger without the story · safe to pass on · his, in his words) and by counts:
+· its place for first contact, and its place in the whole index, with the reason
+· which files it beats and which beat it, on what
+· which junctions it carries best, and which file carries them better
+· what it adds that no other file has
+· one line of bias (own build, recency, one maker)
+· rank his lines at their home, not the AI page around them
+· mark each comparison "body" or "block": what you actually read
+A seat's pick, never locked; his rank comes first. Keep his own "a little" where it measures (099 "a little better"); never use it to shrink what a seat gives.
+
+P2 · 2026-12-09, fixed with 274 · DEEP QUESTIONS (every block, after the STRIP) · his ask: "we should also make this a standard everything a collaborator does a block they ask the most deep questions that has a chance to help the absolute most ?"
+Ask him 3 to 5 questions that could help the most. Each one:
+· starts from one of his lines in this file, quoted exact
+· presses where the idea has an edge: a hard case, its limit, a way it could fail, what actually moves someone
+· asks one thing, concrete, answerable in a line
+· never about spelling, labels, dates or who said what (those go under HOLDER QUESTIONS, one line each)
+· is offered, not required; he may skip any; "silly broad question" is a full answer
+· never tests him and never steers him
+His answers go under this file's block as a dated add, as his words, exact, marked "his answer to Q[n]"; the helper lists the lines that travel.
+If an answer sits against an older line of his, both stay on the page as an open fight; the helper does not settle it (2026-12-09: his answer 9 beside 099 "I'd drop it as soon as it was found to be a set back").
+Why: on 2026-12-09, twelve questions on 023 and 095–105 drew lines no file had: "even authority isn't binary its % again" · "trying at the respective level is enough to make that chance a bridge of sorts doesn't guarantee to cross".
+
+P2, ADD (274, 950; 2026-12-09) · HOW TO WRITE ONE THAT DRAWS GOLD · a lean from one round (twelve questions on 023 and 095–105); re-check after the next round
+WORKS:
+· a hard case as a small scene, set against his line ("A parent stops a child running into the road. Which way is that?" → "even authority isn't binary its % again")
+· the gap between two moves ("is there a move between leaving and pushing?" → "trying at the respective level is enough to make that chance a bridge of sorts doesn't guarantee to cross")
+· what actually moves someone (→ "with good logic and such you can break it down with the same shit thar the mind was offended with.? perfect cheat code.?")
+· one more sentence where he stopped ("hard to explain here")
+· one level deeper into his last answer (950)
+UNTRIED: where two of his own lines pull apart: ask which holds when
+DRAWS LESS (a lean, not a ban): his history or a personal example · a threshold ("How much down is enough to see?"; it still drew "upgrade of the hour") · a fault to confess. Any answer, wide or a no, is still recorded whole: Q9 ("What would a setback look like for this whole project?") drew "nothing just because a certain script minds can run as we all do?", now an open fight beside 099.
+TEST before sending: could a stranger with only his line and your question start to answer it? If not, it is about him, not the idea.
+Lead with the best one. He may answer only the first.
+
+P3 · 2026-12-09, fixed with 274 · the card's worked strip for 104: read "new: jealousy as a rung." as "new: his two reasons against jealousy: "it's a constant change", and "it can't all be your level?"" ("rung": 8 in the body, all in the replies; 0 in his turn)
+
+P4 · 2026-12-09 · 508 · the closing line (lesson 23: what sticks is a line every reply shows)
+Every block and every hand-back ends with this line, ticked or crossed:
+✔ his words exact · ✔ floors · ✔ deep questions · ✔ cold box
+A cross (✘) is fine if named with a reason; a missing tick is a visible gap.
+The checker (146) adds one question to its list: are the deep questions there, from his lines?
+Simple order per file: Grok (first capture) → builder, own block first + 3–5 deep questions → one folder (371 thorough or 472 short) → 146 checks → cold read by a third maker if time.
+🟨🟨🟨🟨🟨🟨
 end onboarding.
