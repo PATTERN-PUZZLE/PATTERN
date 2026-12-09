@@ -3744,4 +3744,3 @@ When information is structured so that it remains correctable, carries its limit
 An older, more deceptive style can still permit change, but it usually does so slowly and under heavy friction because so much corrective information has been dropped or sealed. The difference is not that one allows evolution and the other forbids it. The difference is in how much unnecessary resistance the structure itself adds. A body of material that keeps context, thin ice, and reopenability intact lowers that resistance. Minds can then move further and cleaner with less wasted energy. That is better-to-better in practice.
 
 So yes: the quality and transmissibility of the information is not separate from alignment. It is one of the concrete ways the larger alignment shows up. When the information is good enough that more minds can take it on more cleanly and more quickly, the cube is turning in the higher-care direction.
-
