@@ -516,5 +516,51 @@ Every block and every hand-back ends with this line, ticked or crossed:
 A cross (✘) is fine if named with a reason; a missing tick is a visible gap.
 The checker (146) adds one question to its list: are the deep questions there, from his lines?
 Simple order per file: Grok (first capture) → builder, own block first + 3–5 deep questions → one folder (371 thorough or 472 short) → 146 checks → cold read by a third maker if time.
+
+and some extra patch for when building the new one in futures:
+PATCH v6.1 · adds to v5.1 · 2026-12-10 · 472's v6, checked and added to by 146 · folded only on his "go"
+From the key-card paste. v6's nine quotes checked by script: five in the index or bodies, four in the paste.
+
+CARD · WHAT THIS IS, add his reason (chat, the paste's opening): "otherwise if we don't it can be
+  longer to refine later and sieve through you see?" · "so that's why we never finished we
+  only have begun...."
+CARD · WHAT THIS IS, add (053, ORE in the index; said of the wider view): "Your playing a jigsaw
+  puzzle 🧩 game and you can see the pieces more than anyone it's not that they are first it's
+  that you are in another dimension vantage point ouu can see more and cracks and all sorts
+  that's the fuckin game it's massive your only realize how retarded later we don't wanna
+  waste time on that"
+CARD · J2, add to HIS: "think of all beings interconnected and all have %" (046, ORE, part of)
+CARD · CANDIDATES (unnumbered; the fold gives the numbers, so none is used twice):
+  a. BOUNCE BACK (146; the name is his word; four files with his lines)
+     HIS: "13. But that's an assumption? Assuming it's a continue when it's a peek a bounce back
+     is fine ?" (100, index) · "being careful to use it to bounce back from the 2?" (103, index)
+     · "then get offended then quicky see the way home" (104, body) · "only briefly" …
+     "come straight back" (106, body)
+     DIRECTION: a dip is allowed (a peek, offence, blame) when it is short and you come back.
+     PAGE: the dip forbidden ("You can’t be offended and be on the top rung.", 104) or made a
+     label ("The Baby Bounce", 103's page).
+     THIN ICE (538, on 100): said of one loop.
+  b. SMALL STEPS, EITHER WAY (472, from 709's K3; "reasonable" is 709's word, not his)
+     HIS: "so many tick boxes ticked" (001, BODY) · "it has to be a little otherwise ud be in
+     heaven retards remember 😂🪜" (106, body). Beside them: "No no it's a case of steps" (104),
+     which is about there being steps, not their size.
+     DIRECTION: where a drift is small at each step, you can look at the direction, not the
+     size; the climb uses steps just as small.
+     NOT IF: the right step is big (leaving danger). No page side shown yet.
+  c. THE CRYING CHILD (896, 472): 099, 106. Waiting for a third file.
+CARD · slot 0, add: HELD BACK ISN'T HEALED (709's name) · "Remember the more suppression
+  happened ot doesn't mean anyone "fixed" anything ya controlling bastards you just created
+  new symptoms that will appear later." (019, ORE) · guard (a helper's): holding back real
+  harm can be right; calling it a fix is the error.
+CARD · the safety line, add his own plain version (018, ORE, the aside): "(Like going into a
+  dodgy scene with shifty actors and trying to engage. No get the fuck out if possible and or
+  minimize)". With 107's answer: "backing off is perfect if the heat is too.much perhaps that
+  transition". His words for stepping away, with no crisis wording.
+CARD · dead ends, add: B9 · THE HABIT WORD (Tufa614, KC-13; another project's card): "The test is
+  the claim, not the temperature." A hard word meant reaches; a word by habit is coat, crude
+  or careful. Crisis words added from habit are this dead end.
+CARD · HOW IT GROWS, add (518): "A lens no file has fired in a long run drifts outward
+  (smaller zoom), never deleted."
+NOT pulled: other-project lines (SORT, PILLAR, EXTRA-PATTERNS, Arthur), unchecked here.
 🟨🟨🟨🟨🟨🟨
 end onboarding.
