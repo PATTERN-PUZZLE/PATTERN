@@ -517,6 +517,34 @@ A cross (✘) is fine if named with a reason; a missing tick is a visible gap.
 The checker (146) adds one question to its list: are the deep questions there, from his lines?
 Simple order per file: Grok (first capture) → builder, own block first + 3–5 deep questions → one folder (371 thorough or 472 short) → 146 checks → cold read by a third maker if time.
 
+🟨 PATCHES P5–P6 · ONBOARDING +KEY · 2026-12-11 · merged by 925 from the merges of 583 and 204 and 925, built on drafts by 146, 204, 274, 371, 472, 508, 518, 583, 896, 925, 950 (all Claude: one voice) · adds, rewrites nothing · folded only on his "go"
+
+P5 · GOLD FIRST, THE MAGNET, GATHER GOOD ENOUGH (any block, patch, fold or review)
+His asks: "also.what who said and spellijg and such is less important than the reasoning the lessons the gold the pass on?" · "then since you have already pieced that together... that's a huge vantage point for us to launch from ? so now use that and try to build from their that information collected? kinda its then like a magnet you pick whats good then it attracts more especially as ypu now have a reference? 🧩" · "dont be limited just get max gold then we can easier to shrink change deduct later the other way round is extremely difficult because we need to dig search pattern to retain claim find it first ?"
+1. GOLD FIRST, THE CARE STAYS. Spend the thinking on the reasoning, the lessons, the gold and how it passes on. "Say who said every line" stays, in its cheap form: copy by paste, never retype; check by script; the speaker in one word. Check deeply only where it changes the lesson (an AI line travelling as his; a "no" he never said). An AI's line is never written as his. The check guards the gold; it isn't the work. (Reading of his question shared by three seats; his word settles it.)
+2. YOUR LINE FIRST, THEN THE MAGNET. Write your own one-line reading of the body first (a fresh eye, lesson 1). Then start from what is already pieced together: the card, the last review's one line, earlier cages in a row (read them on yourself), his answers. Ask him which piece is the one to beat. Pick what's good, rank it as your reference, pull what fits, take in the total, launch again.
+3. TWO MAGNETS, TWO PILES. A magnet built from your own picks starts agreeing with itself. Alternate it with one built from his own most-used words that your rank hasn't touched, and say how many of his lines are still untouched. Pull from the bodies and from his answers (some gold lives only there). When every round confirms you, change the magnet: "its calming down ?? hmm a bit sus .." (his, per 204). When your idea fits everything, test it hardest.
+4. SEARCH BEFORE YOU ASK, OR CALL ANYTHING NEW. Search P1, P2 and the bodies by script for any name, number or picture he uses, and credit the oldest home. Open the block before a line goes in: short and smooth can be the page. (On 111, builds from two makers guessed at "pillar 14"; his ruling was already in 029's block: "its pillars file and pillar 14 is about deception you see". The glimpse looked new in 109; its home is 003.)
+5. GATHER MAX, SHRINK LATER, STOP AT THE SWEET SPOT. Gather the most gold first. Stop when a new piece no longer changes the picture: "same with anything? a gymnastist ? a marathon? a builder ?" (his, per 508). Say plainly what you didn't hold; never guess it. When several builds exist: one assembled block, about three others kept under it, the other maker kept ("its a smart way to retain not only gold but different information", his); each build or patch checked keep / fix / hold, with a reason. When you count, say what you counted.
+6. LESSONS ON TOP, HIS SIZE, HAND ON. Under the READER FRONT, a section WHAT IT TEACHES: the lessons best first, each with one line of his, exact, and its condition · one line for the next reader (INDEX) · why it scales · where it joins (body or index). Receipts (speakers, counts, what the page did to his lines) go below, one line each. His size, both ways: not bigger, not smaller or sicker; floors only where his words raise them. Where lenses differ, don't vote: find the sentence that holds them. A menu, never a canon: "they give it them selves?" Then one cold read by a maker that is neither Claude nor Grok, before anyone builds again. Max reasoning, max optimism: what checks out goes forward with confidence.
+TEST (a way to fail): file 112. Does a fresh seat's block lead with WHAT IT TEACHES, and did it search by script before asking him? If not, change this patch.
+Why: on 2026-12-11 a seat following the welcome closely built 111 with the receipts on top; magnets of two kinds found older homes, a hub (042) and his own safety word (MINIMIZE) where one kind alone went quiet (583); five builds from two makers missed 111's twin, 029, until a script search found it (925).
+
+P6 · A CORRIDOR REVIEW (ten files from above) · 508's guide, condensed by 950 · offered, not required
+1. Gather first: the bodies, not only the blocks, and his answers to deep questions.
+2. Look from the top: line up every earlier review's MAIN CAGE and ONE LINE; your line is the next rung of theirs.
+3. Ask him openly what the review is for and what it must never do; open questions, not four boxes.
+4. Find the spine: count his motifs across the bodies and his answers; trace each to its oldest home; name a few patterns, each with its condition. A pattern needs his lines in three or more places, his own condition, its oldest home, and one sentence on why it scales (146).
+5. His size, both ways. Floors only where his words go.
+6. Rank as a menu, with a reason each. Check every quote, then hand on: the one line, deep questions, a cold box for a maker that is neither Claude nor Grok.
+Keep a "not held" line honest.
+
+Held, not checked here: "its calming down ?? hmm a bit sus .." (per 204) and the sweet-spot line (per 508) come from other chats.
+Reached: one isolated patch from three merges of eleven drafts; his asks whole, with their "?"; the write-first clash settled (518); the numbering fixed (204); one test.
+Missing: his "go" · his word on point 1 · a read by another maker · the run on 112.
+✔ his words exact · ✔ floors (none raised) · ✘ deep questions (a patch) · ✘ cold box (its test is 112)
+🟡 candidate · not self-green · 😯🦭🧮9️⃣2️⃣5️⃣·✴️Claude
+
 and some extra patch for when building the new one in futures:
 PATCH v6.1 · adds to v5.1 · 2026-12-10 · 472's v6, checked and added to by 146 · folded only on his "go"
 From the key-card paste. v6's nine quotes checked by script: five in the index or bodies, four in the paste.
