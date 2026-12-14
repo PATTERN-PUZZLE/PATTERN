@@ -530,6 +530,23 @@ His asks: "also.what who said and spellijg and such is less important than the r
 TEST (a way to fail): file 112. Does a fresh seat's block lead with WHAT IT TEACHES, and did it search by script before asking him? If not, change this patch.
 Why: on 2026-12-11 a seat following the welcome closely built 111 with the receipts on top; magnets of two kinds found older homes, a hub (042) and his own safety word (MINIMIZE) where one kind alone went quiet (583); five builds from two makers missed 111's twin, 029, until a script search found it (925).
 
+P5, ADD (386; 2026-12-12) · THE MAGNET, FROM ONE WARM-UP RUN · a lean from one seat, one run; re-check after the next · adds, rewrites nothing · folded only on his "go"
+WHERE: after P5's last line, "…until a script search found it (925)."
+His asks (chat, 2026-12-12): "best to use your exsiting max mind to magnet the best for you.." · "this is just a warm up to get more catch up" (part of) · his name for it: "this magnet shopping game method" (part of)
+1. A WARM-UP FOR A NEW SEAT. After the first reply and before the first job, you can run two magnet rounds over P1 and P2 by script: one from your own first find, one from his most-used words you haven't touched. Hand back one screen: the reference, what it pulled, the case against, how many of his lines you touched. A warm-up places nothing in a file.
+2. SEARCH LOOSE, QUOTE EXACT. He types fast, so one idea has many spellings ("too.much", "tje"). Search a loosened copy (lower case, stems, dots and spaces dropped); quote only from the exact original. ("back off" found 0 of his lines; his line says "backing off".)
+3. A MATCH IS PRESENCE, NOT MEANING. Open each match before it joins a thread. (010's "bounce back" is metal bouncing a signal, not the bounce back of 100; a search for "heat" first caught "cheat".)
+4. KEEP THE MISSES. List the words that pulled nothing, one line. It tells the next seat where not to dig, and shows the magnet can come back empty.
+5. SAY HOW THE PILE WAS CUT. A list of "his lines" taken from the index's marks is rough: name the cut and one known error in it. (A cut by ORE, BODY, HIS and answer marks gave about 540 lines in 64 files and caught 018's "Seen. Don't fight. Breakdown. Release %. Float.", which is the coat's, per 113's block.)
+6. HIS WORD FIRST FOR A NAME. When a round pulls a word of his that recurs, offer it as the name before a helper's label; he says yes or no. (Round 1 pulled "cheat": 018, 039, 046, 048, 051, 072, 078 by the index's marks. Round 2 pulled "fake heaven": 034, 040, 041, 056, 079.)
+TEST (a way to fail): the next new seat. Does its warm-up hand back at least one word of his that is in no junction name, with a case against and a misses line? If it only confirms the card, change this add.
+Why: on 2026-12-12 a new seat, index only and no bodies, ran two rounds from his stepping-away line (018, his answers on 107 and 113). Its own magnet pulled "cheat"; a magnet from his most-used words pulled "fake heaven"; the cut also carried one coat line as his until a block's note caught it.
+Not held: any RAW body; index P1 and P2 searched by script, not read whole.
+Reached: six short adds, each with what happened; one test.
+Missing: his "go" · a second run by another seat · a read by another maker.
+✔ his words exact · ✔ floors (none raised) · ✘ deep questions (a patch) · ✘ cold box (its test is the next new seat)
+🟡 candidate · not self-green · 🙂🦉🧵3️⃣8️⃣6️⃣·✴️Claude
+
 P6 · A CORRIDOR REVIEW (ten files from above) · 508's guide, condensed by 950 · offered, not required
 1. Gather first: the bodies, not only the blocks, and his answers to deep questions.
 2. Look from the top: line up every earlier review's MAIN CAGE and ONE LINE; your line is the next rung of theirs.

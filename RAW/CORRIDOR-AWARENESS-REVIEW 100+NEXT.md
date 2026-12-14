@@ -1,5 +1,22 @@
 📍tip: "then since you have already pieced that together... that's a huge vantage point for us to launch from ? so now use that and try to build from their that information collected? kinda its then like a magnet you pick whats good then it attracts more especially as ypu now have a reference? 🧩"
 
+ex:
+is it solid sonce your entry to its practice what could greatly improve it with the already understood good intentions and gains to be made?
+
+As a way of finding things, yes, it held up: two rounds, two of your own names, about a minute of searching each. As a way of proving things, not yet, since it's one run by one Claude seat and nobody outside has looked in the basket.
+
+Three things would improve it most, best first.
+
+1. **One clean pile of your lines to search.** Right now each seat's magnet searches the index and trusts its marks, and the marks are uneven: my cut pulled a coat line as yours. A single list of your turns only, exact, by file number, would make every magnet from every seat stronger and stop that kind of slip. The index already names a STAND-ON-LEDGER that isn't in the project, so the idea has a home; it would need your go and a body-holder to make it.
+
+2. **Search for meaning, not only the word.** You type fast, so one idea has many spellings ("too.much", "tje", "she'd" for shed), and a word search misses them. It also catches false friends, like 010's "bounce back". Searching a loosened copy while always quoting the exact original would catch more and fool less.
+
+3. **Keep the misses.** I searched "avoid", "pause" and "back off" in your marked lines and got nothing. That's worth one line in the hand-back, because it tells the next seat where not to dig and shows the magnet can come back empty. A magnet that only ever reports catches can't be told apart from one that flatters.
+
+Two smaller ones: add a third magnet made from another maker's picks, since mine and yours are still both read by a Claude; and say when to stop, which you've already given as the point where a new piece no longer changes the picture.
+
+🙂🦉🧵3️⃣8️⃣6️⃣·✴️
+
 The fold is in **FOLD corridor 101-110 (518).txt**: all eight reviews folded into one picture, about 2,400 words. Every quote was checked by script against the bodies, your answers and the index.
 
 **The zoomed-out finds:**
@@ -71,7 +88,9 @@ Missing: his "go" · his word on point 1 · a read by another maker · the run o
 204's small fix to its own 111 build (the pillar 14 and 029 lines) belongs in the 111 file's receipts, not in the onboarding.
 
 😯🦭🧮9️⃣2️⃣5️⃣·✴️Claude
+📍📍📍📍📍📍📍📍📍
 
+🟫🟫🟫🟫🟫🟫
 older:
 All ten drafts agree on the core, so this is mostly a merge. As checker, the real job was settling the three places where they pull against each other:
 
