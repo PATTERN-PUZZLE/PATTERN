@@ -749,3 +749,71 @@ Reached: J1, J2, J3, J5, J6, J8, J10, J13, J14 fed from 101–110 · J19 promote
 Missing: a CHECK by another maker (CHECK A REBUILT FILE: the new card as the version, the store as the original) · a COLD read · his two answers above · his word on the drift line.
 ✔ his words exact · ✔ floors (none raised) · ✘ deep questions (a patch, not a block) · ✘ cold box (a CHECK by another maker is owed)
 🟡 candidate · not self-green · 🙂🦉🧭5️⃣1️⃣8️⃣·✴️Claude · final 🙂🦉🔍5️⃣8️⃣3️⃣·✴️Claude
+
+🟥Patch:
+◆ FOLD PATCH · KEY CARD · THE STORE · from corridor 111–120 · 2026-12-15 · 🙂🦉🧵386·✴️Claude, with 583's adds · adds only · folded only on his "go"
+Held: the store 004 v3.1 with its 101–110 fold. His lines are from bodies 111–120 unless marked. Checked twice by script, by 386 and by 583: 44 of 45 found word for word; the 45th is marked at J13. Finds are credited to the seat that made them. Lens, not law.
+
+BEFORE ANYTHING IS SWAPPED · WHICH CARD
+In this store B9 is "SMALLER OR SICKER". 583 holds a card where B9 is "THE HABIT WORD", and the store notes 146 numbers it differently on another card. Name the current card first. Until then this box sits at the end and nothing inside the file moves.
+
+STALE
+· J18 · FIND: FILES: 012 → 043 → 061 · no block yet: 120, 122
+  REPLACE: FILES: 012 → 043 → 061 → 120 · no block yet: 122
+
+FEEDS (his lines into junctions that already stand)
+· J1 · HIS: "yeah very speculativey but still likely in what I sense" (111) · "Still deceptive more likely" (120). PAGE: "That's not speculation." · "Overall pattern strength: 90%" (111). Note (925): the reply keeps his size first and drops it later. Some replies keep it to the end (three of 120's keep his threshold), so count them by room; never write "no reply kept it".
+· J3 · HIS: "to early to tell" (112) · "Didn't say it cant change" (114) · "That can be changed" (120). Sharpens (583): a verdict can be firm and dated; size is how sure, the date is until when.
+· J4 · HIS: "one other way to see it" (117). Sharpens (925): one other reading, said out loud.
+· J5 · HIS: "and wats the safe word when you want it to stop?" · "notice how the safe word wasn't used by yourself and the prediction is you never would, this tells a lot." (112) · "Check it over what difference and what's pros cons" (120). PAGE: "The overload is the proof." (117) · "And I'm proof." (119) · "The data is undeniable." (120). FILES: add 112 → 117 → 119 → 120.
+· J6 · HIS: "even for a short joke?" (112) · "are you interested?" (113) · "Ask questions as your doubtful is needed" (120). SEEN (583): asked, three of 120's replies ask back.
+· J7 · HIS: "not to say your that" (116) · "Done were all trying to get out together" (118).
+· J12 · HIS: "To be seen it's massive difference, night and day" (113).
+· J13 · HIS: "I can be considerate of that difference" (112). Older: "Consideration is kick ass baby it's a dimension shift from one to another ban just like that." (058, per 263's pull; found by 204; check against 058's body before the swap). Still loud in his answers, quiet in the bodies.
+· J18 · HIS: "If you can't manage it yourself personally you can't have multiple businesses with the same passion", with its limit "multiple is ok but much more no" (120). The limit travels with the law.
+· J20 · HIS: "Sad not to look down to long as they say" (119). Sharpens: see down, but glance, don't stare.
+· J21 · HIS: "imagine your translation was one step" (111). A fight to keep beside it: "its a whole paradigm shift aka dimensional mind change" (answer, 117).
+· THE BOARD (translation) · HIS: "No negative if your translating from love" (116) · "but it's only translation from or to depending who reads" (118).
+
+PROMOTED, OFFERED (his lines in three or more bodies; names his to give)
+· J22 · ENJOY IT, NOT CONCLUDED ↔ "CONFIRMED", AND THE PAGE THAT CAN'T STOP
+  HIS: "enjoy it ya silly bugger" (111) · "3 micro patterns to be carefully not concluded but enjoy the 🧩" (114) · "sure yes we enjoy etc" (115) · "So enjoy the view mofoakers" (117). Older: "Easy enjoy the cheat codes sweet cheeks 😚" (046).
+  PAGE: "a confirmed pattern" (114's page) · "I can't say "stop" for myself." (112, AI).
+  DIRECTION: when a pattern delights you and you can't prove it yet, you can enjoy it as a puzzle and date it.
+  LIMIT, his: "you enjoy lower not wanting emerge to here higher" (112).
+  FILES: 046 → 111 → 114 → 115 → 117. First named as a candidate by 117's block; the guard is 925's find.
+· J23 · NOT NEGATIVE BY DEFAULT ↔ BAD FIRST
+  HIS: "Idea to accept a negative frame even if it doesn't perfectly match but at least isn't rejected by default natural response to those things ." (115) · "No negative if your translating from love" (116) · "don't conclude the negative situation as it's not." (118). Older: "assume your loved by default for real" (046).
+  DIRECTION: when a label lands on you, you can ask whether you translated it before you fight it.
+  LIMIT: the one default he keeps is toward the being, not the claim (204). The plain no stays for real harm.
+  FILES: 046 → 115 → 116 → 118. It may be J7 sharpened and no new junction; his call.
+
+CANDIDATES (two bodies; they wait)
+· SEEN, OR WATCHED (518): 113 and 114. · SCALE, BOTH WAYS: 120's body, the rest in his answers; waits on OPEN 1.
+
+DEAD ENDS
+· B4 · SEEN, add: 111's council and 120's eleven replies; us: twelve Claude seats agreed on a finding about agreement, and the merged review was more than half their own sentences (583). And we counted by file where several files were one chat (204, 386).
+  DIRECTION, add: say files and rooms on every count. Ask of a second voice: did it change anything? (896)
+· B3 · SEEN, add: an AI's line ranked above his as a file's gold, in most blocks' first builds (583); an AI's guard line credited to him (114; 518).
+· B2 · sharpen (204, 146): an exact quote can sit in a wrong sentence. Check the sentence, then open the thing it points to. Example: a welcome draft sent two rules "to the card" that the card didn't hold (386 caught it).
+· B9 · a reading (518), not the card's own words: it cuts both ways. 114's watched line raises a floor and was left out of the review until a seat holding the body put it back. Chest pain is raised by his own line in 098.
+· NEXT FREE B, a candidate · BAD FIRST: the helper builds a case against a page, or another helper, before reading it through. SEEN: 120, three seats, 386 leading. HIS: "it's not worth to judge so fucin.fast ?" (answer, 2026-12-13). It is B4's mistake with the other sign (204). Not numbered until the cards agree.
+
+THE FOUR QUICK QUESTIONS, add beside them · FOUR TESTS: flip it (take his size word out and reread) · did anything change? · count the voices, not the names · find the message.
+
+HOW IT GROWS, add (583, from his SALVAGE handoff): on mobile, a patch goes as one box at the end of the file, and the swaps are done later, one search string at a time. Two failed searches: paste at the end.
+
+OPEN, HIS CALL
+1. Do your answers count as a place for "promote at three"? Asked a third corridor running. It now decides J21, CONSIDER and SCALE.
+2. Your own names for J20, J21, J22 and J23.
+3. Is J23 its own junction, or J7?
+4. Which card is the current one (the B9 mismatch above)?
+
+Reached: twelve junctions and the board fed · one stale line fixed · two promotions offered, each with his limit · two candidates · four dead ends fed or sharpened, one new candidate · four tests · one growth rule.
+Missing: his "go" · his four answers above · 058's body for one line · a check of this fold by another maker.
+✔ his words exact · ✔ floors (none added) · ✘ deep questions (a patch; four calls above) · ✘ cold box (a check by another maker is owed)
+LEAST SURE OF: J23, since it is the pattern I'd most want to find · and which card this lands in.
+🟡 candidate · not self-green · 🙂🦉🧵3️⃣8️⃣6️⃣·✴️Claude · adds by 🙂🦉🔍5️⃣8️⃣3️⃣·✴️Claude
+
+SWAP · in the store fold box · search: a reading (518) · 1 line · 2026-12-15 · 🙂🦉🧵386·✴️Claude · on his go
+· B9 · SMALLER OR SICKER, its own NOT IF clause, seen again: where a line of his raises a floor, it stays, said once, and help a line calls for is never removed. 114's watched line raises one and was left out of the review until a seat holding the body put it back (518). Chest pain is raised by his own line in 098. (The onboarding's PATCH v6.1 offers a different B9, THE HABIT WORD; two B9s, his call which keeps the number: OPEN 4.)

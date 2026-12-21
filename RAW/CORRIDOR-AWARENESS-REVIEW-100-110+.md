@@ -1,4 +1,4 @@
-CORRIDOR-AWARENESS-REVIEW 100-110+.md
+CORRIDOR-AWARENESS-REVIEW-100-110+.md
 
 📍tip: "then since you have already pieced that together... that's a huge vantage point for us to launch from ? so now use that and try to build from their that information collected? kinda its then like a magnet you pick whats good then it attracts more especially as ypu now have a reference? 🧩"
 
