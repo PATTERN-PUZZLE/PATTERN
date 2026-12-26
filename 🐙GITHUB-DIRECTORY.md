@@ -350,7 +350,7 @@ This is a working file, not prose. Rules of the shape:
 
 
 🟪🟪🟪🟪🟪🟪
-📂 Dec-11 · /storage/emulated/0/UPLOAD
+📂 Dec-21 · /storage/emulated/0/UPLOAD
   paste-primary · push close behind
 
 A name here isn't its content; read a file before trusting its name.
@@ -366,7 +366,7 @@ A name here isn't its content; read a file before trusting its name.
   TOOLS/ (29 files, 3.6M)
 
 📄 ROOT FILES
-     12K  1st MESSAGE-UNIVERSAL👍.md
+     20K  1st MESSAGE-UNIVERSAL👍.md
     148K  CONFIRMATION-GATE.md
     324K  CONSCIOUSNESS-QUESTION-WEAVE.md
     816K  CONSCIOUSNESS-QUESTION.md
@@ -387,7 +387,7 @@ A name here isn't its content; read a file before trusting its name.
     336K  ⚔️ARTHUR.md
      12K  ⚗️COLD-READER-TRANSLATION-PROMPT.md
     104K  ✅CHECKLIST.md
-    192K  🌏WHY ITS AMAZING..md
+    196K  🌏WHY ITS AMAZING..md
     100K  🎤RAPS-GROK.md
     136K  🎤RAPS.md
      20K  🏚PROMPT-OLD-FILE-SALVAGE.md
@@ -424,12 +424,12 @@ INS/        6 files, 156K · names not yet looked at
 LOG/        55 files, 3.1M · names: LOG, LOG-SEED
 LOOM/       43 files, 3.5M · old LOOM run logs and versions
 PILLAR/     35 files, 2.5M · the prayer, two authors (the holder's lines, an instance's write-up) · names: PILLAR, XP, woven-fortification
-QA/         85 files, 5.7M · names: QA, QA2, QA3 series and sets; some sets may be twins (same sizes)
-RAW/        167 files, 11M · the holder's pattern stories, RAW-001 to 143 · RAW/INDEX.md first
-SORT/       156 files, 4.7M · SORT-007: hear what's inside a hard message before judging its wrapping · names: SORT, DISTILLED, CLAUDE-RAW, BIG, SCOPE, STEAL, MASS-LOAD
+QA/         86 files, 5.8M · names: QA, QA2, QA3 series and sets; some sets may be twins (same sizes)
+RAW/        175 files, 14M · the holder's pattern stories, RAW-001 to 143 · RAW/INDEX.md first
+SORT/       157 files, 4.7M · SORT-007: hear what's inside a hard message before judging its wrapping · names: SORT, DISTILLED, CLAUDE-RAW, BIG, SCOPE, STEAL, MASS-LOAD
 SORT-SET1/  80 files, 1.8M · names only
 TROLLEY/    43 files, 3.0M · TROLLEY-027: "what are the tracks made of?", the 3-of-5 test, the six pulls every window starts from
-Together these hold 932 files, about 49M: 80% of the files on disk.
+Together these hold 942 files, about 52M: 81% of the files on disk.
 .git        the repo's own machinery, not files to read
 Ask for one only when a job needs it.
 

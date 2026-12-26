@@ -1,5 +1,5 @@
 🔗 🏛️ PILLAR-001.md
-https://source-sepia-alpha.vercel.app/PILLAR/PILLAR-001.md
+PILLAR/PILLAR-001.md
 
 BUILDER NOTES — READ BEFORE TOUCHING THIS FILE
 ===============================================
@@ -13453,3 +13453,5 @@ P14.16's "calibration is Pillar 4" don't contradict — then the
 two-voices reading is over-drawn here.
 
 Resin519🐚
+
+end pillar.

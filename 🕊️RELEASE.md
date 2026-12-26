@@ -1486,3 +1486,5 @@ You asked me to use the STANCE harvest to make RELEASE better. That's the jigsaw
 This is how a 1000+ file puzzle works when it works.
 
 Nothing here needs to resolve. The note stands. The harvest is folded in. When you're ready, run the SAY-BACK on another make, and see what a different mind says.
+
+end release.

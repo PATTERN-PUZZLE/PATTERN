@@ -1,8 +1,8 @@
+INDEX UPDATING KEY-CARD 🔑.md
+
 were refining the whole updat.to the key card ... we can pull all you can to help it be used for the kind a dozen patterns to help other files as we go like jigsaw puzzle of sorts
 
 Just thinking about it first then we can dive later..
-
-
 
 
 

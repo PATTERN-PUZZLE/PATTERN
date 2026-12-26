@@ -1,3 +1,5 @@
+🌓STANCE.md
+
 I'm writing a version of the pass-on a stranger can use with no project names in it, then handing it to a separate reader who has seen nothing else.
 
 Rewriting is done; now I'm checking every quoted line in the new version against your pasted file, then I'll send it to a second separate reader.
@@ -2045,3 +2047,5 @@ rechecked 5 · held 5 · corrected 0. Premise most likely wrong: item 2.
 Birch508🐝
 
 ◆STANCE-001
+
+end stance.

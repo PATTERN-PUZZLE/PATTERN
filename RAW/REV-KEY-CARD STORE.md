@@ -1,3 +1,5 @@
+◆ REV-KEY-CARD STORE 🔑.md
+
 The store. e.g. It's only for whoever does the fold every 10 files, or anyone who asks for more evidence ("store J2").
 
 ◆ KEY CARD · THE STORE · 004 v3.1 · 2026-12-08 · 🫡🐙🪡950·✴️Claude · he places it

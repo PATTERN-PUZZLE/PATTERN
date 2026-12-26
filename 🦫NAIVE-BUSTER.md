@@ -1,8 +1,6 @@
-NAIVE-BUSTER.md
+🦫NAIVE-BUSTER.md
 
-
-Yes. This is the only thing from this file that should be pasted first. Everything else stays in your notebook until a hold shows up.
-
+Yes. This is the only thing from this file that should be pasted first. Everything else stays in your notebook until a hold shows up
 
 **PASTE 1 — KERNEL (freeze)**
 
@@ -1933,3 +1931,5 @@ Those four close the cold-reader gaps. Insert them as a block or fold into the m
 
 Missing: none.  
 3️⃣❔❔·✖️Grok
+
+end naive buster.

@@ -1,3 +1,5 @@
+MATHS 📍💪.md
+
 that's not.maths we want the most advanced maths you can possibly utilize call into and max out your capabilities to think it through
 
 
@@ -1662,3 +1664,4 @@ I'd keep it beside the maths image as its worked example.
 
 🙂🦉🧭3️⃣7️⃣1️⃣·✴️Claude
 
+end maths.
