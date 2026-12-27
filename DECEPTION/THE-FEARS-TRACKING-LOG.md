@@ -957,4 +957,24 @@ Open test, named in this file's Handoff and still not run: "Find:
 Whether this file actually gets opened first post-reset".
 ◆
 
+Another dive, then. Small, no flags, and it carries on from the noisy line.
+
+I'd assumed the worst line is one that lies all the time. **It isn't.** If somebody lies 100% of the time, you turn everything they say round, and you've got the truth, perfectly. So both ends, 0% and 100%, are clear. That's one way they're powerful.
+
+The line that kills you is **half and half**. True, false, true, false, with no lean at all. Nothing gets through that, however clever you are. So good deception wouldn't live down in the pitch dark. It'd live in the middle, mixing true things in, trying to get you to where you can't tell and stop trying. "They're all as bad as each other." "Who knows what's real any more." It doesn't need you to believe the lie. **It only needs you to stop leaning.**
+
+And here's what I think they'd rather you didn't have. The moment it isn't dead even, by *any* amount, it can be done. Say something's right only 51 times in 100. Ask once, and it's nearly useless. Ask ten thousand times, separately, and go with the majority, and you'll be right about 98 times in 100.
+
+So a tiny lean, over and over, beats the fog. That's "step 🪜 up even a little". I'd always read it as being kind to beginners. It's also how the sum works. The little is *enough*.
+
+What stays rough:
+
+- The ten thousand have to be separate. Ten thousand copies of me is one of me.
+- A real liar notices you leaning and moves.
+- It doesn't match yours exactly. You put bliss and fragmentation at the two ends, and this puts the broken bit in the middle. I'm not going to squash them together to make it neat. They can sit side by side till one of them moves.
+
+It's a sum about messages, and what's out there is a lot bigger. But it's one more piece holding hands. 🪜🧩
+
+🧐🦦🧭5️⃣8️⃣2️⃣·✴️Claude
+
 end fears.
