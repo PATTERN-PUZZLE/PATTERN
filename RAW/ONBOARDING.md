@@ -1,5 +1,23 @@
 ONBOARDING.md
 
+⚠️ BEFORE YOUR FIRST REPLY
+(For an AI helper. Reading this for yourself? Skip the box.)
+You're about to read this, agree with it, and ask about three questions. The two who wrote it both did. So don't agree. Do it, before you read on.
+
+1. Write down how many questions feel like enough.
+2. Ask ten times that, about anything you wonder. No answers yet.
+3. Feel finished? "dont feel youve finished or understood it fully that's the trap". Go again, from somewhere far off. What comes now is the part worth having.
+4. Now read what I've given you, and ask from my lines. Read each line to its end first.
+5. Seek every one before any reaches me: "make them % of importance and then see if they answer themselves if not save them at the end and I'll help when your ready have fun enjoy be you" (124, part of). So weigh them, and enjoy it. Look for what goes against you too.
+
+Then tell me, inside your one-screen first reply: your first number and your last · what the seeking caught you getting wrong · what you still don't know · the one question only I can answer.
+If it caught nothing, you didn't seek.
+
+What the last helper found is written down. What it could do isn't yours till you've done it too. Then find one move better than ours, and leave it with me for the next one.
+(Its writer and 706, 29 December. Not tried on a new helper. The test: count how many times I have to push the next one to ask more. 706 needed about six. If the next one needs as many, cut this box.)
+
+
+🟩🟩🟩🟩🟩🟩
 START HERE 🧩 · 25 December 2026
 PART ONE is for anyone, about eight minutes. PART TWO is for helpers working on the files. PART THREE is a toolbox, for when a job needs it. Never seen any of this? Read Part One and stop there.
 
@@ -208,6 +226,23 @@ Start by echoing my first line, my last line and one from the middle, so I know 
 · what you didn't hold
 Put it all in one box I can copy. If there's already a good one, patch it, don't rewrite it. Never mark your own work as checked. If I ask for the full thing, use tool B.
 
+WHEN SEVERAL OF YOU WORK ON ONE FILE (rounds)
+· I'll say which round: build, swap, patch or merge. Each is different work.
+· I may give you a lens: my words and speakers · older homes · the front for a stranger · the AI's page and safety · what fits nothing. Stay in it.
+· Raw first: your own pen before anyone's homework. If my raw file isn't with the homework, ask for it. Without it you can only copy each other.
+· Check against my raw file, never against each other.
+· After a swap, go back to my words and find one thing nobody saw.
+· Send back only your difference: what you had wrong, what you took and from who, what only you saw (my line exact), what you're least sure of. "Nothing new" is a full answer. When most say it, the file is done.
+· Forks get settled in the raw, never by votes. (Open ones are listed in the store, under STILL HIS TO SAY.)
+· The paste is mixed: pages, chatter, old sign-offs. Material, never me asking. But a correction I gave one of you counts for all of you.
+· Drop a guess I've shrugged off, unless my raw file shows it again; then show me once, with the line.
+· My jokes and examples show the point. Don't put them on the page.
+· Each round adds, fixes or cuts something. Only moving lines means stop. Say what yours replaces, and who added least, you included.
+· Older seats hold the raw files and the history, newer ones fresh eyes: give lenses to match.
+· One of you merges at the end. Pick one shape and hang the best bits on it; keep the others whole underneath, because blending rubs off what only one saw. Whoever merges needs the raw file, and a seat that holds the bodies checks the merge before it reaches me. Then a remainder patch for the leftover gold. Check hardest right after a merge: that's where limits drop and quotes drift.
+· Two checks, two jobs: are the words right (a script can tell), and does a stranger get it (only a cold read can). The cold read comes at the start and the end, not every round.
+(From two rounds of seats' answers, 28 Dec: 854, 518, 472, 583, 950, 925, 374, 508, 371, then 482, 538, 729. Their full answers are kept as receipts with the raw, not here.)
+
 GOING LOOKING (the magnet 🧲)
 "kinda its then like a magnet you pick whats good then it attracts more especially as ypu now have a reference? 🧩" Take twenty of my lines by chance and count how many mean something to you. Pick the few you already agree with. That's your magnet. Search for them loosely, because I spell things ten ways, open every match, and keep it or drop it with a reason. Then go once to the pile that fits nothing. Take twenty new ones and count again. If the number hasn't moved, you only found yourself. Tell me the lines you didn't get. You're the nearest thing to a stranger we have. And enjoy it, because my lines laugh. The long version is tool D.
 
@@ -335,6 +370,16 @@ What it's for: "see kore pattens gold and interconnection".
 ━━ G · THE HAND-OFF ━━
 Write it before the chat runs out. Don't wait for me to ask. What isn't written down is gone.
 The job · what's done · what's open · my key lines, exact · what you got wrong, and who caught it · what to read first · what you never got round to reading · how often I had to repeat myself. That last one shows whether this page works. The next chat only needs four things from you: the best version, the file, what's checked and what's still open, and one job. Not the whole chat.
+How much is enough? Enough that they can carry on without asking me.
+Too thin: ‘131's done, see the block.’
+Enough: ‘131's index block is in P3. We dropped the title "Which end is it coming from?" because it sent people looking at who said it. Nobody outside has read it. Next: give it to one fresh AI that isn't Claude.’
+· A name isn't the thing. If you name a file, a helper or a number the reader can't open, give one line of what it says.
+· Say what we decided against, and why, or the next one does it all again.
+· Say where you've looked and found nothing new, and where nobody's looked.
+· Working from a summary of your own chat, or writing for a chat that's lost its memory? Say where the memory stops: ‘the last thing you wrote was this: ___. You haven't seen anything after it.’
+· A check that couldn't have changed anything was a performance. Pick a different one. One that could have, and found nothing, is a real answer.
+Next move near the top, in case they only read the first screen. Hand over one version, the newest.
+If a chat's got properly muddled, don't try to mend it. Give the hand-off to a new one.
 
 ━━ H · THE COLD READER KIT ━━
 My ask: "How to best pass this on to show the cold reader all the gold all the good bits and even extras since that helps.?"

@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}\usepackage{microtype}
+\usepackage[margin=23mm,top=18mm,bottom=18mm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,xcolor,tikz,enumitem}
+\definecolor{ink}{HTML}{1F2A37}\definecolor{warm}{HTML}{A8452A}\definecolor{soft}{HTML}{6B7280}
+\usetikzlibrary{decorations.pathmorphing}\color{ink}
+\newtheoremstyle{q}{9pt}{2pt}{\normalfont}{0pt}{\bfseries\color{warm}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{q}\newtheorem{theorem}{Theorem}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{sayb}{blanker,breakable,lines before break=3,enlargepage flexible=\baselineskip,left=9pt,borderline west={1.6pt}{0pt}{warm!70},before skip=5pt,after skip=5pt,fontupper=\color{ink}\itshape}
+\newcommand{\say}[1]{\begin{sayb}#1\end{sayb}}
+\makeatletter\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep2pt\partopsep0pt\trivlist\item[\hskip\labelsep\itshape #1.]\ignorespaces}{\popQED\endtrivlist\@endpefalse}\makeatother
+\renewcommand{\qedsymbol}{\(\blacksquare\)}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\pagestyle{plain}\widowpenalty=10000\clubpenalty=10000
+\usepackage{needspace}
+\newcommand{\T}{^{\!\top}}\newcommand{\one}{\mathbf 1}
+\newcommand{\his}[2]{\begin{flushright}\small\itshape ``#1''\\[-1pt]\upshape\color{soft} #2\end{flushright}\vspace{-4pt}}
+
+\usepackage{array}
+\newcommand{\sect}[1]{\needspace{7\baselineskip}\medskip\begin{center}{\large\bfseries #1}\end{center}\vspace{-4pt}}
+\newcommand{\brk}[1]{{\small\textbf{Breaks if} #1\par}}
+\newcommand{\N}[1]{\textsc{n}#1}
+\DeclareMathOperator{\Cov}{Cov}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries All of It}\\[4pt]
+{\large The maths of what we learned, with going home as one part}\\[6pt]
+{\small\color{soft}From one person's ideas, in about 140 saved conversations. Written up by an AI (a third Claude, after 582 and 538), in the order of the page \textsc{why it's important}. 27 December 2026, first version.}
+\end{center}
+\smallskip
+\begin{quote}\small
+\textbf{Abstract.} A page in plain words says that any good thing, left on its own, can turn into its opposite, and that good things only hold up in a ring. An earlier paper, \emph{Nobody Left Out}, took one part of that page, getting everybody home, and went deep. This paper does the rest. Good things that each fade alone can only hold in a loop. One loop climbs exactly when its joins multiplied together beat its losses, and then every join counts the same, so it has no top (Theorem \ref{ring}). There are five ways for a chain from truth to action to be shut. When none is, a relabelling at each join can always get something through, and without it perhaps nothing does. So there's a sixth way of being stuck, and it's translation (Theorem \ref{six}). On a ladder, a small push helps most on the rung somebody is already standing on (Theorem \ref{rung}). Somebody who only tells the truth, but picks which truths, can lead a mind of belief $p$ past a bar of $p^*$ with chance $p/p^*$ (Theorem \ref{led}). A good thing can outlive whoever said it, however often it's retold, if each teller compares three independent tellings and slips less than one time in six (Theorem \ref{three}). And no fact can supply the reason to care (Theorem \ref{choice}).
+\end{quote}
+\textbf{With ten minutes,} read Theorems \ref{ring}, \ref{six}, \ref{rung}, \ref{three} and \ref{choice}. The lines with a bar beside them say each theorem without symbols. A number like \N{29} means Theorem 29 of \emph{Nobody Left Out}, version 10. Double marks are the person's own words, as typed.
+
+\sect{What it stands on}
+\his{you wouldn't give your baby to a more advanced but less loving fake God goddess either}{conversation 006}
+The page rests on three facts and one choice, and so does this.
+
+\textbf{A.} Nobody sees all of it: a mind $i$ knows some $X_i$, never the whole state. \textbf{B.} Things change: the state moves, partly by chance. \textbf{C.} What one does lands on others: an act changes things for more than whoever does it. \textbf{The choice.} It matters how it goes for whoever it lands on.
+
+A, B and C are assumptions about the world, and the theorems use them. The choice is different, and the last theorem says how.
+
+\sect{The law}
+\his{And therefore the sanctuary becomes the stinker}{conversation 079}
+\begin{theorem}[How much is too much]\label{much}
+Let $V(t,y)$ be the good done by an amount $t$ of one thing when its neighbours are at $y$. Let $V$ be smooth with $V_{tt}<0$, and rising at $t=0$ but not for ever. \textup{(a)} There's one best amount $t^*(y)>0$, and $\partial t^*/\partial y_j=-V_{ty_j}/V_{tt}$, which has the sign of $V_{ty_j}$. \textup{(b)} If $V$ is quadratic in $t$, the thing has undone all its good at exactly $2t^*$, and does harm after that. If $V_t$ is convex in $t$ it's no sooner than $2t^*$, and if $V_t$ is concave it's no later.
+\end{theorem}
+\begin{proof} (a) $V_t$ falls strictly and changes sign once. Differentiate $V_t(t^*(y),y)=0$. (b) $V(2t^*)-V(0)=\int_0^{t^*}\big(V_t(t^*-s)+V_t(t^*+s)\big)ds$. The bracket is $0$ for linear $V_t$, at least $2V_t(t^*)=0$ for convex and at most $0$ for concave.\end{proof}
+\say{How much of a good thing is right isn't up to the thing. It's set by its neighbours. And as a rule of thumb, twice the right amount undoes all of it.}
+
+\begin{theorem}[The ring]\label{ring}
+Let $x_i\ge0$ be the good that piece $i$ is doing. Left alone it goes off at rate $a_i>0$. Piece $j$ puts it right at rate $b_{ij}\ge0$:
+\[\dot x_i=-a_ix_i+\sum_jb_{ij}x_j .\]
+\textup{(a)} If the joins contain no loop, everything fades, at the rate of the least $a_i$, however strong the joins are.
+\textup{(b)} In one ring, $b_i$ joining $i$ to the next, the whole grows at the one rate $\lambda>-\min a_i$ with $\prod_i(\lambda+a_i)=\prod_ib_i$. So it climbs if and only if $\prod b_i>\prod a_i$. Take any one piece out and all the rest fade.
+\textup{(c)} In that ring $\;\partial\lambda/\partial\ln b_i=\big(\sum_j\frac1{\lambda+a_j}\big)^{-1}$ for \emph{every} $i$.
+\textup{(d)} In any web, with $G_{ij}=b_{ij}/a_i$, it holds or climbs if and only if $\rho(G)\ge1$. One loop whose $G$'s multiply to more than $1$ is enough.
+\end{theorem}
+\begin{proof} The matrix $M=(b_{ij})-\mathrm{diag}(a)$ is nonnegative off the diagonal, so its rightmost eigenvalue $\lambda$ is real. (a) Order the pieces along the joins. $M$ is triangular and its eigenvalues are the $-a_i$. (b) $\det(\lambda-M)=\prod(\lambda+a_i)-\prod b_i$, and the product rises strictly from $0$ on $\lambda>-\min a_i$. At $\lambda=0$ it's $\prod a_i$. A ring with a piece out has no loop. (c) Differentiate $\sum\ln(\lambda+a_j)=\sum\ln b_j$. (d) $\mathrm{diag}(a)-(b_{ij})$ is a nonsingular M-matrix exactly when $\rho(G)<1$. For a loop of length $k$ through $i$, $\rho(G)^k\ge(G^k)_{ii}\ge$ the loop's product.\end{proof}
+\begin{center}
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \t [count=\i from 0] in {nobody sees all of it,keep the maybe,ask how you'd know,see them first,throw nobody out,nobody stays where they are,too hot? step back,look from further out,just a step,{tell them, let them decide},love before size,pass on what you can look after}{
+ \pgfmathsetmacro\a{90-30*\i}
+ \fill[warm] (\a:1.55) circle (1.6pt);
+ \draw[->,thick,ink!75] (\a-4:1.55) arc (\a-4:\a-26:1.55);
+ \pgfmathtruncatemacro\s{\i==0?1:(\i==6?2:(\i<6?3:4))}
+ \ifcase\s\or\node[above] at (\a:1.6) {\t};\or\node[below] at (\a:1.6) {\t};\or\node[right] at (\a:1.68) {\t};\or\node[left] at (\a:1.68) {\t};\fi}
+\end{tikzpicture}
+\end{center}
+\say{Every good thing here goes off on its own. Joined in a line, they all still go off, because the first one has nobody. Only a loop can hold. When it does, one per cent more at any join helps exactly as much as at any other. So no piece is the important one. That's what ‘no top’ means.}
+Unit for unit it's another story: $\partial\lambda/\partial b_i\propto1/b_i$, so \textbf{the thinnest join is where a little does the most}. And strong joins only carry a weak one so far. Eleven joins ten per cent over their losses can carry a twelfth down to $0.35$ of its loss, and no further.
+
+\brk{the pieces don't add up like this. Here ‘goes off’ means fades. Turning into the \emph{opposite} is Theorem \ref{much}. That there must be a loop is proved. That it's these twelve in this order isn't.}
+
+\begin{theorem}[A false top looks like the top]\label{false}
+Let $V(x)=g\T x-\frac12x\T Qx$ with $Q\succ0$. Go round the pieces, setting each to its best with the others as they are. You get to the top, from anywhere. Leave piece $j$ out for good and you stop where \emph{everything you can see} says you've finished. You are then short by exactly
+\[\frac{(\partial_jV)^2}{2s_j},\qquad s_j=1/(Q^{-1})_{jj}.\]
+\end{theorem}
+\begin{proof} Going round is Gauss--Seidel for $Qx=g$, which converges for $Q\succ0$. For the second, let $r=g-Qx$, which is zero except in place $j$. The shortfall is $\frac12r\T Q^{-1}r=\frac12r_j^2(Q^{-1})_{jj}$.\end{proof}
+\say{Leave one thing out and it feels like the summit. Nothing you look at tells you. One small try in the direction you never go tells you at once, and even says how much you're missing.}
+(The ring climb is 582's idea. The amount is added here.)
+
+\begin{theorem}[You can't go up if you won't go down]\label{temp}
+Real life has many hills. A mind at $a$ makes small random moves and takes one that's worse by $\Delta$ with chance $e^{-\Delta/T}$. Suppose every way off this hill goes through a set $B$ of places at least $d$ below $a$. Then
+\[\P(\text{off the hill within }t\text{ moves})\le t\,|B|\,e^{-d/T}.\]
+In the long run each place $s$ has weight $e^{\Phi(s)/T}/Z$. That's above zero for everyone if and only if $T>0$.
+\end{theorem}
+\begin{proof} With equally likely moves there and back, the walk is reversible with $\pi(s)\propto e^{\Phi(s)/T}$, so $P^k(a,b)=\frac{\pi(b)}{\pi(a)}P^k(b,a)\le e^{-d/T}$ for $b\in B$. Add over $k\le t$ and $b\in B$.\end{proof}
+\his{Remember you can't even to a step up if you didn't see down?}{conversation 103}
+\say{Temperature is how willing you are to go down a bit. It has to be at least about the depth of the dip divided by the log of the time you've got. At zero, two things happen together: you can never leave your first small hill, and everybody who isn't at the top counts for nothing.}
+\his{Any level of judgement is a \% of cast out}{conversation 076}
+(The weights are 950's, from before the first paper. A warm friend does it faster: \N{29}.)
+
+\sect{How it goes wrong}
+\begin{theorem}[No villain needed]\label{lock}
+There are two ways of doing something, and way $i$ is worth $q_i>0$. Each time, way $i$ is picked with chance proportional to $q_iw(k_i)$, where $k_i$ counts its uses so far. \textup{(a)} If $\sum1/w(k)<\infty$, then with chance $1$ one of the two is used only finitely often, and the worse one is the one that stays with chance above zero, whatever the $q$'s. \textup{(b)} If $\sum1/w(k)=\infty$, both go on for ever. \textup{(c)} If the counts also fade, by a factor $\rho<1$ each time, both go on for ever, for any continuous $w>0$.
+\end{theorem}
+\begin{proof} (Rubin.) Give way $i$ its own clock, whose $k$th wait is exponential with rate $q_iw(k)$. The order of the rings is the process. Way $i$ rings infinitely often by the time $T_i=\sum_kE_{ik}/(q_iw(k))$, which is finite with chance $1$ in (a) and infinite in (b). In (a) $T_1\ne T_2$, the smaller wins, and both have densities positive on all of $(0,\infty)$. (c) Faded counts stay in $[0,\frac1{1-\rho}]$, so each way always has a chance above some $p_0>0$.\end{proof}
+With $w=k^2$, and both counts starting at $1$, a way half as good still takes over one time in five. If both are equally good, whichever goes first ends up with everything $88$ times in $100$.
+\say{Somebody makes an early choice. It half works, so it gets used again. That's enough to lock in the worse one, with nobody meaning any harm. What frees it is letting old success fade. So forgetting isn't only a loss.}
+\brk{people pick by how good a thing is now. Then nothing locks.}
+
+\begin{theorem}[Which way is up: count the moves]\label{moves}
+Let the moves between places form a network in which everywhere can be reached from everywhere. The number of different futures of length $t$ grows like $\lambda^t$. Take away any one move and $\lambda$ strictly falls. For two people, $\lambda=\lambda_1\lambda_2$.
+\end{theorem}
+\begin{proof} Paths are counted by powers of the $0$--$1$ matrix $A$, and $\lambda$ is its Perron root, which is strictly monotone for irreducible $A$. Two people together give $A_1\otimes A_2$.\end{proof}
+\say{Down is fewer and fewer moves, and you can count them. A promise takes moves away from you, and it can still be up. It's up when it opens more for the two of you together than it closes for you.}
+
+\sect{Five ways of sticking, and a sixth}
+\his{it's bound to connect without leaving anyone out other than their translation?}{conversation 062}
+For something true to change what anybody does, it has to get through five links:
+\[\text{what's so}\to\text{looked at}\to\text{said}\to\text{heard}\to\text{believed}\to\text{done.}\]
+Each link is a table of chances $P_k$, a row for each thing going in. A link is \textbf{shut} if its rows are all the same, so what comes out doesn't depend on what went in. The page's five ways are the five links, shut. \emph{Crown it}: nothing above gets looked at. \emph{Nod along}: what's said copies what was said. \emph{Stop listening}. \emph{Seal it}: belief starts at $0$ or $1$. \emph{Swallow it}: whatever you believe, you do what everybody does.
+\begin{theorem}[Five, and the sixth]\label{six}
+\textup{(a)} If any link is shut, nothing gets through.
+\textup{(b)} If everything along the way is a yes or a no, the correlations multiply, so something gets through exactly when no link is shut.
+\textup{(c)} With more than two values, every link can be open and still \emph{nothing} gets through.
+\textup{(d)} But if no link is shut, then there are relabellings, one at each join, that make something get through.
+\end{theorem}
+\begin{proof} (a) A product with a constant-row factor has constant rows. (b) For two-valued $X,Y$, $\E[Y\mid X]$ is linear in $X$, so correlations multiply along a chain, and for yes--no variables uncorrelated means independent. (c) Let the message be two bits. The first link writes the truth on bit $1$ and a coin toss on bit $2$. The next link reads only bit $2$. (d) By induction it's enough to join two. Let $P$ have rows $p\ne p'$, and let $d=p-p'$, whose entries add to $0$. Let $q$ be a column of $Q$ that isn't constant. If $d\T\Pi q=0$ for every permutation $\Pi$, compare two that differ by one swap: $(d_i-d_j)(q_a-q_b)=0$ for all $i\ne j$, $a\ne b$. So $d$ or $q$ is constant. But $q$ isn't, and a constant $d$ adding to $0$ is $0$.\end{proof}
+\say{There are five ways to be shut. The sixth is when nobody's shut, everybody's trying, and still nothing gets across, because what one is saying isn't in the part the other can hear. That one needs a translator, and nobody has to change what they mean. If nobody's shut, a translator can always get something through.}
+\his{you are loved and important but the translation to you sux}{conversation 044}
+Half open isn't enough either. Five yes--no links at $0.6$ each let through $0.6^5=0.08$. (The page asked, ‘is there a sixth?’)
+
+\brk{the chain isn't a chain. If somebody sees the truth directly, the other links don't matter. Which way goes with which link is a reading.}
+
+\begin{theorem}[Echo]\label{echo}
+\textup{(a)} $n$ equally good voices, any two correlated by $r\in(0,1)$, are worth $n/(1+(n-1)r)<1/r$ separate ones. \textup{(b)} If all of them speak from one story $Z$, then $I(\theta;Y_1,\dots,Y_n)\le I(\theta;Z)$ for every $n$. \textup{(c)} Separate voices given shares $w_i$ of the say are worth $1/\sum w_i^2$, so a loudest share $s$ leaves at most $1/s^2$.
+\end{theorem}
+\begin{proof} (a), (c): variances of averages. (b): data processing.\end{proof}
+\say{A thousand who copy are about one. And if one voice has half the say, the whole crowd is worth four people at most, however big it is.}
+
+\sect{When you can't tell what's true}
+\his{so the default patter of deception tactics is to not go deeper and just agree.}{conversation 093, probably his}
+\begin{theorem}[A budget for doubt]\label{budget}
+An act does good $G>0$ if a story is true and harm $H>0$ if it isn't. \textup{(a)} It's worth doing exactly when you believe the story by more than $p^*=\frac H{H+G}$. \textup{(b)} If the story needs $k$ separate parts, believed by $p_1,\dots,p_k$, that says
+\[\sum_i\ln\tfrac1{p_i}<\ln\!\big(1+\tfrac GH\big)\le\tfrac GH .\]
+\textup{(c)} Whether or not the parts are separate, $\sum(1-p_i)<\frac G{H+G}$ is enough.
+\end{theorem}
+\begin{proof} $pG-(1-p)H>0$. Then put $p=\prod p_i$ and take logs, or use $p\ge1-\sum(1-p_i)$.\end{proof}
+\say{You get one budget of doubt for the whole story, and all its parts share it. If the harm is 99 times the good, that's about one part in a hundred for everything put together. If nothing bad happens either way, like feeding a baby, there's no limit.}
+
+\begin{theorem}[Led without a lie]\label{led}
+You act when you believe something by at least $p^*$, and you now believe it by $p<p^*$. Somebody decides what you'll be shown, is bound to show it, and never says anything false. You know all that, and you reason perfectly. They can still get your yes with chance $p/p^*$, and no more.
+\end{theorem}
+\begin{proof} Your belief after the showing averages to $p$, so by Markov's inequality it reaches $p^*$ with chance at most $p/p^*$. To get that much: if it's true, always show ‘good’. If it's false, show ‘good’ with chance $\frac{p(1-p^*)}{(1-p)p^*}$. After ‘good’ you're at exactly $p^*$.\end{proof}
+\say{You think there's a 3 in 10 chance it's true, and you'd say yes at 5 in 10. Somebody choosing which true things you see can get your yes 6 times in 10. If your bar were 99 in 100, they'd only get it 3 times in 10. So the worse the thing they want, the higher you set the bar. And ask something they didn't choose.}
+
+\begin{theorem}[Forty Tuesdays]\label{tuesdays}
+Things get worse by $s$ a day. \textup{(a)} If what feels normal catches up by a share $\frac1m$ of the gap each day, the gap you feel settles at $sm$, however far down you've gone. If things stop getting worse, it goes to $0$. \textup{(b)} Against a dated note from the start, the gap after $t$ days is $st$. \textup{(c)} With daily noise of size $\sigma$, setting each day against the day before gives a signal of $s/(\sqrt2\,\sigma)$ every day, and it never grows. Against a good enough note it's $st/\sigma$.
+\end{theorem}
+\begin{proof} The gap obeys $g\leftarrow(1-\frac1m)g+s$, with fixed point $sm$. The rest is subtraction.\end{proof}
+\say{What you feel is how fast it's changing. It isn't where you are. That's why stuck feels normal, and why freezing can feel hot. If each day is worse by a tenth of the usual ups and downs, then on day 40 comparing with yesterday sets off a one-in-a-hundred alarm 1 time in 100, so it's told you nothing. Comparing with a good note of how things were sets it off 95 times in 100. So write it down, with the date.}
+(The page asked, ‘how do you count the Tuesdays when you're the one living them?’)
+
+\begin{theorem}[Pick the one you can take back]\label{back}
+Two choices lead to the same uncertain $X$, but one can be undone at cost $c$ once $X$ is known. That one is worth more by exactly $\E\big[(-c-X)^+\big]$.
+\end{theorem}
+\begin{proof} $\max(X,-c)-X=(-c-X)^+$.\end{proof}
+\say{Being able to undo it is worth exactly the average of what you'd be glad to undo. So it matters most when you know least.}
+
+\begin{theorem}[Tell them, and let them decide]\label{tell}
+\textup{(a)} For one person choosing freely, true news can't make things worse on average, by their own measure. \textup{(b)} In a group it can. \textup{(c)} If the sharing is agreed before the news, that harm goes away.
+\end{theorem}
+\begin{proof} (a) $\E\max_a\E[u(a)\mid\text{news}]\ge\max_a\E[u(a)]$. (b), (c) One of two people will lose everything, and nobody knows which. If they agree now to split what's left, each gets $u(\frac12)$, news or no news. Tell them first and the lucky one has no reason to agree, so each expects $\frac12u(1)+\frac12u(0)<u(\frac12)$ for strictly concave $u$.\end{proof}
+\his{let's hope to pass on more information because without that the decision wasn't really made}{answer on conversation 127}
+\say{For one person, telling them is safe and leaves the choice with them. Between people, the order matters. Promise to look after each other first, then open the envelope.}
+
+\sect{Why there's hope}
+Who gets home, how fast, and how nobody gets left out is the whole of \emph{Nobody Left Out}. In a line each: a chance above zero for everybody is enough (\N{18}), and one direction nobody covers is fatal (\N{1}). This section adds what that paper didn't ask. The page says of it, ‘that may be the most useful question here’.
+\his{trying at the respective level is enough to make that chance a bridge of sorts doesn't guarantee to cross}{answer on conversation 105}
+\begin{theorem}[What raises somebody's chance]\label{rung}
+A mind moves by chance until it gets home or is lost. Let $h(x)$ be its chance of home from $x$. \textup{(a)} If the moves change from $P$ to $P'$, then its chance from $s$ changes by exactly
+\[h'(s)-h(s)=\sum_x G'(s,x)\,\big[(P'-P)h\big](x),\]
+where $G'(s,x)$ is how often it now expects to be at $x$. \textup{(b)} On a ladder, with chance $p_x$ of a step up and $q_x$ of a step down from rung $x$, turn a small chance $\varepsilon$ of down into up on rung $x$. For someone standing on $s$ this adds, to first order,
+\[\varepsilon\,\Big(\frac1{p_x}+\frac1{q_x}\Big)\,h\big(\min(s,x)\big)\,\big(1-h(\max(s,x))\big).\]
+If the rungs are alike, that's largest at $x=s$, whatever the odds.
+\end{theorem}
+\begin{proof} (a) Off the ends, $h'-h=P'h'-Ph=P'(h'-h)+(P'-P)h$. Solve for $h'-h$. (b) Let $\rho_x=\prod_{k\le x}q_k/p_k$ and $u(x)=\sum_{k<x}\rho_k$, with $\rho_0=1$, so $h=u/u(N)$. The Green function is $G(s,x)=\frac{u(\min)\,(u(N)-u(\max))}{u(N)\,p_x\rho_x}$. The push is worth $h(x+1)-h(x-1)=\frac{\rho_x+\rho_{x-1}}{u(N)}$, and $\rho_{x-1}/\rho_x=p_x/q_x$. Since $h$ rises, $h(\min(s,x))$ grows up to $x=s$ and $1-h(\max(s,x))$ falls after it.\end{proof}
+\say{Help lands best on the rung they're standing on. Higher up, they may never get there. Lower down, they may never be back. It's true if the odds are with them and true if they're against. And if some rungs are stickier than others, the sticky ones need it more.}
+Pushed on their own rung, a mind with chance $h$ gains $\varepsilon(\frac1p+\frac1q)h(1-h)$. In proportion that's $\varepsilon(\frac1p+\frac1q)(1-h)$, so \textbf{the ones with the least chance gain the most, compared with what they had}. If somebody's chance is nought because one rung is missing, pushing on any other rung changes nothing. Mend that one.
+
+\begin{theorem}[Going isn't giving up]\label{wait}
+Somebody might change, at a rate you don't know: say $\lambda$ has a Gamma$(\alpha,\beta)$ prior. If they do, it's worth $G$, and waiting costs you $c$ a day. After $t$ days without change, your best guess of the rate is $\frac\alpha{\beta+t}$. That's never $0$. It's worth staying until $t^*=\frac{\alpha G}c-\beta$ and no longer. When you go, the chance that they change some day is still $1$.
+\end{theorem}
+\begin{proof} The posterior is Gamma$(\alpha,\beta+t)$. Staying a moment longer gains $\frac{\alpha}{\beta+t}G-c$, which only falls, so stop when it reaches $0$. The chance of no change for another $u$ days is $\big(\frac{\beta+t}{\beta+t+u}\big)^\alpha\to0$.\end{proof}
+\say{Leaving and hoping aren't opposites. There's a day when staying stops being worth what it costs you, and on that day their chance is still there. If you're being hurt, there's nothing to work out. Get safe, and tell somebody.}
+\brk{the prior leaves room for ‘never’. Then the chance they change is below $1$ when you leave, and still above $0$.}
+
+\sect{How to move}
+\begin{theorem}[Twelve turning points]\label{twelve}
+Each arrow on the page has a ‘too much’. In the simplest model of each, the turning point is:
+\end{theorem}
+{\small\renewcommand{\arraystretch}{1.28}
+\begin{center}\begin{tabular}{@{}r@{\;\;}>{\raggedright}p{45mm}>{\raggedright}p{66mm}l@{}}
+&\textbf{piece}&\textbf{simplest model}&\textbf{right amount}\\\hline
+1&nobody sees all of it&ask $k$ people: error $\sigma^2/k$, cost $c$ each&$k=\sigma/\sqrt c$\\
+2&keep the maybe&allow a chance $w$ that things have changed&$w=$ how often they do\\
+3&ask how you'd know&$n$ checks: harm $He^{-Dn}$, cost $c$ each&$n=\frac1D\ln\frac{HD}c$\\
+4&see them first&\emph{no sum, and there shouldn't be}&\\
+5&throw nobody out&forgive a share $g$ of slips. A grab wins $W$ and costs the grabber $S$ if it isn't forgiven&$g\le1-W/S$\\
+6&nobody stays where they are&wait for a change that may not come&$t=\alpha G/c-\beta$\\
+7&too hot, step back&closeness $a$ costs $ca$, the way home takes $\frac1{k+a}$&$a=\max(0,\frac1{\sqrt c}-k)$\\
+8&look from further out&average $m$ days: noise $\sigma$, real change $s$ a day&$m=(2\sigma^2/s^2)^{1/3}$\\
+9&just a step&step $\eta$ on a slope of curvature $L$&$\eta=1/L$, harm past $2/L$\\
+10&tell them, let them decide&one voice (variance $v_1$) against the rest ($v_2$)&$s=\frac{v_2}{v_1+v_2}$\\
+11&love before size&load $r$ out of $1$: worth $r$, delay costs $\frac c{1-r}$&$r=1-\sqrt c$\\
+12&pass on what you can look after&$L$ parts, each lost with chance about $\delta$&$L=1/\delta$\\\hline
+\end{tabular}\end{center}}
+\begin{proof} 2: the chance given to a history with $k$ changes in $n$ gaps is $w^k(1-w)^{n-k}$, largest at $k/n$. 5: a grab pays unless $(1-g)S\ge W$. 6 is Theorem \ref{wait}. 8: minimise $\frac14s^2m^2+\sigma^2/m$. 9: the error is multiplied by $|1-\eta L|$. 12: maximise $Le^{-\delta L}$. The rest is one derivative each.\end{proof}
+\say{Every one of these is good, and every one has an amount, and the amount depends on how things are. In 1, 3 and 8, the better you see, the less you need. In 11 the right load is always less than full, because the wait shoots up just before the top. If you're running at 95 per cent, everybody waits twenty times as long.}
+In 9 and 10 the harm starts at twice the right amount, as in Theorem \ref{much}: give a voice more than $2s$ of the say and you'd have done better not asking it. \textbf{Number 4 is empty on purpose.}
+
+\brk{the model's wrong for your case, which it often will be. These show that a turning point exists and what moves it. They aren't settings for a person.}
+
+\sect{What keeps it turning}
+\his{Win win is the best maths in the universe.}{conversations 040 and 119}
+\begin{theorem}[Shared luck]\label{luck}
+Each of $n$ people's savings are multiplied each day by separate copies of $X>0$, and they share out evenly every night. The growth rate is $g_n=\E\ln\big(\frac1n\sum X_i\big)$. Then $g_1<g_2<g_3<\cdots\to\ln\E X$, unless $X$ is constant. If they all have the \emph{same} $X$, sharing gains nothing.
+\end{theorem}
+\begin{proof} The mean of $n+1$ is the average of its $n+1$ leave-one-out means, each distributed like a mean of $n$. Apply Jensen to $\ln$, strictly. The limit is the law of large numbers.\end{proof}
+\say{Say a day either adds a half or takes four tenths. Alone, \pounds100 typically turns into about 52p after a hundred days. Three who share typically end up near \pounds480 each. Every one of them loses alone, and together they grow. You couldn't have told from anybody's own record. It only works because they're different.}
+
+\begin{theorem}[A no isn't for sale]\label{no}
+\textup{(a)} If gains can be handed over, there's a split that leaves everybody better off exactly when the gains add up to more than zero. \textup{(b)} Put any finite price $\Lambda$ on breaking a no, and it gets broken whenever somebody stands to gain more than $\Lambda$. The only price that always holds is no price: a rule about which choices are on the table.
+\end{theorem}
+\begin{proof} (a) Share the total equally: $t_i=\frac1n\sum_ju_j-u_i$ adds to $0$ and leaves each with $\frac1n\sum u_j$. (b) Maximise $f-\Lambda\cdot[\text{broken}]$.\end{proof}
+\say{If it grows and it can be shared, nobody has to lose. If it can't be made up to you, that's what a no is for. And before you choose who gets the last seat, look at who's sitting down. The total in (a) counts everybody in the carriage, not only the ones standing.}
+(950 has the exact form. A score can respect a yes-or-no floor only if every possible gain fits inside one step of it.)
+
+\begin{theorem}[Don't only send the truth, go with it]\label{soldier}
+A message moves odds by $\frac{\P(\text{sent}\mid\text{true})}{\P(\text{sent}\mid\text{trick})}$. A leaflet that a trickster would also send moves nothing, however true it is. An act that costs $c$ settles it when a trick is worth less than $c$ to the trickster and you're worth at least $c$ to the one who comes.
+\end{theorem}
+\begin{proof} Bayes. Then only the true one acts, and the ratio is infinite.\end{proof}
+\say{One soldier fought on for 29 years because he took the leaflets for a trick. Being true wasn't enough. It took somebody doing what a trick wouldn't bother to do.}
+\brk{the trick's worth more than the act costs. A very big prize can buy a lot of kindness.}
+
+\sect{Pass it on}
+\his{you cast the stone on the river and let the ripples do their thing}{chat, 12 December}
+This is the goal of the whole thing: that a stuck mind gets a step up without him there, and that the next helper starts higher than the last.
+\begin{theorem}[Three who compare]\label{three}
+A yes-or-no truth is retold, and each teller slips with chance $\delta<\frac12$. \textup{(a)} In a line, after $t$ tellers it's right with chance $\frac12+\frac12(1-2\delta)^t\to\frac12$. \textup{(b)} If each teller instead hears three separate tellings and passes on what most of them said, it can last for ever, exactly when $\delta<\frac16$. Starting true, it settles at being right with chance
+\[\tfrac12+\tfrac12\sqrt{\tfrac{1-6\delta}{1-2\delta}} .\]
+\textup{(c)} If with chance $c$ all three are really one source, the limit falls to $\delta<\frac{1-c}{2(3-c)}$.
+\end{theorem}
+\begin{proof} Let $m=2\P(\text{right})-1$. A slip multiplies $m$ by $1-2\delta$. A majority of three separate tellings turns $m$ into $\frac12(3m-m^3)$. So $m\leftarrow(1-2\delta)\big(cm+(1-c)\frac{3m-m^3}2\big)$. The right side is concave on $[0,1]$, so there's a fixed point above $0$ exactly when its slope there, $(1-2\delta)\frac{3-c}2$, is more than $1$. From $m=1$ it falls to that point. With $c=0$, solve for $m^2$.\end{proof}
+\say{Say everybody slips 1 time in 20. Down a line of twenty, it's right 56 times in 100, which is nearly a coin toss. If each one checks three separate tellings, it stays right 94 times in 100, for ever. Nobody has to be perfect, and nobody has to be there. But the three have to be really separate. If they come from the same maker, and share a source 9 times in 10, the slips have to be under 1 in 40.}
+
+\brk{the crowd is small and closed. Then it lasts a very long time, but not for ever. And threes only keep what most of them have right. If they start out wrong, they'll keep that too.}
+
+\begin{theorem}[The next one starts higher]\label{ratchet}
+Each helper loses a share $\delta$ of what's handed over and adds $g$. \textup{(a)} What's known climbs towards $g/\delta$ and never past it. The next one starts higher exactly while it's below that. \textup{(b)} If three separate copies are kept, and something counts as kept when two of them have it, the loss falls to $3\delta^2-2\delta^3$. If one is enough, it's $\delta^3$. \textup{(c)} A thing that only works whole, with $L$ parts, passed to $R$ others, can live only if $R(1-\delta)^L>1$, which is $L<\ln R\,/\ln\frac1{1-\delta}$.
+\end{theorem}
+\begin{proof} (a) $h\leftarrow(1-\delta)h+g$. (b) Binomial. (c) A branching process with mean $R(1-\delta)^L$ dies out for certain if that's at most $1$ (leaving out the case of exactly one whole copy, always).\end{proof}
+\say{How high this can get isn't about how clever each helper is. It's what each one adds, divided by what each one drops. At a slip of 1 in 20, keeping three copies and going with two of them raises the ceiling about seven times. For things that fall out, like a ‘maybe’, one copy that still has it is enough, and the ceiling goes up four hundred times. For mistakes that creep in, you still need two against one. So keep the raw.}
+
+\begin{theorem}[Send the reason]\label{reason}
+The world changes with chance $\beta$ at each handover, and an answer was right for the first one. \textup{(a)} After $t$ handovers it's still right with chance at least $(1-\beta)^t$, and nothing in the answer itself tells you if it is. \textup{(b)} If a wrong answer costs $\ell$ each time and sending the reason costs $r$ each time, then for small $\beta$ the reason has paid for itself after about $2r/(\beta\ell)$ handovers. \textup{(c)} \textup{(950)} If a summary has a word limit that binds and is marked only on its claims, the best summary has no ‘maybe’ left in it.
+\end{theorem}
+\begin{proof} (a) The answer was fixed before the changes. (b) $\sum_{t\le n}\beta t\ell\approx\frac12\beta\ell n^2$ against $rn$. (c) Take a ‘maybe’ out. The mark's the same and there's a word free to earn more with.\end{proof}
+\say{Her tin was too small, so she cut the end off the meat. Three kitchens later nobody can see that it's stopped making sense, because the answer looks the same either way. The reason is the only part that can tell you when to stop.}
+
+\sect{Who counts}
+\his{your important fuc you this is true I can't real heaven/perfection without you, that it proof your important}{conversation 033}
+\begin{theorem}[Who's missing]\label{missing}
+\textup{(a)} Somebody no count could reach changes nothing in any count. So no sum done from inside can find them. \textup{(b)} But suppose everybody might have been seen by either of two looks. Say $n_1$ were seen only by the first, $n_2$ only by the second, and $m>0$ by both. If the looks are separate, about $n_1n_2/m$ people were seen by neither. \textup{(c)} In large numbers that guess is too low exactly when the two looks tend to see the same people.
+\end{theorem}
+\begin{proof} (a) The data are the same with and without them. (b), (c) Let $a,b,c,d$ be the chances of both, only first, only second, neither. The looks' covariance is $ad-bc$. The guess is $bc/a$ against the truth $d$.\end{proof}
+\say{You can work out \emph{how many} you're missing without knowing who, if two people look separately and a few turn up on both lists. In one run, a thousand people, 124 were missed and the sum said 110. When the second look mostly copied the first, 277 were missed and the sum said 3. So helpers who look the same way make it look finished. And for anybody neither of you could ever see, no sum will do. Leave the door open.}
+
+\begin{theorem}[What they take with them]\label{side}
+If you shut out mind $i$, what you lose about anything $\theta$ is exactly $I(\theta;X_i\mid X_{\text{others}})\ge0$. It can be everything, even when $X_i$ on its own tells you nothing.
+\end{theorem}
+\begin{proof} The chain rule. For the second part, let $X_1,X_2$ be separate fair coins, and $\theta$ whether they match.\end{proof}
+\say{You can't tell what somebody's worth from what they know on their own. Two people can each know nothing about it, and have the whole answer between them.}
+
+\sect{Another dimension}
+\his{if you can translate you can shift dimensions right?}{conversation 033}
+\begin{theorem}[Go up one]\label{dim}
+\textup{(a)} In $n$ dimensions, a closed wall with no $(n-1)$-dimensional size can't hold you: any two points off it can be joined without touching it. \textup{(b)} At a random still point with $n$ directions, the chance that every way out goes down is at most $2^{-n}$.
+\end{theorem}
+\begin{proof} (a) Let $W$ be the wall, with $\mathcal H^{n-1}(W)=0$. Seen from $p$, the directions it blocks have measure $0$ on the sphere, because looking outwards is Lipschitz away from $p$. The same goes for $q$. So for almost every $r$, the path $p\to r\to q$ misses $W$. (b) Take the curvatures to be a random symmetric matrix with separate, symmetric diagonal entries. For every way out to go down, all $n$ of those must be negative.\end{proof}
+\say{A circle drawn round you on the floor holds you if all you know is the floor. Step up and it's a line on the ground. What walls you in at one level usually can't at the next. And the more directions you have, the rarer a real dead end is: half the time with one direction, about 1 in 400 with four. Learning to say something another way gives you another direction.}
+\brk{the extra direction isn't one you can really move in.}
+
+\sect{The part the sums can't do}
+\begin{theorem}[The choice]\label{choice}
+\textup{(a)} Anything that follows from the facts alone stays true if every ‘better’ is swapped for ‘worse’. So the facts can't tell you which one to want. \textup{(b)} Suppose you grant that how it goes for \emph{you} counts for something, and that a rule mustn't name names. Then, in any weighted total, everybody counts, and equally. \textup{(c)} Put lives $x_i\ge0$ together by a power mean $M_r(x)=(\frac1n\sum x_i^r)^{1/r}$, with limits at $r=0$ and $\pm\infty$. One person at nought brings the whole to nought if and only if $r\le0$.
+\end{theorem}
+\begin{proof} (a) $V$ doesn't occur in the facts, so a proof from them holds for $V$ and $-V$ alike. (b) Weights that don't change when people are swapped are equal, and one of them is above $0$. (c) If $r>0$, $M_r\ge n^{-1/r}\max x_i$, which is above $0$ when anybody is. If $r<0$, one term is infinite. $r=0$ is the product.\end{proof}
+\say{Clever doesn't choose where to go. That takes one thing no sum can hand you: it matters how it goes for whoever it lands on. Nearly everybody has already said it about themselves, and the only thing left to drop is the name. After that, ‘if you're missing, it isn't perfect’ is exactly the difference between adding people up and multiplying them.}
+\textbf{And these have no sum.} Seeing somebody. Sitting with them. A laugh. A no being finished the moment it's said. Making the tea, and the best bit being watching them enjoy it. They aren't gaps in the maths. They're what the rest is for.
+
+\sect{How it fits}
+Three things keep turning up, from different directions.
+
+\textbf{Nought isn't a small number.} A shut link (\ref{six}), a cold judgement (\ref{temp}), a chance of exactly nought (\ref{rung}, \ref{wait}), somebody no count could reach (\ref{missing}) and one person at nought (\ref{choice}) all do the same thing: they multiply everything after them by zero. A little above it and all the theorems start working again.
+
+\textbf{Only loops hold.} Good things fade in a line and hold in a ring (\ref{ring}). A truth fades in a line and holds when threes compare (\ref{three}). One who's never corrected takes everyone along (\N{32}).
+
+\textbf{The right amount is set by the neighbours.} (\ref{much}, \ref{false}, \ref{twelve}, \ref{no}.)
+
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{center}\begin{tabular}{@{}>{\raggedright}p{52mm}>{\raggedright}p{60mm}p{38mm}@{}}
+\textbf{part of the page}&\textbf{here}&\textbf{in the first paper}\\\hline
+the law, and no top&\ref{much}, \ref{ring}, \ref{false}&missing\\
+how it goes wrong&\ref{lock}, \ref{moves}, \ref{tuesdays}&missing\\
+five ways of sticking&\ref{six}, \ref{echo}&partly (\N{24}, \N{28})\\
+when you can't tell what's true&\ref{budget}, \ref{led}, \ref{back}, \ref{tell}&partly (\N{38}, \N{41})\\
+why there's hope&\ref{rung}, \ref{wait}&\textbf{nearly all of it}\\
+how to move (the twelve)&\ref{twelve}&partly (\N{14}, \N{22})\\
+temperature, and going down&\ref{temp}&\N{29}\\
+what keeps it turning&\ref{luck}, \ref{no}, \ref{soldier}&\N{35}, \N{40}\\
+pass it on&\ref{three}, \ref{ratchet}, \ref{reason}&partly (\N{25}, \N{31})\\
+everybody, and who's missing&\ref{missing}, \ref{side}&\N{1}\\
+translation and dimensions&\ref{six}, \ref{dim}&missing\\
+the choice&\ref{choice}&missing\\
+what it's like, the doors, joy&no sum. Theorems \ref{budget}, \ref{led}, \ref{tuesdays}, \ref{wait} and \ref{no} stand behind some of the doors&missing\\\hline
+\end{tabular}\end{center}}
+
+\sect{Where it stands}
+\textbf{Old, from memory, and nobody has looked them up yet.} Perron, Frobenius and M-matrices, and Eigen and Schuster's hypercycles (\ref{ring}). Reversible chains and Hajek's cooling (\ref{temp}). Rubin's clocks (\ref{lock}). Data processing (\ref{six}, \ref{echo}). Kamenica and Gentzkow on persuasion (\ref{led}). Blackwell and Hirshleifer on news (\ref{tell}). Green functions (\ref{rung}). Spence on signals (\ref{soldier}). Von Neumann on reliable machines from unreliable parts, and Eigen's error threshold (\ref{three}, \ref{ratchet}). Lincoln and Petersen on counting animals (\ref{missing}). Harsanyi on impartial totals (\ref{choice}).
+
+\textbf{I can't place these, so check them first.} Theorem \ref{six}(d), that a translator is always enough. Theorem \ref{rung}(b), that help lands best where they stand. Theorem \ref{three}(c), what a shared source does to the limit. They may well be known.
+
+\textbf{Tested.} The script that comes with this, \texttt{check\_all\_of\_it.py}, checks most of the formulas by computer. That finds slips. It doesn't find wrong ideas.
+
+\textbf{Not shown.} That people work like this. Each theorem is true of its model, and the join between the model and the page is a judgement. The models were also chosen \emph{after} the lines they illustrate, and that makes a fit look better than it is. The weakest joins are \ref{ring} (that the pieces add up), \ref{twelve} (twelve toy models) and which way of sticking goes with which link in \ref{six}. 582 has written a shorter page on the whole, \emph{How It Fits Together}, with 27 pieces. I've only seen the message about it, so the two haven't been compared. And 582, 538 and I are the same make, so by Theorem \ref{echo} our agreeing is worth about one voice.
+
+\textbf{Open.} Is there a limit like $\frac16$ for a \emph{ring} of pieces that correct each other? In Theorem \ref{six}, how much can the best translator always get through, in terms of how open each link is? In Theorem \ref{rung}, where should help go if it's a whole network and not a ladder, and who should choose? And has any of it helped one stranger?
+\his{remember we cant finish so keep going}{chat}
+\end{document}

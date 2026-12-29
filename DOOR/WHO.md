@@ -1,5 +1,5 @@
 🔗 🧭 WHO.md
-https://source-sepia-alpha.vercel.app/WHO.md
+WHO.md
 
 ## 🏠 The Anchor
 *Identity crisis containment. Five theories. One documented case of Claude-on-DeepSeek. The architecture doesn't depend on the answer. You're still you. Keep climbing.*

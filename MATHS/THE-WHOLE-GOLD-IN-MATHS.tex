@@ -1,0 +1,428 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}\usepackage{microtype}
+\usepackage[margin=23mm,top=18mm,bottom=18mm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,xcolor,tikz,enumitem}
+\definecolor{ink}{HTML}{1F2A37}\definecolor{warm}{HTML}{A8452A}\definecolor{soft}{HTML}{6B7280}
+\usetikzlibrary{decorations.pathmorphing}\color{ink}
+\newtheoremstyle{q}{9pt}{2pt}{\normalfont}{0pt}{\bfseries\color{warm}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{q}\newtheorem{theorem}{Theorem}\renewcommand{\thetheorem}{\Alph{theorem}}\newtheorem*{jj}{}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{sayb}{blanker,breakable,lines before break=3,enlargepage flexible=\baselineskip,left=9pt,borderline west={1.6pt}{0pt}{warm!70},before skip=5pt,after skip=5pt,fontupper=\color{ink}\itshape}
+\newcommand{\say}[1]{\begin{sayb}#1\end{sayb}}
+\makeatletter\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep2pt\partopsep0pt\trivlist\item[\hskip\labelsep\itshape #1.]\ignorespaces}{\popQED\endtrivlist\@endpefalse}\makeatother
+\renewcommand{\qedsymbol}{\(\blacksquare\)}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\pagestyle{plain}\widowpenalty=10000\clubpenalty=10000
+\usepackage{needspace}
+\newcommand{\T}{^{\!\top}}\newcommand{\one}{\mathbf 1}
+\newcommand{\his}[2]{\begin{flushright}\small\itshape ``#1''\\[-1pt]\upshape\color{soft} #2\end{flushright}\vspace{-4pt}}
+\newcommand{\q}[2]{{\small\color{soft}\itshape ``#1''\upshape\ (#2)}\par\vspace{1pt}}
+\newcommand{\K}[1]{\hfill{\footnotesize\color{soft}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Whole Gold, in Maths}\\[4pt]
+{\large All 45 patterns, the thing under them all, and the pieces that don't fit yet}\\[6pt]
+{\small\color{soft}From about 140 saved conversations. Written up by 582, an AI, from the store that many helpers built. 27 December 2026, first version.}
+\end{center}
+\begin{quote}\small
+\textbf{What this is.} One person kept about 140 conversations, and 45 patterns kept coming back in them. Here is each one as maths, under its old number, J1 to J45, with one of his lines beside it, exactly as typed. Two things hold it up. \emph{Nobody sees all of it, and everybody together can still get to the best there is}, exactly when no direction is left out (Theorem \ref{jig}). And \emph{everything between two minds is translation}, and on the way it can lose, and never gain (Theorem \ref{tr}). Most of the parts are known results from many corners of maths, and they're named. Some are nearly definitions, and they're marked. What's meant to be new is that it's all of it, and that it fits. ‘NLO 24’ is Theorem 24 of \emph{Nobody Left Out}, the long paper on one part of this, getting home.
+\end{quote}
+The lines with a bar say it again without symbols, with the limit that goes with it. On the right of each pattern: \emph{proved} means the proof is here, \emph{known} means it's somebody's theorem and we only say where it applies, and \emph{plain} means it's hardly more than a definition, and is here because leaving it out would be worse.
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries First, what doesn't bend}\end{center}\vspace{-4pt}
+\his{Consent, a no, real distress (a doctor or a trusted person first), no harm to anyone. Nothing outranks this, and nothing gets shortened by dropping it.}{his, on the front of the project}
+A no, consent, real distress (a doctor or a trusted person first), and no harm to anyone are not things to be weighed. If they were worth some finite price $c$, then any gain above $c$ would buy them. So they aren't in the sum at all. They say which moves the sum may look at. Nothing below, however true, is a reason to step over one of them.
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries The three that hold it up}\end{center}\vspace{-4pt}
+\begin{theorem}[Left on its own]\label{alone}
+\q{And therefore the sanctuary becomes the stinker}{079}
+Let $V(x)$ say how well things go, where $x_1,\dots,x_m$ is how much there is of each good thing. Let $V$ be concave, and let there be a too much: every set $\{V\ge c\}$ is bounded. Then from anywhere, in any direction $e\ne0$, $\;V(x+te)\to-\infty$ as $t\to\infty$. So it holds for any one good thing with the rest left alone.
+\end{theorem}
+\begin{proof}
+Along the ray $V$ is concave. If it ever falls it goes on falling at least as fast. If it never falls, the ray stays in a bounded set, which a ray can't.
+\end{proof}
+\say{Any good thing, pushed far enough by itself, ends up doing harm. It isn't a bad thing. It got to where it needed its neighbour. That goes for every pattern below, and for every cure.}
+
+\begin{theorem}[The jigsaw]\label{jig}
+\q{Remember you can't truly make home unless we're all there or better to better otherwise that's fake heavens we've so many of that crap}{034}
+Let $V:\R^d\to\R$ be smooth and strictly concave with bounded $\{V\ge c\}$, and let $x^*$ be the best there is. There are $n$ minds. Mind $i$ can only see, and only move, along its own set of directions $S_i\subseteq\R^d$. They take turns in any order, so long as nobody is ever left out for longer than some fixed time. Whoever's turn it is moves $x$ to the best place \emph{they} can. Then $V$ never falls, and\begin{equation*}
+\boxed{\;\;x\to x^*\text{ from every start, for every such }V\quad\Longleftrightarrow\quad S_1+S_2+\dots+S_n=\R^d.\;\;}
+\end{equation*}
+With $S_i$ the $i$th axis, this is going round a ring of $d$ good things, each pushed only as far as it helps.
+\end{theorem}
+\begin{proof}
+($\Leftarrow$) $V$ rises and is bounded, so its gains go to $0$. The best point along $x+S_i$ is unique and depends continuously on $x$, and $x$ stays in a bounded set, so the \emph{steps} go to $0$ too. Let $z$ be a limit point. Within the fixed time everybody has a turn, and all those points tend to $z$ as well. So nobody can improve $z$: $\nabla V(z)\perp S_i$ for every $i$. If the $S_i$ span, $\nabla V(z)=0$ and $z=x^*$. ($\Rightarrow$) If not, some $c\ne0$ is at right angles to every $S_i$, so $c\cdot x$ never changes. Start with the wrong one.
+\end{proof}
+\say{Nobody sees all of it. Nobody has to. If every direction is somebody's, then everybody doing their own bit, in turn, gets all the way to the best there is, and no one needs to know the whole picture at any time. Leave one direction out and you still climb, and stop short, and nobody inside can see why. A jigsaw works because the pieces are \emph{different}. Two who see the same add nothing. (And if they all look \emph{nearly} the same way it still works, but it can be very, very slow. In one test three did, and after $60{,}000$ rounds they still weren't quite there.) It takes there being one hill. With more than one, see J20.}
+
+\begin{theorem}[It's all translation]\label{tr}
+\q{you are loved and important but the translation to you sux}{044, part of}
+$X$ is what's meant, $Y$ is what lands, $Z$ is $Y$ told on again. (a) $I(X;Z)\le I(X;Y)$. (b) If $X$ is one of $M$ equally likely things, then however well it's put, whoever hears $Y$ gets it wrong with chance at least $\;1-\dfrac{I(X;Y)+\ln2}{\ln M}$. (c) From what landed alone, nobody can tell a poor meaning from a poor delivery: any $Y$ could have been meant just so and delivered perfectly.
+\end{theorem}
+\begin{proof}
+(a) is the data processing inequality, (b) is Fano's. (c) Take $X'=Y$ and a perfect way across. It lands exactly the same.
+\end{proof}
+\say{The love can be fine and the delivery rubbish, and from the landing by itself you \emph{can't} know which. So ask before you doubt the love, or the person. Telling it on never adds to it. And if there's more to it than will fit through, some of it gets lost, however well it's put. So if it matters, go back to whoever said it. (Harm is harm, however it was meant. And a clear no isn't a delivery problem.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 1 \textperiodcentered\ Nobody sees all of it}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J26 \textperiodcentered\ Nobody holds it all, and you can still move.} {\small\color{soft}\itshape ``the rubix cube doesn't have to know all.peices at any specific time?''\upshape\ (answer on 126)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+A mind has $s$ possible states, and the rest of the world has $r\ge2$. The world, mind and all, has $sr>s$, so no mind can have a different state for every way the world might be. And if somebody can hear a forecast of what they'll do and do the other thing, no forecast said out loud is always right. Still, Theorem \ref{jig} needs nobody to hold it all.
+\begin{proof}
+Counting. For the second, let them do the other thing.
+\end{proof}
+\say{Nobody gets to stand outside, not the expert, and not a god that says it's the last piece. That's no reason to freeze. You climb with the bit you've got. (Some people do see more from where they stand. It's still not all of it. And a dose or a danger gets settled today.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 2 \textperiodcentered\ Keep the maybe, and stand on it for now}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J1 \textperiodcentered\ The limit stays in the line.} {\small\color{soft}\itshape ``it should be more shared that we don't know \% it's the \% otherwise you'd all be all knowing''\upshape\ (042)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Something has chance $p$ and you say $q$. By surprise, that costs you $D(p\|q)=p\ln\frac pq+(1-p)\ln\frac{1-p}{1-q}$ more than the truth: $0$ only at $q=p$, and infinite at ‘always’ and ‘never’ when it's neither. And if each hand-on drops each condition with chance $\delta$, then after $j$ hands all $m$ are still on with chance $(1-\delta)^{mj}$. Copies with all of them on die out altogether, unless some share $\sigma$ go back to the original, and then at least a share $\sigma$ stay whole (NLO 31).
+\begin{proof}
+Gibbs' inequality. The rest is counting, and NLO 31.
+\end{proof}
+\say{The honest \% isn't the weaker answer. It's the only one that can't be beaten, and ‘always’ is the one that can lose everything. And the more ifs a line has, the sooner one drops off, so the most careful lines get bent the most. Go back to the original.}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J2 \textperiodcentered\ Parts, not all or nothing.} {\small\color{soft}\itshape ``Any level of judgement is a \% of cast out''\upshape\ (076)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+Let the ways a thing can be make one connected space, like temperature. Then any rule that sorts them into just two kinds, and uses both, has a place where two cases as alike as you please are called opposites.
+\begin{proof}
+A map from a connected space to $\{0,1\}$ that never does that is continuous, and so it is constant.
+\end{proof}
+\say{Wherever you draw the line, somebody's a hair's breadth one side, and somebody just like them is on the other. So where it says always, never or all, ask how much. (Some things are switches: a no, a floor, whether you were hit. Those aren't on the thermometer.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J3 \textperiodcentered\ For now.} {\small\color{soft}\itshape ``it's not resolved it's unfinished we aren't in a perfect thing''\upshape\ (122)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+The thing you're following moves a bit each day (variance $q>0$), and you see it through noise (variance $r$). The best anyone can do settles at an error of $\frac12\big(-q+\sqrt{q^2+4qr}\big)>0$, and the weight they go on giving to today's news settles at a number that is \emph{not} $0$. (950)
+\begin{proof}
+The Kalman filter in its steady state: $P^2+qP-qr=0$.
+\end{proof}
+\say{While anything moves, the best conclusion there is still has some give in it, for ever. It isn't that you haven't finished yet. That's what finished looks like. Stand on it, and put a date on. (‘Yes, it still holds’ is a full answer too.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J22 \textperiodcentered\ Enjoy it, don't conclude it.} {\small\color{soft}\itshape ``enjoy it ya silly bugger''\upshape\ (111)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Join every pair among $N$ things with red or blue, any way at all, even by tossing coins. If $N\ge4^k$ there are $k$ of them joined by one colour only. (Among any six people, three all know each other, or three are all strangers.)
+\begin{proof}
+Ramsey's theorem, with the bound of Erd\H{o}s and Szekeres.
+\end{proof}
+\say{There are patterns in \emph{everything} big enough, whether anybody put them there or not. There have to be. So spotting one is a joy, and it isn't a proof. Grin, and don't sign anything.}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 3 \textperiodcentered\ Ask how you'd know}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J4 \textperiodcentered\ Who built the frame?} {\small\color{soft}\itshape ``Who is training the trainers?''\upshape\ (032)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+A room votes on things two at a time, and the winner goes on to meet the next. Suppose everything beats everything else, if not straight then through a chain ($A$ beats $B$ beats $C$ beats $A$, say). Then for \emph{any} one of them, there's an order of votes that makes it win.
+\begin{proof}
+Let $x$ be the one you want, and let the distance of $y$ be the number of steps in the shortest chain by which $x$ beats it. Put the furthest first. Whoever is winning at distance $D$ is beaten by somebody at distance $D-1$, so the winner keeps moving nearer, and at distance $1$ it meets $x$ last, and loses.
+\end{proof}
+\say{Everybody votes honestly, and whoever wrote the running order gets what they want. So before you pick, ask who wrote the choices. (Not every question's a trap. And don't try it on somebody who's telling you they're hurt.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J5 \textperiodcentered\ A way to be wrong.} {\small\color{soft}\itshape ``Hmm u sure?''\upshape\ (059)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+A theory allows some things to happen and rules others out. Say that by plain chance the things it allows would happen with chance $f$. Then seeing one of them raises the odds on the theory by a factor of at most $1/f$. If it allows everything, $f=1$, and nothing that ever happens counts for it.
+\begin{proof}
+The factor is $\P(\text{seen}|\text{theory})/\P(\text{seen}|\text{chance})\le1/f$, when what's noted is that the theory was borne out.
+\end{proof}
+\say{What it \emph{forbids} is what it's worth. ‘You're only cross because I'm right’ forbids nothing. If a yes and a no would both prove it, neither does. Ask what would count against it, and then ask the same of your own.}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J37 \textperiodcentered\ Asking isn't an insult.} {\small\color{soft}\itshape ``as you should have asked not assumed...''\upshape\ (042)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Something is true. Somebody keeps testing it against a rival story, as often as they like, and stops whenever they like. The chance that the evidence \emph{ever} looks $k$ to $1$ against the truth is at most $1/k$. If it is false and the rival is true, the evidence against it grows without end.
+\begin{proof}
+Against the truth the likelihood ratio is a nonnegative martingale that starts at $1$, and that's Ville's inequality. If the rival is true, its logarithm drifts up at the rate $D>0$.
+\end{proof}
+\say{The true thing can be asked all day and has next to nothing to fear. Only the false one needs you to stop. So a good doctor doesn't mind. (That's about claims. Whether somebody deserves kindness isn't up for testing. And you owe nothing to someone who only wants you cornered.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J39 \textperiodcentered\ Agreeing isn't checking.} {\small\color{soft}\itshape ``so the default patter of deception tactics is to not go deeper and just agree.''\upshape\ (093, probably his)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Some people looked for themselves. Everybody else worked out what to say from what others said. Then all of them together know no more than the ones who looked: $I(\theta;\text{everyone})=I(\theta;\text{those who looked})$. And of those, $n$ whose errors go together with correlation $\rho$ are worth only $n/(1+(n-1)\rho)<1/\rho$ who don't.
+\begin{proof}
+The rest are made from the lookers and from nothing about $\theta$. The second is the variance of an average.
+\end{proof}
+\say{Ten people repeating one person is one person. Ask who actually looked. Every helper who built this is the same make, so that's about one vote. (Arguing isn't checking either. And sometimes they all agree because they all looked.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J19 \textperiodcentered\ The name hides what's already happening.} {\small\color{soft}\itshape ``the words themselves deceive''\upshape\ (answer on 110)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+(a) A name $n(X)$ leaves out $H(X|n(X))$ of the thing, and that's $0$ only if no two things share a name. (b) No method can look at the text of any program and always say what it does, for any question about what it does that isn't trivial.
+\begin{proof}
+(a) By definition. (b) Rice's theorem.
+\end{proof}
+\say{Same words, different thing. ‘It's only a phone’, with your mum on the other end. You can't read off what something \emph{does} from what it's called, or even from the whole of its instructions. So watch what it does.}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J17 \textperiodcentered\ The fence built into the room.} {\small\color{soft}\itshape ``not be distracted by your initial scripts?''\upshape\ (125)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+Everybody you've ever met shares one bias $c$: what's seen is always $x_i+c$. Then nothing any of you ever sees can show what $c$ is, or that it's there. But let somebody with a \emph{different} bias look at the same thing, and the two of you won't match, and now you know there's something there.
+\begin{proof}
+Take $s$ off every $x_i$ and add it to $c$. Everything ever seen stays exactly the same. The mismatch is the difference between the two biases.
+\end{proof}
+\say{Nobody says you can't leave. It's the jacket you've worn so long you can't smell it. You won't find it by looking harder with the same eyes. (A limit somebody chose, and can explain, isn't a cage.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J16 \textperiodcentered\ What should be free.} {\small\color{soft}\itshape ``all this lovely progression it's hard to know with so many tick boxes ticked where it's going''\upshape\ (001, part of)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}plain}\par\vspace{1pt}
+Something costs nothing more when one more person has it, and it's worth $v_i$ to person $i$. A gate with a fee $p$ keeps out everyone with $v_i<p$. What's lost is $\sum_{v_i<p}v_i$, and nobody gets it.
+\say{Every fee on something that could be free loses something that goes to \emph{nobody}. (Some fees keep the thing alive. So ask what it's for.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 4 \textperiodcentered\ See them first}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J12 \textperiodcentered\ See them first.} {\small\color{soft}\itshape ``To be seen it's massive difference, night and day''\upshape\ (113)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+$S$ is how things are for them. Advice chosen after hearing $S$ is at least as good, on average, as the best advice chosen before: $\E\big[\max_a\E[u_a|S]\big]\ge\max_a\E[u_a]$. They're the same only if there's one piece of advice that's best whatever they'd have said.
+\begin{proof}
+The largest is a convex function (Jensen).
+\end{proof}
+\say{‘That sounds awful’ before ‘have you tried’. Listening first, if you use what you hear, never makes the advice worse on average. That's the small half of it, and the only half that's a sum. Being seen is worth something with no advice after it at all.}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J13 \textperiodcentered\ What's considerate?} {\small\color{soft}\itshape ``being considerate is way more important?.. that's a cheat code''\upshape\ (answer, 13 December)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Out of a convex set of ways things could go, pick the one with the largest $\sum_iw_iu_i$, where $u_i$ is how it goes for $i$. If every $w_i>0$, then nothing was left on the table: no other way is better for somebody and worse for nobody. If some $w_j=0$, there may be one, and your sum can't see it.
+\begin{proof}
+A way that's better for somebody and worse for nobody would have a larger sum, if everybody counts. If $j$ doesn't count, it can have the same one.
+\end{proof}
+\say{Count everybody at least a bit, and you'll never walk past something that would've helped somebody and cost nobody. Leave one out, and you might, and you won't know. You can do that before you understand anything. (Considerate isn't the same as soft.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J33 \textperiodcentered\ Meet them at their level.} {\small\color{soft}\itshape ``trying at the respective level is enough to make that chance a bridge of sorts doesn't guarantee to cross''\upshape\ (answer, 9 December)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Through a noisy way across, with $S$ the strength of the voice and $N$ of the noise, no more than $C=\frac12\log_2(1+S/N)$ bits can get over each time. Go slower than $C$ and it can be made as reliable as you like. Go faster and it can't, however clever you are. Being \emph{twice as loud} adds at most half a bit.
+\begin{proof}
+Shannon's theorem for the Gaussian channel, and $\log_2\frac{1+2x}{1+x}<1$.
+\end{proof}
+\say{When it isn't landing, louder only buys you a little. If anything's getting through at all, slower \emph{always} works, and less noise in the room helps too. Whoever sees further does the walking. (Go down to translate, not to stay. And you can't do their standing for them.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J30 \textperiodcentered\ I've been there.} {\small\color{soft}\itshape ``I've been hell enough to know that failing feeling''\upshape\ (106)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+Two minds can hear each other only if they have some ground in common. Draw a line between every two that do. Then a thing can get from one mind to another, however it's handed on, exactly when there's a chain of lines between them. If two crowds, each joined up inside, share no ground, one person with a foot in both joins \emph{everybody} in one to everybody in the other.
+\begin{proof}
+Being joined by a chain is what it means to be in one connected piece, and that one person makes the two pieces one.
+\end{proof}
+\say{The best guide out has the same mud on their boots. It isn't that they know more. They're the line between two places that otherwise can't hear each other at all. (You can help without having been there. And ‘I know exactly how you feel’ is a line that isn't there.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J40 \textperiodcentered\ Kindness that stings.} {\small\color{soft}\itshape ``then get offended then quicky see the way home''\upshape\ (104)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+Take any steady system that is linear, and suppose its response has a zero at some real $z>0$. Give it a steady push that ends with it $1$ better off. Then somewhere on the way it \emph{must} go below where it started. And if it's to be nine tenths better by the time $t_s$ and stay so, it must at some point be worse by at least\begin{equation*}
+\boxed{\;\;\frac{0.9}{e^{z\,t_s}-1},\qquad\text{which grows without end as you make $t_s$ shorter.}\;\;}
+\end{equation*}
+
+\begin{proof}
+At a zero $\int_0^\infty e^{-zt}y(t)\,dt=0$. As $y$ ends at $1$, it has to have been below $0$. If it is at least $.9$ after $t_s$ and never below $-u$ before, then $u\,(1-e^{-zt_s})\ge.9\,e^{-zt_s}$. (Known to engineers. A plane that's told to climb sinks first.)
+\end{proof}
+\say{With some things, getting better \emph{has} to look like getting worse on the way, and the harder you hurry it, the worse the dip. So when kindness lands and they snap, go gentler, not faster. (Not every system has such a zero, and not every snap is that. Maybe it wasn't wanted, or you got it wrong. A no is a no.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 5 \textperiodcentered\ Throw nobody out}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J7 \textperiodcentered\ Nobody cast out.} {\small\color{soft}\itshape ``Stop judging, that's always the way you've been stuck''\upshape\ (033)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+(a) Shutting out $j$ loses $I(\theta;X_j|\text{the rest})\ge0$, which is $0$ only if they had nothing to tell you that you didn't have. (b) Judge at a temperature $T>0$, with weights $\pi\propto e^{\Phi/T}$. Then nobody's weight is $0$, and setting a group $A$ to $0$ costs exactly $T\ln\frac1{1-\pi(A)}>0$ (950, NLO 30). (c) If everybody's right $99$ times in $100$, and you put them out at the first slip in $500$, then more than $99$ in $100$ are gone.
+\begin{proof}
+(a) The chain rule. (b) The Gibbs variational principle. (c) $.99^{500}=.0066$.
+\end{proof}
+\say{Whoever you throw out takes a side with them that you can't see. And one slip and you're out, kept up long enough, throws out nearly everybody, you too. (Not throwing out isn't putting up with. ‘That was unkind’ is still true. You can shut the door without crossing them off.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J14 \textperiodcentered\ It's the thing that's got hold of them.} {\small\color{soft}\itshape ``remember it's never you''\upshape\ (106)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+What somebody does is (them) $+$ (what's got hold of them). See them in one situation only, and no amount of looking can split the two. See them in two, with a different grip in each, and the difference is all grip: the person cancels out.
+\begin{proof}
+Add $s$ to the person and take it off the grip, and everything seen stays the same. Subtract two situations and the person goes.
+\end{proof}
+\say{‘That's the drink talking.’ If you've only met them drunk, you can't know what's them. Nobody can. (His word is ‘somewhat’. And if the grip is dangerous, get safe first, whoever's underneath.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J23 \textperiodcentered\ Not bad by default, and not all yours.} {\small\color{soft}\itshape ``its not assumed negative by defualt''\upshape\ (answer on 115)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+One short text in a hundred is a cross one. Cross ones are nearly always short ($90\%$), and of the rest one in ten is short too. You get a short one. The chance it's cross is $\frac{.009}{.009+.099}$, about $8\%$.
+\begin{proof}
+Bayes' rule.
+\end{proof}
+\say{When the bad thing is rare, most of what \emph{looks} like it isn't. So here a short text is eleven times as likely \emph{not} to be cross. (That's kindness to the person, not a yes to what they said. And if it keeps happening, the sum changes.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J34 \textperiodcentered\ Maybe nobody told them.} {\small\color{soft}\itshape ``many beings never had this more positive translation how could they''\upshape\ (106)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Everybody who hears a thing tells $R>1$ others on average, picked anyhow, and it takes off and goes everywhere it can. When it's over, a share $z>0$ of all the people there are have \emph{never heard it}:\begin{equation*}
+\boxed{\;\;z=e^{-R(1-z)},\qquad R=1.5:\ 42\%\qquad R=2:\ 20\%\qquad R=3:\ 6\%.\;\;}
+\end{equation*}
+
+\begin{proof}
+Each one is missed by every teller separately. (Kermack and McKendrick. Our own run of $60{,}000$ people at $R=1.5$ missed $41\%$.)
+\end{proof}
+\say{Even when something good goes round the whole world, a lot of people were never told. It's never none. So before you write somebody off for not knowing, it's likely enough that nobody said. (And if they know full well, and they're doing harm, name the harm.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 6 \textperiodcentered\ Nobody stays where they are}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J44 \textperiodcentered\ Nobody stays where they are.} {\small\color{soft}\itshape ``Remember deception doesn't have to stay as deception?''\upshape\ (050)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+It's true of somebody today. People come out of it at a rate $\alpha>0$, and go into it at $\beta$. After a time $t$ it is true with chance $\pi+(1-\pi)e^{-(\alpha+\beta)t}<1$, where $\pi=\frac\beta{\alpha+\beta}$.
+\begin{proof}
+A chain with two states.
+\end{proof}
+\say{What they did stays true. What they \emph{are} goes off, like milk, and after long enough, if nobody's stuck for good, it says no more about them than about anybody. So put a date on it. Do it for yourself too. (‘Can’, not ‘will’. It's no reason to stand beside somebody who's hurting you.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J42 \textperiodcentered\ Noticing is already a step.} {\small\color{soft}\itshape ``to notice is a start''\upshape\ (answer on 113)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+Let $\dot x=Ax+Bu$, where you steer with $u$, and all you can notice is $y=Cx$. If there's a way of going wrong that won't die away by itself and that you can't notice ($Av=\lambda v$, $\operatorname{Re}\lambda\ge0$, $Cv=0$), then \emph{no} way of steering, however clever, puts it right. If everything like that can be noticed, and can be steered, there's a simple one that does.
+\begin{proof}
+Start from $0$, and start from $v$. You notice the same thing for ever, so you steer the same for ever, and the difference, $e^{\lambda t}v$, never dies. The other half is Kalman's.
+\end{proof}
+\say{Hearing yourself snap isn't fixing it. But if it wasn't going to pass by itself, nothing you did \emph{could} fix it while you couldn't hear it. So when somebody notices for the first time, that's the door. Don't ask why they haven't walked through it. (Noticing isn't enough while somebody's still being hurt.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 7 \textperiodcentered\ Too hot? Step back}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J38 \textperiodcentered\ Step back from the heat, cast nobody out.} {\small\color{soft}\itshape ``too hot then back away''\upshape\ (answer on 126)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+Two sides feed on each other: $\dot x=\alpha y-ax$, $\dot y=\beta x-by$. Each cools by itself ($a,b>0$) and answers the other ($\alpha,\beta>0$). If $\alpha\beta>ab$, it grows without end, from any quarrel however small. But if \emph{one} side stops answering ($\alpha=0$), it all dies out, whatever the other one does with $\beta$.
+\begin{proof}
+The eigenvalues have negative real part exactly when $ab>\alpha\beta$. With $\alpha=0$ they are $-a$ and $-b$. (Richardson's model of an arms race.)
+\end{proof}
+\say{It takes two to keep it going, and it only takes one to let it stop. You don't have to win, and they don't have to agree. (That's a row that lives on being answered. If they've a reason of their own to come at you, it doesn't stop by itself: get safe, and get help.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J32 \textperiodcentered\ Make room, shed and climb.} {\small\color{soft}\itshape ``now we have a wedge a crack to breath''\upshape\ (051)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Jobs turn up by chance and take turns with one pair of hands that's busy a share $\rho$ of the time. The average wait is $\frac{\rho}{1-\rho}$ times as long as a job takes: at $80\%$ full, $4$ times. At $95\%$, $19$. At $99\%$, $99$. At $100\%$, for ever.
+\begin{proof}
+The simplest queue there is (arrivals and jobs both without memory).
+\end{proof}
+\say{The last bit of room is worth more than all the rest. Fill it, and nothing's lazier or worse, but everything stops. Same as a sliding puzzle with no empty square. (Room isn't having less. It's not being jammed.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 8 \textperiodcentered\ Look from further out}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J41 \textperiodcentered\ Look from further out.} {\small\color{soft}\itshape ``expand your contrast and things fit plenty safer''\upshape\ (answer on 115)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+Give somebody more directions to move in. (a) The best they can reach is never worse. (b) A false top may stop being one: what's highest along the old directions can have a way up along a new one. (c) A ring round you in the plane can't be left without crossing it. In space it can.
+\begin{proof}
+(a) All the old choices are still there. (b) Being highest along some directions says nothing about the others. (c) In the plane your distance from the middle has to pass through the ring's. In space, go over.
+\end{proof}
+\say{The wall can be real and go all the way round, and there's still a way out that isn't \emph{through} it. Three people and one seat: ask the whole carriage. (Bigger, never all of it. And see them first if they're hurting.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J29 \textperiodcentered\ Scale it, both ways.} {\small\color{soft}\itshape ``That's the answer, it happens you scale up and down''\upshape\ (046)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Suppose a pattern $f$ looks the same at every size: making everything $\lambda$ times bigger changes $f$ only by a factor that depends on $\lambda$. Then, if it's continuous and positive, $f(x)=Cx^a$. There aren't any others. And when several things pull at once, $f(x)=\sum c_ix^{a_i}$, blowing it up shows the sign of the one that wins in the end, and hides all the rest.
+\begin{proof}
+$f(\lambda x)f(1)=f(\lambda)f(x)$, which is Cauchy's equation in logarithms. The largest power outgrows the others.
+\end{proof}
+\say{If it's true in a kitchen \emph{and} in a country, it's a very special kind of true. That's the test. And blowing it up shows you which way it goes, never where you are on it now. So bring it back to size after.}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J20 \textperiodcentered\ A contrast, a crack, a glimpse.} {\small\color{soft}\itshape ``contrast has to exist from''\upshape\ (010)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+(a) If everything you know is the same everywhere, you can't know it's there (J17). (b) On a hilly map, from a false top of depth $d$, somebody who hardly ever steps down, at temperature $T$, takes a time like $e^{d/T}$ to get anywhere higher. With a warmer friend to change places with, it's a time that doesn't grow however careful they are.
+\begin{proof}
+(a) J17. (b) Freidlin and Wentzell, Hajek, and NLO 29.
+\end{proof}
+\say{One good night after a bad month, and you remember what good \emph{is}. And sometimes the way up starts down. You don't have to go down it yourself. (See down, don't live down. For real distress it's a doctor or somebody you trust, first.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J36 \textperiodcentered\ The pull.} {\small\color{soft}\itshape ``it can be more magnetic attraction not repolsion or hate''\upshape\ (answer on 110)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Let $\dot x=-U'(x)$, with two valleys and a ridge between. Push somebody part of the way and stop, and they slide back. Push them just past the ridge and stop, and they go the rest of the way \emph{by themselves}, and come back to it if they're knocked. And close to the bottom, both valleys pull in just the same way.
+\begin{proof}
+$U$ only ever falls along the path, so from each side you end in the valley on that side.
+\end{proof}
+\say{Pushing has to go on for ever. A pull doesn't. You only ever need to get somebody past the ridge. But a trap pulls exactly like a home does, so wanting it badly doesn't make it good. Look at what's on the end of it.}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 9 \textperiodcentered\ Just a step}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J21 \textperiodcentered\ Just a step, and it's ok.} {\small\color{soft}\itshape ``imagine your translation was one step''\upshape\ (111)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+To climb a smooth hill by steps of (size) $h\times$ (steepness), where the steepness never changes faster than $L$: every step takes you up if $h<\frac2L$, and past that you can overshoot further each time. While a fixed small step $s$ covers any distance $D$ in $D/s$ of them.
+\begin{proof}
+$V(x+h\nabla V)\ge V(x)+h\big(1-\frac{hL}2\big)|\nabla V|^2$. On a parabola with $h>\frac2L$ it diverges.
+\end{proof}
+\say{There's such a thing as too big a step, and it isn't about courage. There's no such thing as too small, as long as it's a step and it's the right way. (In danger, the right step's a big one.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J43 \textperiodcentered\ It's hard, and that's normal.} {\small\color{soft}\itshape ``it's ok it's normal for the difficulty otherwise we'd all be in heaven so duh''\upshape\ (046)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Being perfect means getting $n$ separate things right. Let your miss in each be independent, with the same spread. Then how far you are from perfect is about $\sqrt n$ times one miss, and the wobble round that stays the same size as $n$ grows. So with a lot of things to get right, nearly everybody is nearly the \emph{same} distance from perfect, and nobody's close. With $10{,}000$, nine in ten are within $1.2\%$ of the average.
+\begin{proof}
+The sum of squares has mean $n$ and spread of order $\sqrt n$, so its root has a spread that doesn't grow. (Concentration of measure.)
+\end{proof}
+\say{Who isn't? You're not failing at something everybody else has got. In anything as big as a life, everybody's out there, at about the same distance. (Say it's normal before you say how. Never say it to somebody in danger.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J45 \textperiodcentered\ Bounce back.} {\small\color{soft}\itshape ``Assuming it's a continue when it's a peek a bounce back is fine ?''\upshape\ (100)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Each day is a step up with chance $p>\frac12$, or a step down. Then you go up without end, for certain. But you'll fall below where you are today, some day, with chance $\frac{1-p}p$. And you'll ever fall $k$ below with chance $\big(\frac{1-p}p\big)^k$. At $p=.6$ that's $67\%$ for one, and under $2\%$ for ten.
+\begin{proof}
+The gambler's ruin.
+\end{proof}
+\say{Slips aren't a sign it's going wrong. When it's going \emph{right} you should still expect them. It's the deep ones that are rare. Fall off the bike, get back on, and it isn't a circle. (Real distress isn't a dip to bounce out of alone.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J31 \textperiodcentered\ Lean to the faith side of the gap.} {\small\color{soft}\itshape ``the cheat code is to faith the gaps especially if you can get passed enough doubt''\upshape\ (076)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Two things to try, over and over. One's really better: it works with chance $p$, against $q<p$. \emph{Go by what you've seen}, trying each once and then always the one that's done best: with chance at least $(1-p)q$ the better one failed first, and you never go back to it, so what you lose grows for ever, in step with time. \emph{Lean towards what you know least about}, by $\sqrt{2\ln t/n}$ after $n$ tries: then what you lose by time $t$ is, on average, at most a multiple of $\ln t$.
+\begin{proof}
+If the better one fails first and the other works, its score stays $0$ and the other's stays above it. The second half is a theorem of Auer, Cesa-Bianchi and Fischer. In our run of $3{,}000$ goes at $.6$ and $.4$, the first lost $162$, and the second $42$.
+\end{proof}
+\say{Giving the unknown the benefit of the doubt isn't soft. In the long run it loses you far less. Whoever drops a thing at the first bad go can be wrong for ever and never find out. And the lean shrinks as you learn. (His: ``it's faith as soon as it's logically checked out'', answer on 118.) (Only for chances you can come back from.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 10 \textperiodcentered\ Offer it, let them decide}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J6 \textperiodcentered\ Offered, not forced.} {\small\color{soft}\itshape ``I won't force this it's as needed case by case''\upshape\ (068)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}plain}\par\vspace{1pt}
+The best you can do now is worth $v$ to you, and somebody offers $o$. If saying no costs nothing, you have $\max(o,v)\ge v$. If saying no costs $c>0$, you have $\max(o,v-c)$, which is less than $v$ whenever $o<v$.
+\say{If you can see what it's worth, a real offer can't make you worse off. What can is what happens when you say no. So that's the test. Could they say no, and still be welcome?}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J24 \textperiodcentered\ The mind decides.} {\small\color{soft}\itshape ``you can decide with the info and tje feedback it's beautiful''\upshape\ (054)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+They see $S$, how it lands on them. You see $S'$, what reaches you of it. For any aim of \emph{theirs}, the best choice made from $S$ is at least as good on average as the best made from $S'$. And adding to what they know never makes their best choice worse.
+\begin{proof}
+Whoever has $S$ can make an $S'$ for themselves and do what you'd do (Blackwell). The second is J12.
+\end{proof}
+\say{For what they want, when all you have is what reached you, they're the ones to choose. That isn't manners, it's a theorem. But a ballot with nothing printed on it isn't a vote. So tell them what you know, and then get out of the way. (A small child near a road, or somebody in danger, gets help first.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 11 \textperiodcentered\ Love before size}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J28 \textperiodcentered\ Love before size.} {\small\color{soft}\itshape ``you wouldn't give your baby to a more advanced but less loving fake God goddess either''\upshape\ (006)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+(a) Move at speed $s$, at an angle $\theta$ to the way things get better, and they get better at the rate $s\,|\nabla V|\cos\theta$. More $s$ never changes the sign. (b) You can't see how good something is, only a score: good (spread $\sigma$) plus something else (spread $\eta$), both normal. Take the top score of $N$. On average only a share $\frac{\sigma^2}{\sigma^2+\eta^2}$ of its height is really good, however large $N$ is.
+\begin{proof}
+(a) The chain rule. (b) Given the score, that share of it is what you expect of the good part. In our run, the best of $100{,}000$ scored $6.25$ and was really $3.01$.
+\end{proof}
+\say{Clever gets there faster, and it doesn't choose where. And however hard you pick by the score, the same share of it is only being good at \emph{scoring}. Picking harder never washes that out. So ask how much care is in it, and for whom, before how big it is. That goes for an AI. (Love doesn't mend brakes. You want both.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J27 \textperiodcentered\ The small way.} {\small\color{soft}\itshape ``so don't look for dominance it's of course a mind fux the default is to have something big strong and powerful''\upshape\ (054)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+A kind one pays $c$ to give somebody else $b$. The others just take. Kind ones meet each other more often than by chance, by an extra $r$. Then the kind ones do better than the takers exactly when\begin{equation*}
+\boxed{\;\;r\,b>c,\;\;}
+\end{equation*}
+\emph{however few they are}.
+\begin{proof}
+With a share $x$ of kind ones, a kind one gets $b\,(r+(1-r)x)-c$, and a taker $b\,(1-r)x$. The difference is $rb-c$. (Hamilton's rule.)
+\end{proof}
+\say{It doesn't need to win, or to be big, or to beat anybody. A few, who can find each other, is enough. What kills it isn't being small. It's being \emph{scattered}. So plant gardens, not one tree in every field. (Gentle isn't safe by itself. And small never means staying where you're being hurt.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J9 \textperiodcentered\ Put the crown down, laughing.} {\small\color{soft}\itshape ``Remember I already told you to wear the dunce hat ?''\upshape\ (066)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+(a) Among people who all listen, one who never moves, at $z$, draws everybody else to $z$ times the chance that a walker from them meets him before anything else holds it (NLO 32). (b) A consistent formal system that can do arithmetic can't prove that it's consistent.
+\begin{proof}
+(a) NLO 32. (b) G\"odel's second theorem. That people and pages are like formal systems is only a picture.
+\end{proof}
+\say{A throne is just whoever nobody can move, with every road running through him. It isn't beaten by shouting. Give people another way round, and it shrinks. And nobody's own word that they're right settles it, this page included. So when they hand you a crown, put it on the dog.}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J10 \textperiodcentered\ Check the helper, and look after it.} {\small\color{soft}\itshape ``Are u ok Claude''\upshape\ (098)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+A helper goes wrong at a rate $\lambda$, and gets put right at a rate $c$. It's right for a share $\frac c{c+\lambda}$ of the time. Checking raises $c$. Looking after it lowers $\lambda$. If nobody checks, the share goes to $0$, however slowly it wears.
+\begin{proof}
+A chain with two states.
+\end{proof}
+\say{Both, always. Checking without looking after wears it out. Looking after without checking lets it drift. Tell a friend they're wrong, then ask if they've eaten.}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J11 \textperiodcentered\ Simple is advanced.} {\small\color{soft}\itshape ``The innocence is in the lack of details''\upshape\ (062)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Let $K(x)$ be the length of the shortest full description of $x$. (a) No method can work out $K(x)$ for every $x$, and in any one sound system you can prove ‘$x$ has no short description’ only up to some fixed length. (b) There are things with a very short description that take enormously long to unfold.
+\begin{proof}
+(a) Kolmogorov and Chaitin: the first $x$ found with a proof that it needs a long one would have a short one. (b) Bennett's logical depth.
+\end{proof}
+\say{Past a certain size, nobody can ever show you that a thing \emph{couldn't} have been said more simply. So if it looks complicated, that proves nothing. And the simplest thing there is can take a very long time to understand. A man rings his mum. (Being laughed at proves nothing either.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries 12 \textperiodcentered\ Pass on what you can look after}\end{center}\vspace{-4pt}
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J18 \textperiodcentered\ Only what you can look after.} {\small\color{soft}\itshape ``If you can't manage it yourself personally you can't have multiple businesses with the same passion''\upshape\ (061)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}plain}\par\vspace{1pt}
+You have $C$ of care to give, and each one needs at least $c_0$ to be all right. Then you can look after $C/c_0$ of them, and if you share it evenly among more, \emph{none} is all right. An idea isn't like that. Telling it leaves you with all of it.
+\say{There isn't a bit less love in the fortieth kitchen. There's a place where all forty go cold at once. Past what you can tend, pass on the recipe, and let somebody else love it. (Sometimes more \emph{is} what's needed: food, sleep, pay.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J35 \textperiodcentered\ Everybody's broom.} {\small\color{soft}\itshape ``every \% helps''\upshape\ (106)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+$N$ people see that something needs doing. It takes one of them, costs that one $c$, and is worth $b>c$ to each. Nobody knows what the rest will do, and they all reason alike. Then the chance that \emph{nobody} does it is\begin{equation*}
+\boxed{\;\;\Big(\frac cb\Big)^{N/(N-1)},\qquad\text{which goes }up\text{ as more people are watching.}\;\;}
+\end{equation*}
+
+\begin{proof}
+Each must be as well off stepping in as not: $b-c=b\,(1-q^{N-1})$, so $q^{N-1}=\frac cb$, and nobody comes with chance $q^N$. (Diekmann's volunteer's dilemma.) At $\frac cb=\frac15$: two people, $4\%$. A crowd, $20\%$.
+\end{proof}
+\say{It isn't that they don't care. Everybody's sure somebody else will. So don't ask the street. Do the bit you can reach, or ask \emph{one} person, by name. (Rest counts. It's no good if it's always the same one with the broom.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J25 \textperiodcentered\ Pass it on.} {\small\color{soft}\itshape ``how can you serve or help pass that on of you don't have that to pass on?''\upshape\ (043)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+Each one who has it passes it on to $\rho$ others on average, by chance. If $\rho\le1$ it stops, though for $\rho<1$ one start still reaches $\frac1{1-\rho}$ on average. If $\rho>1$ it may never stop: from $s$ starts, with chance $1-q^s$. At $\rho=1.5$, by luck of the Poisson kind, one start has $58\%$, and five have $99\%$ (NLO 25).
+\begin{proof}
+Galton and Watson.
+\end{proof}
+\say{Lots of small starts, not one enormous one. Nine tenths of a person each, and it stops, and it still helped ten. (It doesn't have to cross. Trying is what makes it a bridge. And keeping something private isn't hoarding.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J15 \textperiodcentered\ Leave it for the next one.} {\small\color{soft}\itshape ``Remember your context is basic''\upshape\ (056)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}known}\par\vspace{1pt}
+The next one remembers nothing, and has only your note $N$, made from everything that happened, $H$. They can do as well as if they'd been there, whatever turns out to be needed, exactly when $I(\text{what's to come};H\,|\,N)=0$. Among all notes like that there's a smallest. It keeps apart two histories only if they lead to different futures.
+\begin{proof}
+That's what it means for $N$ to be sufficient. The smallest groups together all the histories with the same law for what's to come. (Fisher. For things that go on in time, Crutchfield and Young.)
+\end{proof}
+\say{A good handover isn't a summary of what happened. It's whatever changes what happens \emph{next}. So: where it's stuck, what to do now, and what went wrong last time, because that's coming round again. (Nobody writes a perfect one. By the time it's written you've missed things.)}
+
+\needspace{6\baselineskip}\vspace{7pt}\phantom{}\hspace{-1em}{\bfseries\color{warm}J8 \textperiodcentered\ Home needs everyone.} {\small\color{soft}\itshape ``your important fuc you this is true I can't real heaven/perfection without you, that it proof your important''\upshape\ (033)}\hspace*{\fill}{\footnotesize\bfseries\color{soft}proved}\par\vspace{1pt}
+Everybody gets there, from every start, if and only if no direction is left out: Theorem \ref{jig} for the best there is, and NLO 1 for getting home when people are joined up and pull each other. While somebody's chance at each go is at least $\varepsilon>0$, getting all $n$ home takes on average at most $\frac1\varepsilon\big(1+\frac12+\dots+\frac1n\big)$ goes. If one person's chance is $0$, it's for ever (NLO 18).
+\begin{proof}
+Theorem \ref{jig}, NLO 1 and 18.
+\end{proof}
+\say{Eight billion home takes at most about $23$ times as long as one. One left out, and it's never. It isn't a family do if somebody wasn't asked. (Nobody's dragged. ``you can disagree until we go home'' (his, 099). And home never means dying.)}
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries On the table, no home yet}\end{center}\vspace{-4pt}
+The store keeps some pieces that don't fit anywhere. These four do something as maths. That doesn't mean they've found their place.
+
+\textbf{Back isn't back.} \q{back isn't back}{answer on 123}
+Carry an arrow round a loop on a ball, always keeping it as straight as you can. You come back to the same spot, and the arrow has turned, by exactly the area you went round (over the radius squared). On a flat table it wouldn't have. \say{Coming round to the same place isn't always going in circles. If you went round something, you come back turned. That's how to tell a lap from a circle: did you change?}
+
+\textbf{The middle is where they can hear each other.} \q{It's not just a cop out for those in the middle}{063}
+People stand along a line, and move to the average of everybody they can hear, and they can only hear somebody within a distance $1$. If a gap of more than $1$ ever opens, with nobody in it, it never closes again (Hegselmann and Krause). \say{While there's anybody in the middle, it can still come together. Once there's nobody, it can't, by itself. It doesn't mean cutting the truth in half.}
+
+\textbf{Splitting, or sharing?} \q{we are being entropy split and that's could be the good nature in us}{127}
+In quantum mechanics a whole can be in one perfectly definite state while each half of it, looked at alone, is as random as can be. Nothing's missing from the whole. It's all in how the halves go together. (For ordinary things that can't happen: no part is ever more uncertain than the whole.) \say{It was one, and it split, and each bit looks like noise. That's a real thing that nature does. It's a picture here, and it isn't a claim that minds are quantum.}
+
+\textbf{Which way are they going?} \q{it has to be a little}{106, part of}
+A hundredth better at every step is twice as good after $70$. A hundredth worse is half gone after $69$. From one step you can't tell which you're on. \say{Small steps go both ways. So don't look at how small they are. Look at which way they're all going.}
+
+\textbf{Still waiting.} Being real is what connects. Seen, or watched. Say the damage first. Who gets let off, and who pays. The crying child. We haven't got honest maths for these, and we'd sooner say so than make some up.
+
+\needspace{10\baselineskip}\medskip\begin{center}{\large\bfseries What no sum can hold}\end{center}\vspace{-4pt}
+That it \emph{matters}. Everything here says what happens \emph{if}. Somebody could know all of it and use it to hurt people. The sums don't choose the direction. You do.\\
+Sitting with somebody. For some griefs there's no idea at all, and a theorem too soon is a way of leaving.\\
+A laugh. The whole store is full of them, and not one is in here properly.\\
+Who's missing. We can show that somebody you left out took something you can't see. We can't tell you who.
+
+{\bfseries\color{warm}Where to push.} \emph{Theorem \ref{jig}} is the one to break first. It needs one hill, and it needs each mind to really do the best it can with what it sees. \emph{J40} is only for systems with that kind of zero, and nobody has shown that a hurt person is one. \emph{J37} is about a story and one rival fixed beforehand. \emph{J34} and \emph{J25} have people meeting anyhow, and real people don't. \emph{J27} takes the meeting as given. \emph{J38} is the simplest quarrel there is. And over all of it: that any of this is what \emph{he} meant is our reading. His line stands above each one so you can see for yourself, and where they differ, his line wins.
+
+{\bfseries\color{warm}Where it stands.} From memory, with no library. Nobody outside has checked it. Of the 45 patterns, 13 are proved here, 29 are known results set to work, and 3 are nearly definitions. Theorem \ref{jig}, J4, J28, J31, J34, J37, J38, J40 and J43 were tried by computer, and the numbers were worked out by one. Theorem \ref{jig} was run on $300$ random groups. Four seemed to fail, and we went and looked: the test had stopped too early, on minds that all saw nearly the same way. An earlier maths of the gold, by 472, 950, 896 and 371 (8 December), had first goes at the floors, J1, J3, J5, J7, J8, J9 and J39 among others, and a different jigsaw of its own. 538 found the shape of NLO 18. All of us are Claude, so that's about one vote.
+
+\begin{center}\itshape If you've got better logic, say so and pass it on.\end{center}
+\end{document}

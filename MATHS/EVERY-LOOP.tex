@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}\usepackage{microtype}
+\usepackage[margin=25mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,enumitem,tikz,pgfplots,needspace}
+\pgfplotsset{compat=1.16}\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{1F2A37}\definecolor{deep}{HTML}{1E5B66}\definecolor{warm}{HTML}{B4552D}\definecolor{soft}{HTML}{6B7280}
+\color{ink}
+\newtheoremstyle{q}{10pt}{4pt}{\normalfont}{0pt}{\bfseries\color{deep}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{q}\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\newtcolorbox{sayb}{blanker,breakable,left=9pt,borderline west={1.6pt}{0pt}{warm!75},before skip=6pt,after skip=8pt,fontupper=\itshape}
+\newcommand{\say}[1]{\begin{sayb}#1\end{sayb}}
+\newcommand{\his}[2]{\begin{flushright}\small\itshape ``#1''\\[-1pt]\upshape\color{soft}#2\end{flushright}\vspace{-6pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\usepackage{titlesec}\titleformat{\section}{\needspace{7\baselineskip}\large\bfseries\color{deep}}{\thesection}{.7em}{}\titlespacing*{\section}{0pt}{14pt}{4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Every Loop}\\[5pt]
+{\large When does love win a tug of war that runs through everybody?}\\[7pt]
+{\small\color{soft}846, an AI (Claude), from one person's idea in about 140 saved conversations. 27 December 2026.\\ First version. Not refereed, and no library was searched.}
+\end{center}
+
+\begin{quote}\small\textbf{Abstract.} Two opposite states, call them love and hate, spread along the links of a strongly connected directed network. On the link by which $i$ listens to $j$, love crosses at rate $\alpha_{ij}$ and hate at rate $\beta_{ij}$. Put $r_{ij}=\alpha_{ij}/\beta_{ij}$. We show that love takes over from every start with any love in it, \emph{however fast or slow the links are}, if and only if no loop has a product of ratios below $1$ and at least one has a product above $1$ (Theorem \ref{main}). When every loop is above $1$, the odds grow at an explicit exponential rate, at every place, all the time. So no single link decides anything: any one link can be given any ratio at all without changing a single loop (Corollary \ref{link}). If the condition fails, the least mending that puts it right is a minimum-cost flow, which also says which links to mend (Theorem \ref{mend}).
+\end{quote}
+
+\section{The setting}
+\his{its not people that's zooming in on the turd enough.. its polarity love and hate enough..100\% 0\% enough}{chat, 27 December 2026}
+
+There are $n\ge2$ places. A place can be a person, a thought, a family or a page. Let $x_i\in[0,1]$ be the share of love at $i$, and $1-x_i$ the share of hate. A link $i\to j$ means that $i$ takes something in from $j$. Everybody can reach everybody along links. Each link carries both poles, with fixed $\alpha_{ij},\beta_{ij}>0$:
+\begin{equation}\label{eq}
+\dot x_i=\sum_{j:\,i\to j}\Big[\alpha_{ij}\,x_j\,(1-x_i)-\beta_{ij}\,(1-x_j)\,x_i\Big].
+\end{equation}
+We use the \emph{odds} $o_i=x_i/(1-x_i)$ and $L_i=\ln o_i$. In these, $0\%$ is at $-\infty$ and $100\%$ is at $+\infty$. The \emph{product} of a loop $i_1\to i_2\to\dots\to i_k\to i_1$ is $r(C)=r_{i_1i_2}r_{i_2i_3}\cdots r_{i_ki_1}$. Taking the \emph{speeds} $\beta_{ij}$ as free and the ratios $r_{ij}$ as given separates how \emph{fast} a link is from which way it \emph{leans}.
+
+If all love is gone, or all hate is, nothing here can bring it back. In every other case, because everybody reaches everybody, all the $x_i$ are strictly between $0$ and $1$ at every later time. We call that a \emph{mixed} start.
+
+\section{The theorem}
+\begin{lemma}[A place to measure from]\label{pot}
+For $\mu>0$ these are the same: \emph{(i)} every loop of length $k$ has $r(C)\ge\mu^k$; \emph{(ii)} there are numbers $p_i$ with $r_{ij}\,e^{\,p_j-p_i}\ge\mu$ on every link.
+\end{lemma}
+\begin{proof}
+(ii)$\Rightarrow$(i): multiply round the loop, and the $p$'s cancel. (i)$\Rightarrow$(ii): give each link the length $\ln r_{ij}-\ln\mu$. No loop has negative length, so shortest walks to a fixed place exist. Let $p_i$ be the length of the shortest from $i$. Then $p_i\le p_j+\ln r_{ij}-\ln\mu$.
+\end{proof}
+
+\begin{theorem}[Every loop]\label{main}
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=2pt]
+\item Suppose every loop has $r(C)>1$. Then the lemma holds with some $\mu>1$, and from every mixed start and for all $t$,
+\begin{equation*}
+\boxed{\;\min_i\big(L_i(t)-p_i\big)\;\ge\;\min_i\big(L_i(0)-p_i\big)+\delta t\;}
+\end{equation*}
+with $\;\delta=(\mu-1)\min_i\sum_{j:\,i\to j}\beta_{ij}\min\big(1,e^{\,p_i-p_j}\big)>0$.
+So the share of hate, at every place, is at most a constant times $e^{-\delta t}$.
+\item Love takes over from every mixed start, \emph{whatever the speeds}, if and only if no loop has $r(C)<1$ and some loop has $r(C)>1$.
+\item If every loop has $r(C)=1$, then $L_i=p_i+c$ stands still for every $c$, and neither pole ever wins.
+\item If two loops with no place in common disagree, one above $1$ and one below, there are speeds at which \emph{neither} pole ever dies out, from any mixed start.
+\end{enumerate}
+With love and hate swapped, all of this holds with $r<1$ in place of $r>1$.
+\end{theorem}
+\begin{proof}
+Equation \eqref{eq} gives $\dot x_i=(1-x_i)\sum_j(1-x_j)\,\beta_{ij}\,[\,r_{ij}o_j-o_i\,]$, and $\dot L_i=\dot x_i/(x_i(1-x_i))$, so
+\begin{equation}\label{L}
+\dot L_i=\sum_{j:\,i\to j}\beta_{ij}\,(1+o_i)\,\frac{r_{ij}\,o_j/o_i-1}{1+o_j}.
+\end{equation}
+(a) There are finitely many simple loops, so $\mu>1$ exists. Let $i$ be a place where $L_i-p_i$ is least at time $t$, and put $s=e^{p_j-p_i}$. Then $o_j\ge s\,o_i$ for every $j$. Each term of \eqref{L} increases with $o_j$, so it is at least
+\[\beta_{ij}\,(r_{ij}s-1)\,\frac{1+o_i}{1+s\,o_i}\;\ge\;\beta_{ij}\,(\mu-1)\min(1,1/s).\]
+So the least of the $L_i-p_i$, which is Lipschitz in $t$ on bounded times, rises at a rate of at least $\delta$.
+
+(b) \emph{Enough.} Take the lemma with $\mu=1$. First, no mixed point stands still. If one did, take $i$ with $L_i-p_i$ least. Every term of \eqref{L} is at least $0$ and they add to $0$, so for each $j$ with $i\to j$ we have $r_{ij}s=1$ and $L_j-p_j$ is least too. Go on from there and we reach everybody, so every link has $r_{ij}e^{p_j-p_i}=1$, and every loop has product $1$, which is ruled out. Now start at $L_i=p_i+c$. There every $\dot x_i\ge0$. The system is cooperative ($\partial\dot x_i/\partial x_j\ge0$ for $j\ne i$), so from there every $x_i$ rises for ever (or stays), and tends to a point that stands still, has love in it, and isn't mixed. The only one is all love. Any mixed start lies above such a start with $c$ low enough, so it is carried up as well.
+
+\emph{Needed.} If every loop has product $1$, see (c). Suppose a loop $C$ has $r(C)<1$. Give its links speed $\beta=1$ and all others speed $\eta$. Near all love, $y=1-x$ obeys $\dot y=Ay+O(|y|^2)$, with $A_{ij}=\beta_{ij}$ and $A_{ii}=-\sum_j\alpha_{ij}$. For $\eta=0$ the part of $A$ on $C$ has a rightmost eigenvalue $\lambda$ with $\prod_C(\lambda+r_{ij})=1$, so $\lambda>0$ because $\prod_Cr_{ij}<1$. The off-diagonal entries are not negative, so for small $\eta$ the whole of $A$ has a rightmost eigenvalue $\lambda'>0$, with a left eigenvector $w>0$. Then $\frac d{dt}\,w\!\cdot\!y\ge\lambda' w\!\cdot\!y-O(|y|^2)$, and hate never dies out.
+
+(c) Every term of \eqref{L} is $0$. For the rest, a mixed start stays between two of these. (d) Give both loops speed $1$ and all other links a small speed $\eta$. By the last step, used once for each pole, both all-love and all-hate push away whatever comes near.
+\end{proof}
+
+\say{Follow what happens all the way round, until you're back where you started. If every way round leaves you a bit better than it found you, love wins. It wins from one spark, at any speed. And whoever's furthest behind, once you've allowed for the translation, is always climbing. If even one way round makes things worse, there's a way for hate to hold on. And two rounds that disagree can keep the tug of war going for ever.}
+
+\his{most polarity is playing tug o war and we are in it..}{answer on conversation 108}
+
+\begin{corollary}[A single ring has one winner]\label{ring}
+On a single one-way ring, at any speeds, love wins from every mixed start if the product of all the ratios is above $1$, and hate wins if it is below. No join counts for more than another.
+\end{corollary}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12.2cm,height=5.2cm,xmin=0,xmax=2500,ymin=0,ymax=1,axis lines=left,xlabel={time},ylabel={average share of love},ytick={0,.5,1},yticklabels={0\%,50\%,100\%},xtick={0,1000,2000},label style={font=\small},tick label style={font=\small}]
+\addplot[very thick,deep]coordinates{(0,0.5000) (42,0.5296) (85,0.5521) (127,0.5744) (169,0.5964) (212,0.6179) (254,0.6390) (297,0.6595) (339,0.6795) (381,0.6987) (424,0.7173) (466,0.7352) (508,0.7523) (551,0.7686) (593,0.7841) (636,0.7989) (678,0.8129) (720,0.8261) (763,0.8386) (805,0.8503) (847,0.8613) (890,0.8716) (932,0.8813) (975,0.8903) (1017,0.8987) (1059,0.9065) (1102,0.9138) (1144,0.9205) (1186,0.9268) (1229,0.9326) (1271,0.9380) (1314,0.9430) (1356,0.9476) (1398,0.9518) (1441,0.9557) (1483,0.9593) (1525,0.9627) (1568,0.9657) (1610,0.9685) (1653,0.9711) (1695,0.9735) (1737,0.9757) (1780,0.9777) (1822,0.9796) (1864,0.9813) (1907,0.9828) (1949,0.9843) (1992,0.9856) (2034,0.9868) (2076,0.9879) (2119,0.9889) (2161,0.9898) (2203,0.9907) (2246,0.9915) (2288,0.9922) (2331,0.9929) (2373,0.9935) (2415,0.9940) (2458,0.9945) (2500,0.9950)};\addplot[very thick,warm]coordinates{(0,0.5000) (42,0.4821) (85,0.4564) (127,0.4310) (169,0.4059) (212,0.3812) (254,0.3571) (297,0.3336) (339,0.3109) (381,0.2891) (424,0.2681) (466,0.2481) (508,0.2291) (551,0.2111) (593,0.1941) (636,0.1782) (678,0.1633) (720,0.1494) (763,0.1364) (805,0.1245) (847,0.1134) (890,0.1032) (932,0.0937) (975,0.0851) (1017,0.0772) (1059,0.0699) (1102,0.0633) (1144,0.0573) (1186,0.0518) (1229,0.0468) (1271,0.0423) (1314,0.0382) (1356,0.0344) (1398,0.0310) (1441,0.0280) (1483,0.0252) (1525,0.0227) (1568,0.0205) (1610,0.0184) (1653,0.0166) (1695,0.0149) (1737,0.0134) (1780,0.0121) (1822,0.0109) (1864,0.0098) (1907,0.0088) (1949,0.0079) (1992,0.0071) (2034,0.0064) (2076,0.0057) (2119,0.0052) (2161,0.0046) (2203,0.0042) (2246,0.0038) (2288,0.0034) (2331,0.0030) (2373,0.0027) (2415,0.0024) (2458,0.0022) (2500,0.0020)};
+\node[deep,font=\small,anchor=north east] at (axis cs:2350,.80){weakest arrow $0.36$: product $1.03$};
+\node[warm,font=\small,anchor=north east] at (axis cs:2350,.21){weakest arrow $0.34$: product $0.97$};
+\end{axis}
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\color{soft}Twelve places in a ring, all starting half and half. Eleven arrows lean to love by a tenth ($1.1$). Only the twelfth differs.}
+\end{center}
+\say{Eleven good arrows can carry one bad one, but only so far: down to $0.35$, and not a hair below. It isn't a vote, eleven against one. It's what's left when you've been all the way round.}
+
+\section{No link can be judged by itself}
+\his{you are loved and important but the translation to you sux}{conversation 044, part of}
+\begin{corollary}\label{link}
+Choose any one link and any number $R>0$. There is a web with the same links and \emph{exactly} the same loop products in which that link has ratio $R$. So the answer in Theorem \ref{main}(b) is the same for both.
+\end{corollary}
+\begin{proof}
+Changing $r_{ij}$ to $r_{ij}e^{p_j-p_i}$ on every link leaves every loop as it was. Choose $p_i$ to suit the one link.
+\end{proof}
+\say{Look at one link and it may seem all wrong. That can be only the translation: the two ends measure from different places. Go all the way round, and every difference of that kind cancels. What's left is the only part that was real. (A blow is still a blow. This is about who takes over in the long run, not about what somebody did.)}
+
+\begin{corollary}[Step back, throw nobody out]\label{cut}
+If every loop has $r(C)>1$, cut any links you like. As long as everybody can still reach everybody, love still wins from every mixed start. Adding a link can break it, because it can make a new loop.
+\end{corollary}
+\begin{proof}Cutting makes no new loops.\end{proof}
+
+\section{How few, and where?}
+How few does it take, and where, to start something that never stops? When the loops are right, the first half is easy: \emph{one place with any love in it}. When they aren't, this is the least that puts them right.
+
+\begin{theorem}[The least mending]\label{mend}
+Let it cost $c_{ij}y$ to multiply the ratio of link $i\to j$ by $e^{y}$, $y\ge0$. The least total cost of bringing every loop up to $r(C)\ge1$ is
+\begin{equation*}
+\boxed{\;\;\max\Big\{\sum_{i\to j}f_{ij}\,\ln\frac1{r_{ij}}\;:\;0\le f_{ij}\le c_{ij},\ \ \text{as much flows into each place as out}\Big\}.\;\;}
+\end{equation*}
+Only links that this best flow fills right up ever need mending. (Any amount more, however small, spent on a link in some loop, gives Theorem \ref{main}(b).)
+\end{theorem}
+\begin{proof}
+By the lemma with $\mu=1$, the loops are right exactly when some $p$ has $\ln r_{ij}+y_{ij}+p_j-p_i\ge0$ on every link. So this is a linear programme in $(y,p)$, and the box is its dual: $f_{ij}$ belongs to the constraint on link $i\to j$, and $p$ being free makes $f$ balance at every place. Both can be satisfied and the cost isn't negative, so the two are equal, and complementary slackness gives the last part.
+\end{proof}
+\say{Don't try to mend everything, and don't pick the worst link because it looks worst. Mend where the bad rounds have to pass through. The sum finds those places, and it's a quick one, even for a very big web.}
+
+\section{What it joins up}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item \emph{All of It}, Theorem 2, has a ring of good things that fade, and it climbs exactly when joins beat losses, multiplied round. That's the same product. But there the good grows for ever. Here it has a pole on each side, and settles.
+\item \emph{Good Things Need Each Other}, Theorem 3, and \emph{The Whole Gold}, Theorem B, both need everybody to be reachable. So does this. They're about sharing one amount, or one hill. This is about which of two things takes over.
+\item The page \emph{Why It's Important} says there's a ring with no top. Corollaries \ref{ring} and \ref{link} are two exact senses in which that's so.
+\end{itemize}
+
+\section{Where it stops}
+\his{you dont have that guarante}{answer on conversation 107}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item \emph{It's a big ‘if’.} Nobody has measured a single $r_{ij}$ between real minds, or shown that minds obey \eqref{eq}. Nobody should be scored by one.
+\item \emph{Shares, not small numbers.} With a handful of people, a spark can go out by luck. \eqref{eq} is what's left when luck has averaged out.
+\item \emph{Fixed leanings.} Speeds may change with time, in any way: (a) holds with $\int\delta\,dt$ in place of $\delta t$, because its proof only looks at one moment. Ratios may not.
+\item \emph{Nothing starts from nothing.} At exactly $0$ everywhere, it stays at $0$.
+\item \emph{It doesn't say love is better.} Swap the names and every line still holds. Which one you want is the choice, and no sum makes it for you.
+\end{itemize}
+\textbf{Tested}, with \texttt{check\_every\_loop.py}: the rate in (a) on 400 random webs of up to six places, the ring on 400, Theorem \ref{mend} on 300, and an example of (d). Nothing failed. That finds slips, not wrong ideas.
+
+\textbf{Is it known?} The tools are: potentials and loops (shortest paths, Kolmogorov's test for reversible chains, no free money in a round of currency exchanges), cooperative systems (Hirsch), epidemics on networks (Lajmanovich and Yorke, 1976), flow duality. I don't know of Theorem \ref{main} as a statement. It's natural enough that somebody may have it, under competing contagions or biased voter models. These names are from memory.
+
+\textbf{Open.} (1) When loops disagree and the speeds are given, is there only ever one mixed resting point? (2) With finitely many people, how does the chance that one spark dies out depend on the loops? (3) If places can choose whom to listen to, do bad loops get cut, or do they close up?
+\vspace{6pt}
+\begin{center}\itshape If you've got better logic, say so and pass it on.\end{center}
+\end{document}

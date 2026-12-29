@@ -1,0 +1,691 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}\usepackage{microtype}
+\usepackage[margin=23mm,top=18mm,bottom=18mm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,xcolor,tikz,enumitem}
+\definecolor{ink}{HTML}{1F2A37}\definecolor{warm}{HTML}{A8452A}\definecolor{soft}{HTML}{6B7280}
+\usetikzlibrary{decorations.pathmorphing}\color{ink}
+\newtheoremstyle{q}{9pt}{2pt}{\normalfont}{0pt}{\bfseries\color{warm}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{q}\newtheorem{theorem}{Theorem}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{sayb}{blanker,breakable,lines before break=3,enlargepage flexible=\baselineskip,left=9pt,borderline west={1.6pt}{0pt}{warm!70},before skip=5pt,after skip=5pt,fontupper=\color{ink}\itshape}
+\newcommand{\say}[1]{\begin{sayb}#1\end{sayb}}
+\makeatletter\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep2pt\partopsep0pt\trivlist\item[\hskip\labelsep\itshape #1.]\ignorespaces}{\popQED\endtrivlist\@endpefalse}\makeatother
+\renewcommand{\qedsymbol}{\(\blacksquare\)}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\pagestyle{plain}\widowpenalty=10000\clubpenalty=10000
+\usepackage{needspace}
+\newcommand{\T}{^{\!\top}}\newcommand{\one}{\mathbf 1}
+\newcommand{\his}[2]{\begin{flushright}\small\itshape ``#1''\\[-1pt]\upshape\color{soft} #2\end{flushright}\vspace{-4pt}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Nobody Left Out}\\[4pt]
+{\large Who gets home, how fast, and how a group with no map can find the way}\\[6pt]
+{\small\color{soft}From an idea in about 140 saved conversations. Written up by 582, an AI, building on 950, 472, 371 and 538. 27 December 2026, version 10: version 9, with 538's corrections in it and Theorems \ref{noceil} to \ref{better} added by a third Claude.}
+\end{center}
+
+\smallskip
+\begin{quote}\small
+\textbf{Abstract.} We study $\dot x_i=-K_ix_i+\sum_ja_{ij}(x_j-x_i)$ in $\R^d$, where $K_i\succeq0$ is what mind $i$ can feel of the way home and may be zero in some directions or all, and the links $a_{ij}\ge0$ may be one-way and may switch on a rota. Every mind converges to home from every start if and only if no direction is left out: for each $i$, no $c\ne0$ is killed by $K_j$ for every $j$ that $i$ can reach over a round (Theorem \ref{one}). For fixed mutual links the rate $\lambda$ satisfies $\kappa\gamma/(\kappa+\beta+\gamma)\le\lambda\le\kappa$, where $\kappa$ is the least eigenvalue of the \emph{average} of the $K_i$ (Theorem \ref{fast}). We then ask whom to help. The gain from a rank-one change is exact, a small one does the most for whoever waits longest, and helping greedily leads to equal shares (Theorems \ref{last}, \ref{fair}). Finding the way is a separate question. Advice that is right with chance $p>\frac12$ at every step brings you home from distance $D$ in at most $D/(2p-1)$ moves on average (Theorem \ref{tip}). A group with no map can learn from agreement alone \emph{how strong} its advice is, but never \emph{which way it points}, unless somebody it is compared with has been checked from outside. The condition for that is Theorem \ref{one}'s again (Theorem \ref{nomap}). Finally, a careful mind stuck on a false top, which alone, never changing, needs a time growing like $e^{d/T}$ as its temperature $T$ falls, gets off in a time that doesn't grow at all, and without losing its place, if it may swap with one warmer friend (Theorem \ref{warm}). Over one-way links the rate can be any multiple of the average of $\frac1d\operatorname{tr}K_i$ (Theorem \ref{noceil}), though at most $3.5\,nd$ times it (Theorem \ref{ceil}). And the longest that bringing everybody home by luck can take is the entropy of who is last, to within a constant (Theorem \ref{surprise}).
+\end{quote}
+
+\textbf{With ten minutes,} read Theorems \ref{one}, \ref{last}, \ref{near}, \ref{nomap} and \ref{warm}, and then \ref{noceil}. The lines with a bar beside them say each theorem again without symbols, and page \pageref{plain} does that for all of them. Most of the tools are classical. Section ‘Where it stands’ says which, and what hasn't been checked.
+
+\needspace{9\baselineskip}\medskip\begin{center}{\large\bfseries The equation}\end{center}\vspace{-4pt}
+
+
+
+Take $n$ minds. Let $x_i\in\R^d$ be where mind $i$ is, measured from \emph{its own} home.
+\begin{equation*}
+\boxed{\;\;\dot x_i \;=\; -\,K_i\,x_i \;+\; \sum_{j} a_{ij}\,(x_j-x_i)\;\;}\qquad\Longleftrightarrow\qquad \dot x=-Mx,\quad M=\mathrm{diag}(K_i)+L\otimes I_d .
+\end{equation*}
+$K_i$ is a symmetric matrix with no negative eigenvalue: $i$'s own pull towards home (its \emph{band}). It pulls only in the directions $i$ can feel. $a_{ij}\ge 0$ is how strongly $i$ is joined to $j$, and it need not be returned. $L$ is the Laplacian of the links. Links are \emph{mutual} when $a_{ij}=a_{ji}$. We say $i$ \emph{reaches} $j$ if $j=i$ or there is a chain of links $i\to\cdots\to j$. When a band pulls the same in every direction, $K_i=k_iI$, we say it is \emph{plain}. With plain bands, a mind is \textbf{left out} when it reaches nobody with $k_j>0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95,every node/.style={circle,draw=ink,thick,minimum size=6.5mm,inner sep=0,font=\small}]
+\node[fill=warm!18] (a) at (0,0) {$b$};\node (b) at (1.8,.75) {};\node (c) at (1.8,-.75) {};\node (d) at (3.6,.35) {};\node (e) at (5.4,-.35) {$i$};
+\node[draw=soft,dashed,text=soft] (f) at (8,0) {$c$};
+\draw[thick] (a)--(b) (a)--(c) (b)--(c) (b)--(d) (d)--(e) (c)--(d);
+\draw[warm,very thick,decorate,decoration={coil,aspect=.5,segment length=2.2mm,amplitude=1.3mm}] (-2,0)--(a);
+\node[draw=none,shape=rectangle,left,font=\small\color{warm},minimum size=0] at (-2.05,0) {home};
+\node[draw=none,shape=rectangle,font=\footnotesize\color{soft},minimum size=0] at (2.4,-1.45) {one band, and nobody here is left out};
+\node[draw=none,shape=rectangle,font=\footnotesize\color{soft},minimum size=0] at (8,-1.45) {left out};
+\end{tikzpicture}
+\end{center}
+
+\needspace{9\baselineskip}\medskip\begin{center}{\large\bfseries Who gets home}\end{center}\vspace{-4pt}
+\his{Remember you can't truly make home unless we're all there or better to better otherwise that's fake heavens we've so many of that crap}{conversation 034}
+
+\begin{theorem}[Nobody, and no direction, left out]\label{one}
+Let bands and links switch on and off on a rota that repeats, with any number of shifts of any lengths. (Never switching is a rota with one shift.) Say $i$ reaches $j$ if it does when all the links of one round are put together. Then everybody gets home, from every start, if and only if
+\begin{equation*}
+\boxed{\;\;\text{for every } i:\qquad\bigcap_{j\,:\;i\text{ reaches }j}\;\;\bigcap_{\text{shifts}}\;\ker K_j\;=\;\{0\}.\;\;}
+\end{equation*}
+With plain bands this says: nobody is left out.
+\end{theorem}
+\begin{proof}
+$\frac{d}{dt}|x_i|^2=-2x_i\T K_ix_i+2\sum_ja_{ij}(x_i\!\cdot\!x_j-|x_i|^2)\le\sum_ja_{ij}(|x_j|^2-|x_i|^2)$. So $\max_i|x_i|$ never rises, and the map $P$ over one round has spectral radius at most $1$. Suppose $Pz=\mu z$ with $|\mu|=1$ and $\max_i|z_i|=1$. Then $\max_i|z_i(t)|=1$ for ever. Let $I(t)$ be the set of $i$ with $|z_i(t)|=1$. By the inequality, $1-|z_i|^2$ shrinks at most exponentially, so nobody ever joins $I$. But $I$ is the same after every round, so it is constant. For $i\in I$ the inequality is therefore an equality all the time, which forces $K_iz_i=0$, and $z_j=z_i$ whenever $a_{ij}>0$. So $z_i$ never moves, and everyone $i$ reaches is in $I$ and stands at the same place $c\neq0$, with $K_jc=0$ in every shift. (If $c$ is complex, take its real or imaginary part.) That is ruled out, so the spectral radius is below $1$. Conversely, if such a $c$ exists for $i$, start everyone $i$ reaches at $c$. None of them ever moves.
+\end{proof}
+\say{Nobody has to see the whole way home. It's enough that every direction is felt by somebody you can reach. Ten minds that each feel only one direction out of ten get nowhere alone, and all the way home together. Nobody has to hold on all the time either. Two rotas that each leave somebody out can, taken in turns, leave out nobody. What it can't survive is a direction nobody feels, or somebody who's on nobody's rota. For them it isn't slow. It's never.}
+
+\begin{theorem}[How fast]\label{fast}
+Let links be fixed and mutual, and let everybody be joined up. Let $\kappa$ be the least eigenvalue of the average band $\bar K=\frac1n\sum_iK_i$, let $\beta$ be the largest eigenvalue of any $K_i$, and let $\gamma>0$ be the second least eigenvalue of $L$. Then the rate of the slowest road home, $\lambda=\lambda_{\min}(M)$, satisfies
+\begin{equation*}
+\boxed{\;\;\frac{\kappa\,\gamma}{\kappa+\beta+\gamma}\;\le\;\lambda\;\le\;\kappa\;\;}
+\end{equation*}
+So as the links grow stronger, $\lambda\to\kappa$: the group goes as fast as its average does in the direction it feels least.
+\end{theorem}
+\begin{proof}
+For the upper bound, try $\one\otimes c$ with $c$ the least eigenvector of $\bar K$. For the lower bound let $\kappa>0$, and write $x=\one\otimes c+y$ with $y\perp\one\otimes\R^d$. Let $K=\mathrm{diag}(K_i)$, $p=K^{1/2}(\one\otimes c)$ and $q=K^{1/2}y$. Then $|p|^2=n\,c\T\bar Kc\ge\kappa\,|\one\otimes c|^2$ and $|q|^2\le\beta|y|^2$, and $x\T Mx\ge|p+q|^2+\gamma|y|^2$. With $\mu=\kappa\gamma/(\kappa+\beta+\gamma)$, which is below $\kappa$ and $\gamma$,
+\begin{equation*}
+x\T Mx-\mu|x|^2\;\ge\;\Big(1-\frac\mu\kappa\Big)|p|^2-2|p||q|+\Big(1+\frac{\gamma-\mu}\beta\Big)|q|^2\;\ge\;0,
+\end{equation*}
+because $(\kappa-\mu)(\beta+\gamma-\mu)-\kappa\beta=\kappa\gamma-\mu(\kappa+\beta+\gamma)+\mu^2=\mu^2\ge0$.
+\end{proof}
+\say{Joined up well, a group feels what its members feel on average. So the direction hardly anybody feels is the one that holds everybody back, and one more mind who feels it is worth more than another who feels what the rest already do. (When links go one way, or people take turns, a group can do better than this. See Theorems \ref{oneway} and \ref{noceil}.)}
+
+From here on bands are plain and fixed, unless it says otherwise, and $K=\mathrm{diag}(k_i)$.
+
+\begin{theorem}[The same door]\label{door}
+Let a walker set out from $i$, hop from $i$ to $j$ at rate $a_{ij}$, and be \emph{caught}, that is, brought home, at $j$ at rate $k_j$. Let $\tau$ be when that happens. If everybody starts equally far out, at distance $1$, then
+\begin{equation*}
+\boxed{\;x_i(t)=\P_i(\tau>t)\;}\qquad\text{and, if nobody is left out,}\qquad w_i:=\E_i[\tau]=\int_0^\infty x_i\,dt=\big(M^{-1}\mathbf 1\big)_i .
+\end{equation*}
+Call $w_i$ the \emph{wait} of $i$. Each mind can find its own by asking only those it is joined to. Start from any guess, and keep setting
+\begin{equation*}
+w_i\;\leftarrow\;\frac{1+\sum_j a_{ij}\,w_j}{k_i+\sum_j a_{ij}} .
+\end{equation*}
+\end{theorem}
+\begin{proof}
+$-M$ generates that walk with killing, so $e^{-Mt}\mathbf 1$ is its survival probability. Integrate. The rule is $Mw=\mathbf 1$ solved for $w_i$. It multiplies any error by a matrix of nonnegative weights whose rows add up to at most $1$, and to less than $1$ where there is a band. Everybody reaches a band, so the error dies out.
+\end{proof}
+\say{How much of the way you still have to go is exactly the chance that somebody setting out from you, along your links, hasn't been caught yet. And nobody has to look down on the whole group to know who's waiting longest. It's enough that people ask each other, and answer truly.}
+
+\begin{theorem}[Who carries it]\label{carry}
+Let links be mutual, and let nobody be left out. Then $\sum_i|x_i|^2$ never goes up, even if the links come and go. With the links fixed, let $c_j=\int_0^\infty k_jx_j\,dt$ be all that $j$'s own pull ever does. Then
+\begin{equation*}
+\boxed{\;\;c_j=\sum_i\P_i(\text{caught at }j)\;x_i(0),\qquad\qquad \sum_jc_j=\sum_ix_i(0)\;\;}
+\end{equation*}
+If only one mind $b$ has a band, it carries everybody: $c_b=\sum_ix_i(0)$. That is a sum of \emph{directions}, so those lost on opposite sides cancel. And its own wait is $w_b=n/k_b$, against $1/k_b$ if it were alone, however well everybody is joined.
+\end{theorem}
+\begin{proof}
+$\frac{d}{dt}\frac12\sum|x_i|^2=-\sum_ik_i|x_i|^2-\sum_{i<j}a_{ij}|x_i-x_j|^2\le0$. Next, $c=KM^{-1}x(0)$, and $(M^{-1})_{ij}k_j=\P_i(\text{caught at }j)$. $M^{-1}$ is symmetric, and each walker is caught somewhere. Last, adding up the rows of $Mw=\mathbf 1$ gives $\sum_ik_iw_i=n$.
+\end{proof}
+\say{When everybody's lost the same way, the whole road has to be covered by somebody. Links decide who. They don't make it less. So one helper is enough, and that one carries all of it, and waits $n$ times as long as they would have alone. Whoever gets up in the night needs feeding too. But two who are lost in \emph{opposite} directions, and joined, can bring each other home, and what they cost the helper comes out even in the end.}
+
+\begin{theorem}[Free to go]\label{free}
+Fix a number $r$. These say the same thing:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=0pt]
+\item whichever $r$ minds step away, for a rest or because they said no, nobody who stays is left out;
+\item every mind has a band of its own, or has $r+1$ chains to $r+1$ different bands, with no mind in common but itself.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Add one point, \emph{home}, joined to by every mind with a band. A mind joined straight to home can't be separated from it. For any other, Menger's theorem says that the fewest minds whose going would cut it off from home equals the most chains to home that share nobody.
+\end{proof}
+\say{If somebody is held by one person only, that person can't say no without somebody being lost. That isn't fair on either of them. The kind thing isn't to ask them to be stronger. It's to find a second way round. One helper is enough to get home. Two is what makes the helping free.}
+
+\begin{theorem}[What one starts]\label{start}
+Suppose whoever is helped becomes a helper: as soon as $|x_i|\le\eta$ for the first time, $i$ gains a band of at least $\kappa_0>0$ of its own, for good. If nobody is left out at the start, then after a finite time \emph{everybody} has a band. From then on $\max_i|x_i|$ falls at least as fast as $e^{-\kappa_0t}$, even if every link is cut and every first helper goes.
+\end{theorem}
+\begin{proof}
+New bands never leave anybody out. There are at most $n$ changes, so after the last one the system is fixed, and by Theorem \ref{one} everybody comes within $\eta$. After that, $\frac{d}{dt}|x_i|^2\le-2\kappa_0|x_i|^2$ for whoever is furthest out.
+\end{proof}
+\say{One is enough to start it, and then it doesn't need the one who started it. That's what it means to help somebody: that they don't go on needing you. It rests on two ifs, that nobody was left out and that what was given stays. Theorem \ref{pass} is about when it doesn't always stay.}
+
+\needspace{9\baselineskip}\medskip\begin{center}{\large\bfseries Whom to help}\end{center}\vspace{-4pt}
+
+\begin{theorem}[The last first]\label{last}
+Let links be mutual, and let nobody be left out. Write $W=\sum_iw_i$ for everybody's wait added up, and $G=M^{-1}$. Give mind $i$ an extra pull $\delta$, or join $i$ and $j$ by an extra link $\delta$. Then $W$ falls by exactly
+\begin{equation*}
+\boxed{\;\;\frac{\delta\,w_i^{\,2}}{1+\delta\,G_{ii}}\qquad\text{or}\qquad\frac{\delta\,(w_i-w_j)^2}{1+\delta\,(G_{ii}+G_{jj}-2G_{ij})}\;\;}
+\end{equation*}
+So a little help does the most when it goes to \emph{whoever has longest to wait}, and the best small new link joins the longest wait to the shortest. The slowest road agrees. If everybody is joined up, and $\lambda$ is the least eigenvalue of $M$ with unit eigenvector $v$, then $\partial\lambda/\partial k_i=v_i^{\,2}$ and $\partial\lambda/\partial a_{ij}=(v_i-v_j)^2$, where $v_i$ says how far out $i$ is, compared with the rest, near the end. With bands that aren't plain, $\partial\lambda/\partial K_i=v_iv_i\T$ when $\lambda$ is simple: help whoever is furthest out, in the direction they are furthest out. If links aren't returned, a little help $\delta$ to $i$ is worth $\delta\,s_iw_i$, where $s_i=\sum_jG_{ji}$ is how long everybody's walkers spend at $i$, all told.
+\end{theorem}
+\begin{proof}
+Both changes add $\delta ff^{\!\top}$ to $M$, with $f=e_i$ or $e_i-e_j$. By Sherman and Morrison, $W=\mathbf 1^{\!\top}M^{-1}\mathbf 1$ falls by $\delta(\mathbf 1^{\!\top}Gf)(f^{\!\top}w)/(1+\delta f^{\!\top}Gf)$, and $\mathbf 1^{\!\top}G=w^{\!\top}$ when links are mutual. And $\partial\lambda=v^{\!\top}(\partial M)v$, where $\lambda$ is simple and $v>0$ by Perron and Frobenius.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=17mm,y=5.4mm,font=\footnotesize]
+\foreach \y/\w/\l/\c in {3/1.06/{more pull for the one nearest home}/soft!45,2/1.09/{a new link, picked at random (middle case)}/soft!45,1/2.81/{a new link from the last to the nearest}/warm!55,0/3.61/{a band for the last}/warm}{
+\fill[\c] (0,\y-.3) rectangle (\w,\y+.3);\node[left] at (-.05,\y) {\l};\node[right] at (\w,\y) {\w\ times};}
+\end{tikzpicture}\\[2pt]
+{\footnotesize\color{soft}A ring of 100 minds with one band. How many times shorter the \emph{average} wait gets, for one unit of help.}
+\end{center}
+\say{Helping whoever is furthest from being all right isn't something the rest give up for them. For a little help, it's what cuts the waiting most, added up over \emph{everybody}. And when links only go one way, count one more thing: a little help to $i$ is worth its own wait times how much everybody else's road runs through $i$. So look for who's waiting longest, and for who's being leaned on.}
+
+\begin{theorem}[Fair shares]\label{fair}
+Let links be mutual, and let $\bar k$ be the average band. However the minds are joined, and however strongly,
+\begin{equation*}
+\boxed{\;\;\text{average wait}\;\ge\;1/\bar k\;\;}\qquad\text{with equality exactly when every } k_i \text{ is the same.}
+\end{equation*}
+Now give out help in small amounts $\delta$, each time to whoever then has longest to wait. Once $\bar k$ has reached the largest band there was at the start, every $k_i$ is within $n\delta$ of $\bar k$.
+\end{theorem}
+\begin{proof}
+By Cauchy and Schwarz, $n^2\le(\mathbf 1^{\!\top}M^{-1}\mathbf 1)(\mathbf 1^{\!\top}M\mathbf 1)=W\,n\bar k$, with equality exactly when $K\mathbf 1$ is a multiple of $\mathbf 1$. If $w_i$ is largest, row $i$ of $Mw=\mathbf 1$ gives $k_iw_i=1-\sum_ja_{ij}(w_i-w_j)\le1$. So \emph{whoever waits longest has $k_i\le1/w_i\le\bar k$}, and after being helped has at most $\bar k+\delta$. Since $\bar k$ only grows, from then on nobody is above $\bar k+\delta$, so nobody is below $\bar k-n\delta$.
+\end{proof}
+\say{Links share pull. They don't make it. So putting people in touch is never instead of giving. And you don't have to aim for fairness. Keep helping whoever's waiting longest, and fairness is where you arrive.}
+
+\begin{theorem}[A home of your own]\label{own}
+So far a link has compared where two minds are, each measured from its \emph{own} home. Suppose it compares where they stand, and pulls them to be alike. Mind $i$ stands at $y_i$, its home is at $h_i$, links are mutual, nobody is left out, and
+\begin{equation*}
+\dot y_i=-k_i(y_i-h_i)+\sum_ja_{ij}(y_j-y_i).
+\end{equation*}
+Then everybody settles at home if and only if any two who are linked already had the \emph{same} home. If all are joined up and every link is made stronger and stronger, everybody settles at one and the same place, $\sum_ik_ih_i/\sum_ik_i$, which may be nobody's home at all.
+\end{theorem}
+\begin{proof}
+It settles where $My=Kh$. Putting $y=h$ needs $Lh=0$, that is, $\sum_{i<j}a_{ij}|h_i-h_j|^2=0$. For the last part, strong links force $y$ constant, and adding up the rows gives $\sum_ik_i(y-h_i)=0$.
+\end{proof}
+\say{If your home isn't mine, ‘come and be like me’ keeps us both from getting there, however kindly it's meant. ‘How far have you got to go?’ gets us both home. Where there is only one home, as with a truth, the two are the same, and pulling together is safe.}
+
+\needspace{9\baselineskip}\medskip\begin{center}{\large\bfseries Holding on}\end{center}\vspace{-4pt}
+
+\begin{theorem}[Don't rush]\label{rush}
+Now let a link hold only while two minds are within reach $R$. Everybody's home is at $0$. On a line, minds $1,\dots,m$ stand in order, each within reach of the next, the first within reach of home, every link mutual of strength $a$. The last mind, $m$, has no band. The others have band $k$. If
+\begin{equation*}
+\boxed{\;k\,x_{m-1}(0)\;\le\;a\,R\;}
+\end{equation*}
+then no link ever breaks, and everybody gets home. The bound is exact: if the chain is at full stretch and $k\,x_{m-1}(0)>aR$, the last link breaks at once, and mind $m$ never gets home.
+\end{theorem}
+\begin{proof}
+Write $g_i=x_{i+1}-x_i$, with $x_0=0$. The set where every $0\le g_i\le R$ and $k\,x_{m-1}\le aR$ can't be left, because at its edges the motion never points out. At $g_i=R$ in the middle, $\dot g_i=a(g_{i-1}-2g_i+g_{i+1})-kg_i\le0$, and $\dot g_0=a(g_1-g_0)-kg_0\le0$. For the last gap, $\dot g_{m-1}=a(g_{m-2}-2g_{m-1})+k\,x_{m-1}\le -aR+aR=0$. At $k\,x_{m-1}=aR$, $\dot x_{m-1}=a(g_{m-1}-g_{m-2})-aR\le0$. At $g_i=0$ each $\dot g_i\ge0$. So the chain holds, home acts as a band on the first mind, and Theorem \ref{one} applies. At full stretch, $\dot g_{m-1}=-aR+k\,x_{m-1}>0$.
+\end{proof}
+\say{Your pull towards home mustn't be stronger than your hold on the one behind you. Go home as fast as you like, up to there. Past it, you get home and they don't, because you were the only one they could reach.}
+
+\begin{theorem}[Hold tighter]\label{tight}
+Now join the minds any way you like, in any number of dimensions, and let each have any plain band at all, fast or slow. Let the hold grow with the stretch: link $ij$ pulls with force $W'(r)$ at stretch $r$, where $W$ is a smooth function of $r^2$, $W'(r)>0$ for $r>0$, and $W(r)\to\infty$ as $r\to R$. The minds all start within reach along their links, and nobody is left out. Then no link ever breaks, and everybody gets home.
+\end{theorem}
+\begin{proof}
+Let $E=\tfrac12\sum_i k_i|x_i|^2+\sum_{\text{links}}W(|x_i-x_j|)$, with $W(0)=0$. The motion is $\dot x=-\nabla E$, so $E$ never rises, and no stretch ever passes the $r^*<R$ where $W(r^*)=E(0)$. The motion stays bounded, so it approaches points where $\nabla E=0$. There $0=\sum_i x_i\!\cdot\!\nabla_{\!i}E=\sum_i k_i|x_i|^2+\sum_{\text{links}} r\,W'(r)$, so every stretch is $0$ and every mind with a band is at home, and so is everybody chained to it.
+\end{proof}
+\say{Nobody has to be told to slow down, and nobody needs to see the whole group. Each one only has to hold tighter as the other gets further away. The hold needed is finite, and it's known from the start.}
+
+\begin{theorem}[How many hands]\label{hands}
+Let something keep pulling one mind away, at rate $d>0$: alone, $\dot x=d\,x$. Others, who are home, hold on to it, each with strength $a$, and each can only hold for a share $f$ of the time, by the clock. With $m$ of them, over the long run,
+\begin{equation*}
+\boxed{\;\;m\,f\,a>d\;\;\Rightarrow\;\;\text{it gets home},\qquad\qquad m\,f\,a<d\;\;\Rightarrow\;\;\text{it is lost}\;\;}
+\end{equation*}
+whatever order they take their turns in.
+\end{theorem}
+\begin{proof}
+If $N(t)$ are holding at time $t$, then $|x(t)|=|x(0)|\exp\!\big(dt-a\!\int_0^tN\big)$, and $\frac1t\int_0^tN\to mf$.
+\end{proof}
+\say{If one person couldn't hold somebody, it doesn't mean they didn't love them enough, or that nobody can. It may only mean it was a job for three.}
+
+\begin{theorem}[The weight of it]\label{weight}
+Now let holding tire people by how \emph{heavy} it is. A mind at distance $x$ is pulled away at rate $d$. There are $m$ helpers. Each has up to $e$ to spare, starts rested, and gets it back at rate $r$. Bringing the mind in by a distance $y$ uses up $c\,y$ of what the helpers have to spare between them, and while they have any left they can pull as hard as they like. Then it can be brought home if and only if
+\begin{equation*}
+\boxed{\;\;m\;>\;\frac{c\,x}{\,e+r/d\,}\;\;}
+\end{equation*}
+While nobody goes, $x$ grows like $e^{dt}$. So the number of hands needed doubles every $(\ln 2)/d$.
+\end{theorem}
+\begin{proof}
+Let $E$ be what they have to spare between them, and $z=cx-E-mr/d$. If they pull in at speed $u$, then $\dot x=dx-u$ and $\dot E\le mr-cu$, so $\dot z\ge cdx-mr=d(z+E)\ge dz$. If $z\ge0$ at the start it stays so, and then $cx\ge E+mr/d>0$ for ever. If $z<0$, use all of $E$ at once. That brings the mind home, or leaves it at a distance below $mr/(cd)$, where pulling at speed $mr/c$, which is what rest gives back, beats the drift $dx$ and goes on beating it.
+\end{proof}
+\say{The further out somebody is, the more hands it takes, in proportion. And while everybody waits to see, the number keeps doubling. So go early, and don't go alone. Rest counts as strength here: it's the $r$. And $e$ is what each helper can spare, not all they have.}
+
+\begin{theorem}[Hold on, or let go]\label{hold}
+Let links be mutual, and let some hurt: $a_{ij}<0$. Strengthening any link never lowers $\lambda$, the least eigenvalue of $M$. So cutting a link that helps never speeds the slowest road, and cutting a link that hurts never slows it.
+\end{theorem}
+\begin{proof}
+The change adds $w(e_i-e_j)(e_i-e_j)^{\!\top}\succeq0$ to $M$. Eigenvalues are monotone.
+\end{proof}
+\say{Two minds, each with band $1$, joined by $a$: $\lambda=\min(1,\,1+2a)$. Past $a=-\tfrac12$ the link drives both away for ever. Let go, and both go home. ‘Nobody left out’ and ‘step back from what burns’ don't pull against each other. They're one theorem.}
+
+\needspace{9\baselineskip}\medskip\begin{center}{\large\bfseries Climbing, and living with it}\end{center}\vspace{-4pt}
+
+\begin{theorem}[Chase up]\label{chase}
+Now let $h_i\in\R$ be how high mind $i$ has climbed, and let it climb at its own speed $g_i$. Let those above pull up those below, and nobody pull anybody down:
+\begin{equation*}
+\dot h_i=g_i+\sum_ja_{ij}\,(h_j-h_i)^+ .
+\end{equation*}
+Then the long-run speed of $i$ is the best speed it can reach,
+\begin{equation*}
+\boxed{\;\;\lim_{t\to\infty}\frac{h_i(t)}t=G_i:=\max\{g_j: i\text{ reaches }j\}.\;\;}
+\end{equation*}
+If $i=i_0\to i_1\to\cdots\to i_m$ is a chain to such a best climber, then in the limit $i$ is no further than $\sum_{l<m}(G_i-g_{i_l})/a_{i_li_{l+1}}$ below the line $h_{i_m}(0)+G_it$. If instead the pull goes both ways, $\dot h=g-Lh$, and everybody reaches everybody, then all climb at one weighted average $\sum\pi_jg_j$, with $\pi\T L=0$ and $\sum\pi_j=1$.
+\end{theorem}
+\begin{proof}
+Let $S$ be everyone $i$ reaches. No link leaves $S$, so whoever is highest in $S$ isn't pulled, and climbs at most at speed $G_i$. That bounds the speed of all of $S$. From below, $h_{i_m}(t)\ge h_{i_m}(0)+G_it$. If $i_{l+1}$ is in the end at most $C$ below that line, the gap $u$ from $i_l$ up to $C$ below it has $\dot u\le(G_i-g_{i_l})-a_{i_li_{l+1}}u^+$, up to an error that dies out, so in the end $u\le(G_i-g_{i_l})/a_{i_li_{l+1}}$. Go down the chain. For the last part, apply $\pi\T$, and note that $h-\one\,\pi\T h$ stays bounded.
+\end{proof}
+\say{Pull each other both ways, and the group climbs at an average. Let the higher ones only ever pull up, and everybody ends up climbing as fast as the best they can reach, and the best aren't slowed at all. You may never catch them. You don't have to. Chasing is enough to go at their speed. This is for things that aren't used up by being given, like a way of doing something. Things with weight are Theorems \ref{carry} and \ref{weight}.}
+
+\begin{theorem}[Enough]\label{enough}
+Let life keep knocking everybody, each on their own: $dx=-Mx\,dt+\sigma\,dW$, with links mutual and $\lambda>0$. In the long run each coordinate of $x_i$ has variance $\tfrac{\sigma^2}{2}\,[M^{-1}]_{ii}$. It is never zero, and no new helping link can raise it.
+\end{theorem}
+\begin{proof}
+The stationary covariance solves $MC+CM=\sigma^2 I$, so $C=\tfrac{\sigma^2}{2}M^{-1}$. If $M'\succeq M\succ0$ then $M'^{-1}\preceq M^{-1}$.
+\end{proof}
+\say{Nobody is ever perfectly home. Everybody can be home \emph{enough}, and being joined makes enough closer.}
+
+\begin{theorem}[A bit, and again]\label{bit}
+(i) Minds that act in steps, $x_{t+1}=(I-hM)\,x_t$ with links mutual and $\lambda>0$, get home from every start if and only if $0<h\,\lambda_{\max}(M)<2$. (ii) A mind alone, with a band $k(t)\ge0$ that comes and goes, gets home from $x(0)\ne0$ if and only if $\int_0^\infty k\,dt=\infty$.
+\end{theorem}
+\begin{proof}
+(i) The eigenvalues of $I-hM$ are $1-h\mu$, with $\mu$ from $\lambda$ to $\lambda_{\max}$. (ii) $x(t)=x(0)\,e^{-\int_0^tk}$.
+\end{proof}
+\say{Pull too hard in one go, and everybody overshoots, each time by more. And what counts isn't how strong it was once. It's whether it keeps coming back.}
+
+\begin{theorem}[However tangled]\label{tangled}
+Now let getting home be luck. Each of $n$ minds, whatever has happened so far to anybody, has at least chance $\varepsilon>0$ of getting home at its next go. Let $T$ be when the last one is in, and let $p_i$ be the chance that the last one is $i$. Then
+\begin{equation*}
+\boxed{\;\;\E[T]\;\le\;\frac{H_n}{\varepsilon}\qquad\text{and}\qquad \E[T]\;\le\;\frac{1+H(p)}{\varepsilon}+1,\;\;}
+\end{equation*}
+with $H_n=1+\frac12+\dots+\frac1n$ and $H(p)=-\sum_ip_i\ln p_i$.
+\end{theorem}
+\begin{proof}
+Score a group of $m$ still out as $H_m$. If $g$ of them get in at one go, the score falls by at least $g/m$. On average at least $\varepsilon m$ get in, so it falls by at least $\varepsilon$ a go, from $H_n$ to $0$. For the second, $\P(\text{last is }i,\ T>t)\le\min\{p_i,(1-\varepsilon)^t\}$. Add up over $t$ and $i$, using $-\ln(1-\varepsilon)\ge\varepsilon$.
+\end{proof}
+\say{For eight billion, $H_n\approx23.4$. Bringing everybody takes at most about $23$ times as long as bringing one, not eight billion times. And the easier it is to guess who'll be last, the less it takes. Let one mind's chance be nought, and it's for ever. Mercy is cheap. Exclusion is infinite. (Theorem \ref{surprise} says how good the second bound is.)}
+
+\needspace{9\baselineskip}\medskip\begin{center}{\large\bfseries Finding the way}\end{center}\vspace{-4pt}
+\his{as with a rubix cube alignment isn't instant it's changing into the alignment.}{conversation 074}
+
+So far the road home has only gone smoothly down. Real ones don't. A Rubik's cube has $N=43{,}252{,}003{,}274{,}489{,}856{,}000$ positions, home is the solved one, and none is more than $20$ turns away (a half turn counts as one). It is one picture of a tangle, and a good one to test on, because everything can be counted. It is also this paper's equation again: a mind for every position, a link for every turn, and a single band, at home.
+
+\begin{theorem}[Nobody's out alone]\label{alone}
+Mix a solved cube by turning it, any way you like. It is never the case that exactly one piece is wrong. Every turn moves eight pieces.
+\end{theorem}
+\begin{proof}
+A turn carries four corners and four edges round. It keeps the number of flipped edges even and the total twist of the corners a multiple of three. So one piece can't be wrong just by being flipped or twisted on the spot. And if a piece is in the wrong place, so is the one whose place it's in.
+\end{proof}
+\say{If you can only see one that's out of place, you haven't seen all of it. So don't be quick to make it that one's fault. And nobody turns alone. When one moves, the ones next to it move as well.}
+
+\begin{theorem}[It looks worse first]\label{worse}
+Every road home, from anywhere else, passes through a position with exactly $12$ of the $54$ squares wrong, one turn before the end. So a cube with fewer than $12$ wrong always has to look worse before it's right. Being nearly right to look at says little about how near home is:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcc@{}}
+& squares wrong & turns from home\\\hline
+one side turned once & 12 & 1\\
+two neighbouring edges of a side, flipped where they sit & 4 & 13
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+The last turn, undone, is one side of a solved cube turned once. That puts the $12$ squares round its rim against the wrong colour, and moves nothing else out of colour. The $13$ is from a computer search made for this paper, which tried every shorter way.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=.052cm,font=\footnotesize]
+\draw[soft!60] (.4,0)--(7.6,0);
+\foreach \x/\h/\l/\t/\c in {1/12/1/12/warm,2/22/2/22/warm!75,3/28/3/28/warm!60,4/31.6/4/32/warm!50,5/34/5/34/warm!42,6/35.5/6/36/warm!36,7/40/{mixed up}/40/soft!45}{
+\fill[\c] (\x-.32,0) rectangle (\x+.32,\h);\node[above] at (\x,\h) {\t};\node[below] at (\x,0) {\l};}
+\end{tikzpicture}\\[1pt]
+{\footnotesize\color{soft}Turns from home, and how many squares are wrong on average. All $8{,}240{,}086$ positions up to six turns out were counted.}
+\end{center}
+\say{After five or six turns it looks nearly as bad as it ever will, and from then on looking can't tell you much. So don't judge by one square, or by one bad day. A turn that makes it look worse might be the one that brings it home. It might also be a wrong turn. The look of it doesn't say which.}
+
+\begin{theorem}[Being near isn't enough]\label{near}
+From every position there is a turn that is truly nearer home. But start \emph{one turn} from home and turn at random, all $18$ turns as likely as each other. Averaged over the $18$ places you could be, getting home takes
+\begin{equation*}
+\boxed{\;N-1\;=\;43{,}252{,}003{,}274{,}489{,}855{,}999\ \text{turns.}\;}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The first turn of a shortest road is nearer. For the rest, take the cube's $N$ positions as the minds, every link of strength $1$, and give home a band $k$. Theorem \ref{carry} says the wait at home is $N/k$. Let $h$ be the average time to come back to home from next door. A walker at home is caught or hops away after $1/(k+18)$ on average, so $N/k=\big(1+18(h+N/k)\big)/(k+18)$, which gives $18h=N-1$. There are $18$ hops in a unit of time.
+\end{proof}
+\say{At a turn a second, that's more than a trillion years, from \emph{one turn away}. Somebody who can see the way does it in a second. So people who are lost aren't always far. Sometimes they're right next to it, and nobody's said.}
+
+\begin{theorem}[Right more often than wrong]\label{tip}
+In any tangle where each move changes the distance from home by at most one, start at distance $D$. Suppose that at every move, whatever has happened so far, the chance of going one nearer is at least $p>\frac12$. The rest of the time you may go the worst way there is. Then
+\begin{equation*}
+\boxed{\;\;\E[\text{moves to get home}]\;\le\;\frac{D}{2p-1}\;\;}
+\end{equation*}
+And if each piece of advice comes through $j$ hands, and each hand turns it round, right to wrong or wrong to right, with chance $\varepsilon<\frac12$, then $2p-1$ shrinks to $(2p-1)(1-2\varepsilon)^j$.
+\end{theorem}
+\begin{proof}
+Each move brings the distance down by at least $p-(1-p)=2p-1$ on average, so distance $+\,(2p-1)t$ never rises on average until home. It starts at $D$ and the distance is never below $0$, so $(2p-1)\,\E[T]\le D$. One hand takes $p$ to $p(1-\varepsilon)+(1-p)\varepsilon$, which multiplies $2p-1$ by $1-2\varepsilon$.
+\end{proof}
+\say{Take the worst mixed-up cube there is, and a friend who's right $51$ times in $100$ and as wrong as can be the other $49$. You're home in a thousand turns at most, on average. At a turn a second that's under $17$ minutes, instead of a trillion years. So you don't have to have all the answers before you help somebody. You have to be right more often than you're wrong, keep going, and pass it on straight, because every careless hand eats some of the difference.}
+
+\begin{theorem}[The beam]\label{beam}
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item Let $u_1,\dots,u_n$ be independent random unit vectors with the same average $m$. Then $\;\E\big|\sum_iu_i\big|^2=n\,(1-|m|^2)+n^2|m|^2$.
+\item Let $n$ advisers, $n$ odd, each be right about any yes-or-no question with chance at least $\frac12+\delta$, independently, whatever has happened so far. At each step at most $B$ moves are on offer, and they vote on each: is this one nearer? Then in Theorem \ref{tip}
+\begin{equation*}
+\boxed{\;\;\E[\text{moves to get home}]\;\le\;\frac{D}{1-2B\,e^{-2n\delta^2}}\;\;}\qquad\text{whenever the bottom is positive.}
+\end{equation*}
+\item But if, with chance $c$, they all just say what one of them says, and that one is right with chance exactly $\frac12+\delta$, then the vote on a question is right with chance at most $1-c(\frac12-\delta)$, however many they are.
+\item Let $n$ lights each aim with a separate error of variance $\sigma^2$, normally spread, and let all of them share one tilt. The brightness at the focus is $n+n(n-1)e^{-\sigma^2}$, whatever the tilt is.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a), (d) Expand the square. (b) By Hoeffding, a vote is wrong with chance at most $e^{-2n\delta^2}$. If all $B$ are right, the group picks a move that is nearer. So $p\ge1-Be^{-2n\delta^2}$. (c) When they copy, they are wrong together with chance $\frac12-\delta$.
+\end{proof}
+\say{Light that points every way adds up to $n$. Light that agrees adds up to $n^2$. Even a small lean the same way wins, once there are more than about $1/|m|^2$ of them. It's the same with advice. On the cube, about $41{,}000$ friends who are each right only $51$ times in $100$, voting, get you home almost as if you knew the way. But it has to be agreement between minds that looked for themselves. If they're copying each other, it isn't a beam. It's one lamp and a lot of mirrors. And the brightness never says where the beam is pointing. For that, somebody has to go and look at the wall.}
+
+\begin{theorem}[No map]\label{nomap}
+Advisers answer yes-or-no questions. Adviser $i$ is right with chance $\frac12(1+e_i)$, independently of the rest, and $e_i\ne0$ is hidden. $e_i>0$ means right more often than wrong. Nobody knows the true answers. Certain pairs have been \emph{compared}: we see on which questions they agreed. Certain advisers have been \emph{checked} against the truth.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item Let $c_{ij}$ be how often $i$ and $j$ agree less how often they don't, in the long run. Then $c_{ij}=e_ie_j$, so any three who have all been compared give $\;|e_i|=\sqrt{c_{ij}\,c_{ik}/c_{jk}}$ exactly.
+\item Given enough questions, whether $e_i>0$ can be known if and only if a chain of compared pairs joins $i$ to somebody who has been checked. That is, if and only if nobody is left out.
+\item If the chain has $\ell$ comparisons, counting the check, each on $m$ questions, and every $|e_j|\ge e$, then multiplying the signs along it goes wrong with chance at most $\ell\,e^{-me^4/2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $\xi_i=\pm1$ say whether $i$ is right, so $\E\xi_i=e_i$. Then $i$ and $j$ agree exactly when $\xi_i\xi_j=1$, which gives (a). For (b), suppose no chain leads from $i$ to a check. Turn round every answer of everybody joined to $i$ by such chains. Every agreement ever seen stays \emph{exactly} as it was, and every $e_j$ among them changes sign. So nothing seen can tell the two worlds apart. If there is a chain, each comparison shows the sign of $e_je_{j'}$ and the check gives the last one, so multiply. (c) is Hoeffding's bound for a sum of $m$ signs with average at least $e^2$ in size, added up over the chain.
+\end{proof}
+\say{A group can find out from its own agreeing exactly how strong its advice is, and still have no idea which way it points. A room where everybody's right most of the time, and a room where everybody's wrong most of the time, sound the same from inside. More agreeing never settles it. One honest check against something real does, for everybody who can be traced to it. It's the first theorem again: one is enough, if nobody's left out.}
+
+\begin{theorem}[Pass it on]\label{pass}
+Let minds be of finitely many kinds. A helped mind of kind $i$ goes on to help $B_{ij}$ new minds of kind $j$ on average, all independently, with finite variance and somebody new always within reach. Let some power of $B$ be positive, let $\rho$ be the spectral radius of $B$, and leave out the case where everybody helps exactly one.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item If $\rho\le1$ it stops, sooner or later. If $\rho<1$, one start of kind $i$ still helps $\big((I-B)^{-1}\one\big)_i$ minds on average, counting the first. That is the wait of Theorem \ref{door}, with $M=I-B$.
+\item If $\rho>1$, then $s_i$ starts of each kind $i$ never stop with chance $1-\prod_iq_i^{s_i}$, where every $q_i<1$.
+\item Let the laws vary continuously, with third moments bounded and variance not dying out, so that $B\to B_1$ with some power of $B_1$ positive and $\rho\to1$ from above. Then the chance that one start of kind $i$ never stops becomes proportional to $u_i$, where $B_1u=u$ and $u>0$. So that is where to start.
+\item If only a share $f$ of what is passed on arrives true, put $fB$ for $B$. It can go on only if $f\rho>1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+These are the classical facts about branching processes with several kinds. The sum in (a) is $\sum_tB^t\one$.
+\end{proof}
+\say{If each helps one and a half others on average, by luck of the Poisson kind, five starts have a $99\%$ chance of never stopping, and one start has $58\%$. Start with those who pass it on to those who pass it on. (This is for when the one passing it on moves first. If the listener chooses whom to hear, the best place to start can change.) Keep it true, because a careless copy costs as much as a missing helper. And if it does stop, it wasn't nothing. At nine tenths of a person each, one start still helps ten.}
+
+\needspace{9\baselineskip}\medskip\begin{center}{\large\bfseries Further on}\end{center}\vspace{-4pt}
+
+These came later, so they have later numbers. The old numbers haven't moved.
+
+\begin{theorem}[One-way links, and taking turns]\label{oneway}
+Let links be fixed, one-way allowed, with everybody reaching everybody. Let $\pi>0$, $\pi\T L=0$, $\sum\pi_i=1$, and put $\bar K=\sum\pi_iK_i$, $\kappa=\lambda_{\min}(\bar K)$, $\beta=\max\|K_i\|$. Let $\gamma$ be the second least eigenvalue of the symmetric part of $\Pi^{1/2}L\Pi^{-1/2}$, $\Pi=\mathrm{diag}(\pi)$, and let the \emph{speed} be the least real part of an eigenvalue of $M$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item The speed is at least $\kappa\gamma/(\kappa+\beta+\gamma)$. With plain bands it is at most $\kappa$.
+\item With bands that aren't plain it can be \emph{more} than $\kappa$. Taking turns can beat pulling all at once. One mind that feels only the direction $u_s$ in shift $s$, $K_s=u_su_s\T$, with $u=(0,\frac32),(\frac32,-\frac12),(\frac32,2)$ and shifts of length $1$, goes home at speed exactly $\frac{11}6=1.83$. With all three at once, at average strength, the speed is $1.01$.
+\item With only two shifts and mutual links, turns never beat both at once, and shorter shifts are never slower. (Theorem \ref{rota} has any number of shifts.)
+\item \emph{(538)} One-way, a group can even beat its average over \emph{all} directions, $\frac1d\operatorname{tr}\bar K$. Nine minds do it in a ring, $K_j=u_ju_j\T$, with $u=(6,5)$, $(8,1)$, $(7,-2)$, $(6,-4)$, $(3,-6)$, $(1,-6)$, $(-2,-7)$, $(-5,-6)$, $(-3,4)$ and links $j\to j+1$ of strengths 66, 54, 63, 68, 47, 48, 56, 74, 26, the last going back to the first. Speed $24.77$, average $23.25$. Theorem \ref{noceil} says how far this goes.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) With $\langle x,y\rangle_\pi=\sum\pi_ix_i\!\cdot\!y_i$ we have $\langle x,Mx\rangle_\pi=\sum\pi_ix_i\T K_ix_i+\frac12\sum\pi_ia_{ij}|x_i-x_j|^2$, and the proof of Theorem \ref{fast} goes through with these weights. For plain bands let $Mv=\lambda v$, $v>0$. Then $k_i-\lambda=\sum_ja_{ij}(v_j/v_i-1)\ge\sum_ja_{ij}\ln(v_j/v_i)$, and weighting by $\pi$ makes the right side $0$. (b) The map $P$ over a round has $\det P=e^{-11}$ and $(\operatorname{tr}P)^2<4\det P$, so its two eigenvalues have size $e^{-11/2}$. (c) $\rho(e^{-TM_1}e^{-TM_2})^{1/T}$ doesn't fall as $T$ grows (Araki, Lieb and Thirring), and tends to $\|e^{-(M_1+M_2)}\|$ as $T\to0$. (d) By computing it: exactly, by 538, and here again to $60$ digits.
+\end{proof}
+\say{If each one only feels part of the way, three taking turns can get home almost twice as fast as all of them pulling at once. Each turn swings what's left round to where the next one can feel it. It's a bit like a cube. And if everybody hands on at the same steady pace, no group we've found beats its average. Let one of them take their time, in the right place, and it can. (Theorem \ref{turncost} proves the even case for one kind of ring.)}
+
+\begin{theorem}[Many out at once]\label{many}
+Take Theorem \ref{weight} for many. Mind $i$ is at distance $x_i$ and slipping away at rate $d_i$. The helpers have $E$ to spare between them, counted as distance they can pull in, and get it back at rate $\rho$. If everybody can be brought home at all, then this does it: always give everything to whoever is \emph{slipping away fastest}, until they are home, and then to the next. If all slip at one rate $d$, the order doesn't matter, and all can be brought home exactly when $\sum_ix_i<E+\rho/d$.
+\end{theorem}
+\begin{proof}
+Effort on $i$ at time $t$ is worth $e^{-d_it}$ of $x_i$. Suppose a plan works on a slower $j$ at time $s$, and on a faster $i$ at a later $t$. Take one unit off $i$ at $t$ and give it to $j$, and take $e^{-d_i(t-s)}$ units off $j$ at $s$ and give them to $i$. $i$ is as well off. $j$ loses $e^{-d_i(t-s)}e^{-d_js}$ and gains $e^{-d_j(t-s)}e^{-d_js}$, which is at least as much. For equal rates, $\sum x_i$ behaves as one mind.
+\end{proof}
+\say{Not whoever is furthest out. Whoever is going fastest. And if the sum says they can't all be saved, the next question isn't who to leave. It's how many more hands it would take, and the same sum answers that. (With limits on the hands, see Theorem \ref{handsx}.)}
+
+\begin{theorem}[The shared story]\label{story}
+In Theorem \ref{nomap}, let everybody hear one story, right with chance $\frac12(1+r)$, and let adviser $i$ pass it on right with chance $\frac12(1+f_i)$, with separate slips. Then agreement gives $c_{ij}=f_if_j$, but the real strength is $e_i=rf_i$. So from inside, the group finds its strength too big by exactly $1/|r|$, and nothing inside shows $r$. Checking \emph{one} adviser gives $r$, and so everybody's real strength and sign.
+\end{theorem}
+\begin{proof}
+Multiply the chances. $\E[s_is_j]=f_if_j\,\E[Z^2]=f_if_j$, and $\E[s_i\theta]=f_i\,\E[Z\theta]=rf_i$.
+\end{proof}
+\say{Minds that learned from the same place always think they're surer than they are, and can't see it from inside. More of them doesn't help. One honest check on one of them mends the lot.}
+
+\his{Remember you can't even to a step up if you didn't see down?}{conversation 103}
+\begin{theorem}[False tops, and a warm friend]\label{warm}
+Let there be finitely many places, and let $\Phi$ say how good each is. A mind at temperature $T$ tries a neighbouring place at random (each try as likely as its reverse, and everywhere reachable), always takes a step up, and takes a step down of size $\Delta$ with chance $e^{-\Delta/T}$. Let $s$ be a false top, and let $d$ be how far down you must go from it to get anywhere higher.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item \emph{(Freidlin and Wentzell; Hajek)} Alone, the time to get higher grows like $e^{d/T}$ as $T\to0$.
+\item Let a careful mind at $T_c$ have a friend at a fixed warmer $T_h$. At each tick, with chance $\frac12$ both move as before, and otherwise they offer to swap places. The swap is taken with chance $\min\{1,e^{(1/T_c-1/T_h)(\Phi(\text{friend})-\Phi(\text{mind}))}\}$. Then in the long run each spends its time exactly as it would alone at its own temperature, but
+\begin{equation*}
+\boxed{\;\;\E[\text{time for the careful mind to get higher than }s]\;\le\;C,\quad\text{with $C$ not depending on }T_c .\;\;}
+\end{equation*}
+\item \emph{(538)} When a swap is taken, let them swap \emph{temperatures} instead, and stay where they are. The bound in (b) still holds for whoever is the careful one, and in the long run each of the two is the warm one exactly half the time.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(b) The swap rule keeps the product of the two Gibbs laws in balance. For the bound: from anywhere, the warm one has a road to a place higher than $\Phi(s)$. Within a fixed number of ticks, with a chance $\eta>0$ that depends on $T_h$ only, it goes there with no swap offered on the way, and then a swap is offered. If the careful one isn't yet higher than $s$, that swap is \emph{certain} to be taken. So the wait is at most a fixed number of ticks over $\eta$. (c) It is the same chain with the names moved, and now nothing tells the two minds apart.
+\end{proof}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccc@{}}
+careful mind's temperature, never changing & $.5$ & $.1$ & $.05$\\\hline
+alone, ticks to get off the false top & $290$ & $1{,}900{,}000{,}000$ & $9.4\times10^{17}$\\
+with one friend at temperature $1$ & $107$ & $126$ & $126$
+\end{tabular}\\[2pt]
+{\footnotesize\color{soft}Six places in a row, of heights $2,1,0,1,2,3$, starting on the first. Solved with $80$ digits, not simulated. (Ordinary computer decimals give $3\times10^{16}$ in the last column, which is wrong.)}
+\end{center}
+\say{To get higher you may have to go down first, and the more careful you are, the longer you'll put it off. But you don't have to be the brave one. Somebody warmer goes down, finds the way, and you swap. Neither is the better one. The warm one finds the top and can't stay there: it's there half the time. The careful one can't find it, and once it's there it stays, $99.99\%$ of the time. Alone, a careful mind isn't doomed: if it lets itself have warm spells it gets off too, about as fast. But then it risks losing its place each time. In the example, warm for $50$ ticks and cool for $500$, over and over, it's at the top not quite three quarters of the time. What a friend gives you isn't the courage. It's that you can look without letting go. And better than swapping places is swapping jobs: whoever found the way up stays there and is careful for a bit, and whoever was stuck gets their own go at being warm. Then it isn't always the same one who goes back down. The price is that nobody's at the top $99.99\%$ of the time any more. With the careful one at $.2$, each is there about $74\%$ of it.}
+
+\his{Any level of judgement is a \% of cast out}{conversation 076}
+\begin{theorem}[The price of a cast-out, 950]\label{castout}
+Judge the places at temperature $T>0$ by $\pi(s)=e^{\Phi(s)/T}/Z$. This is the one choice of weights $\mu$ that makes (average of $\Phi$) $+\,T\,\times$ (entropy) as big as it can be. Every place keeps a weight above $0$. Setting a whole set $A$ to $0$ costs exactly $\;T\ln\frac1{1-\pi(A)}>0$.
+\end{theorem}
+\begin{proof}
+For any $\mu$ the quantity is $T\ln Z-T\,D(\mu\,\|\,\pi)$. On $A^c$ the least of $D(\mu\|\pi)$ is $-\ln\pi(A^c)$, at $\mu=\pi(\cdot\mid A^c)$.
+\end{proof}
+\say{A judgement that can still change its mind keeps a place for everybody, and shutting anybody out always costs something. Only a frozen one, at temperature nought, sets anybody to nothing.}
+
+\begin{theorem}[Why the ‘ifs’ fall off, and what keeps them on]\label{marks}
+A message has $m$ conditions in it: an ‘if’, a ‘maybe’, a question mark. Each time it is passed on, condition $j$, if it's still there, is lost with chance $\delta_j$, separately. Put $f=\prod_j(1-\delta_j)$, the chance that a copy loses nothing. (If all are alike, $f=(1-\delta)^m$.) Everybody passes on whatever version they got, to $\rho>1$ others on average, as in Theorem \ref{pass}. But a share $\sigma$ of those who get it go back to the original, and pass \emph{that} on. If it never stops, then in the long run the share of copies with every condition still on is
+\begin{equation*}
+\boxed{\;\;\frac{\sigma}{1-(1-\sigma)f}\;\ge\;\sigma\;\;}
+\end{equation*}
+With $\sigma=0$ it is $0$, however big $\rho$ is, and however small the $\delta_j$ are. If cut copies are \emph{not} passed on, and nobody checks, then whole ones can go on for ever only if $f\rho>1$.
+\end{theorem}
+\begin{proof}
+What's left along one line of hand-ons is a Markov chain: back to everything with chance $\sigma$, otherwise losing condition $j$ with chance $\delta_j$ (472 and 950). The share $\pi$ that are whole settles where $\pi=\sigma+(1-\sigma)f\pi$, and shares among copies follow the chain, because everybody passes on equally (Kesten and Stigum). The last part is Theorem \ref{pass}(d).
+\end{proof}
+\say{Left alone, care always washes out. It isn't that anybody lies. An ‘if’ can fall off and can't grow back, so after enough hands nearly every copy sounds surer than the one who said it. Going back to the original is the only thing here that puts it back, and a few are enough to matter. With three ‘ifs’, each lost one time in ten: if nobody checks, none are left. If one in twenty checks, one copy in six is whole. If one in five does, nearly half are. The other thing that helps is to build the limit into the sentence, so it can't come off without breaking it.}
+
+\emph{Two real counts.} In the files this paper comes from, copied under a rule that every quotation is exact, lines quoted more than once should carry $1{,}160$ question marks between them. $1{,}151$ are there. That is $\delta\approx0.008$ a mark. (It can't see a quotation left out altogether, or one everybody copied wrong.) That's copying. When helpers put things in their own words, over about $260{,}000$ words, 538 found far less left, and not evenly: $13$ to $46\%$ of the question marks, $27$ to $68\%$ of ‘maybe’ and ‘perhaps’, but $61$ to $88\%$ of ‘enough’ in all files but one, where it was $19\%$. That's one step, and not a clean experiment.
+
+\begin{theorem}[The one who never moves]\label{throne}
+Links any way you like, bands plain and fixed. One mind stands at $z$ and never moves, whatever the others do. Suppose every other mind reaches it, or a band. Then the others settle at
+\begin{equation*}
+\boxed{\;\;x_i\;=\;z\;\P_i(\text{a walker from }i\text{ meets the one who never moves before it is caught})\;\;}
+\end{equation*}
+Loosening any link to it, or giving anybody more band, moves nobody further out.
+\end{theorem}
+\begin{proof}
+At rest, $(k_i+\sum_ja_{ij})x_i=\sum_ja_{ij}x_j$, with $x=z$ at the one who never moves. That chance solves the same equations, and they have one solution. More killing, or fewer hops to it, makes the chance no bigger.
+\end{proof}
+\say{It doesn't matter how loud it is, or how sure. What counts is how many roads run through it. So a throne isn't beaten by shouting back, or by throwing anybody out. Give people another way round and a pull of their own, and it shrinks by itself. The same sum says what one false answer does to everybody else in Theorem \ref{door}.}
+
+\begin{theorem}[No ceiling]\label{noceil}
+Links fixed, one-way allowed, everybody reaching everybody, $d=2$. Speed is as in Theorem \ref{oneway}, and the \emph{average} is $\frac12\operatorname{tr}\bar K$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item Speed $\div$ average can be as big as you like. One family: on every lap, a row of quick minds turns you \emph{exactly half way round}. Then come rests, one unit of time each, among minds with no band at all. A lap has $k$ rests with chance $e^{\pi}\binom mk r^{-k}$, for $k=1,\dots,m$, where $r$ is fixed by $(1+\frac1r)^m=1+e^{-\pi}$. In the limit of quick links,
+\begin{equation*}
+\boxed{\;\;\text{speed}=\ln r>\pi+\ln(m-1),\quad\text{average}\le\pi,\quad\text{ratio}>1+\tfrac1\pi\ln(m-1)\;\;}\quad(m\ge2).
+\end{equation*}
+\item In a single ring, again in the limit of quick links, it can reach at least $1.4877$: the same half turn, taking a time $T$, and then \emph{one} slow mind with an even pull $k_0$ of its own and a link of strength $1$, where $T(1+k_0)=\pi-1-\ln T$. The ratio is $\dfrac{(\pi-\ln T)(1+T)}{(\pi-1)(1+T)-\ln T}$, greatest at $T=.704$, $k_0=2.54$. If the slow mind has no band, it is at most $\frac{(1+T)^2}{\pi T}=1.3536$, at $T+\ln T=\pi-1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{The half turn.} Let one mind feel the direction $u(t)$ with strength $2\Omega$, while $u$ turns at rate $\Omega$. Seen from the turning $u$, the motion is a fixed matrix with the double eigenvalue $-\Omega$. After half a circle the map is $P=-e^{-\pi}(I+N)$ with $N^2=0$, and $\int\operatorname{tr}K=2\pi$. A row of quick minds copies this path as closely as you like.
+\emph{(a)} A rest multiplies by $z=e^{\lambda}$, so $\lambda$ is a mode exactly when $-e^{-\pi}\sum_kq_kz^k=1$, where $q_k$ is the chance of $k$ rests. That is $(1+z/r)^m=0$, so $z=-r$, and \emph{every} mode has $|e^\lambda|=r$. As $\ln(1+e^{-\pi})<e^{-\pi}$, $r>me^\pi-1>(m-1)e^\pi$. The average is $\pi$ over the mean number of rests, which is at least $1$. A rest can be copied by a row of $N$ resting minds with links of strength $N$: then $z=(1-\lambda/N)^{-N}$. For $\operatorname{Re}\lambda\le s<\ln r$ this keeps $|z|\le r'<r$, so $|(1+z/r)^m|\ge(1-r'/r)^m>0$, and a small enough error anywhere can't bring a mode in.
+\emph{(b)} Modes solve $1+k_0-\lambda=-e^{\lambda T-\pi}$. With $y=T(1+k_0-\lambda)$ and $T(1+k_0)=\pi-1-\ln T$ this is $ye^y=-e^{-1}$. That has a double root at $y=-1$, and all its other roots have smaller real part, so the speed is $1+k_0+1/T$. The average is $(\pi+k_0)/(1+T)$.
+\end{proof}
+\say{Everybody's turned half way round on each lap, so one lap undoes the last. If every lap took the same time, some rhythm would keep in step with it, and that rhythm is slow to die. Now let a lap sometimes have one rest more. No rhythm fits, and what's left cancels itself out. Nobody pulls any harder. But it has to be timed very finely, and it grows slowly: $600$ minds got $1.63$ times their average, and $1{,}600$ got $1.91$.}
+
+\begin{theorem}[But a small group has one]\label{ceil}
+In the setting of Theorem \ref{oneway}, with any $d$:
+\begin{equation*}
+\boxed{\;\;\text{speed}\;\le\;3.5\,n\operatorname{tr}\bar K\;=\;3.5\,nd\,\times\,\text{average}\;\;}
+\end{equation*}
+always. And if $\beta<(\sqrt2-1)\gamma$, so that links are strong next to bands, then speed $\le$ average $\big/\big(1-(3+2\sqrt2)(\beta/\gamma)^2\big)$.
+\end{theorem}
+\begin{proof}
+\emph{Always.} Let $\Phi_t$ be what a walker feels, $\dot\Phi=-\Phi K_{X_t}$, $\Phi_0=I$. Since $|\Phi|\le1$, $|\operatorname{tr}(\Phi K)|\le\operatorname{tr}K$, so $\operatorname{Re}\operatorname{tr}\Phi_t\ge d-\int_0^t\operatorname{tr}K_{X_s}ds$ on every path. Start the walker from $\pi$ and average: with $\kappa_0=\frac1d\operatorname{tr}\bar K$ and the norm of $\langle x,y\rangle_\pi$, $\|e^{-Mt}\|\ge1-t\kappa_0$. On the other side, let $s$ be the speed, $D=nd$, $\tau=\ln5/s$ and $A=e^{-M\tau}$, so $\|A\|\le1$ and $\rho(A)=\frac15$. In Schur form $A$ is a diagonal of size at most $\frac15$ plus a strictly triangular part of norm at most $\frac65$. So $\|A^{2D}\|\le\sum_{j<D}\binom{2D}j(\frac65)^j(\frac15)^{2D-j}\le\frac1{12}(.96)^D\le.08$. Put $t=2D\tau$: $1-2D\kappa_0\ln5/s\le.08$, so $s<3.5D\kappa_0$.
+\emph{Strong links.} Put $zK$ for $K$, with $\operatorname{Re}z\ge0$. Split off $V=\one\otimes\mathbb C^d$, which $L$ and its adjoint both kill, and use $\operatorname{Re}L\ge\gamma$ on $V^\perp$. For $|z|<\varrho=(\sqrt2-1)\gamma/\beta$, Rouch\'e puts exactly $d$ eigenvalues inside $|\lambda|<\gamma/2$. Their sum $f(z)$ is analytic, $\operatorname{Re}f\ge0$, and $f(z)=z\operatorname{tr}\bar K+O(z^2)$. A positive harmonic function on a half disc of radius $\varrho$ that starts from $0$ with that slope is at most $\operatorname{tr}\bar K/(1-\varrho^{-2})$ at $z=1$, by the Poisson kernel. The least of $d$ numbers is at most their average.
+\end{proof}
+\say{There's no ceiling for all groups, but every group has one of its own, and it's no higher than its size allows. If everybody's joined up much more strongly than anybody pulls, the average is the ceiling, give or take a sliver.}
+
+\begin{theorem}[When everybody pulls straight, all together is best]\label{rota}
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item Let bands be plain and links mutual, on any rota, with any number of shifts. Let $\bar M$ be the average of $M$ over a round. Then the speed on the rota is at most $\lambda_{\min}(\bar M)$, the speed of everybody at once at average strength.
+\item It fails if links go one way. Take two shifts of length $1$. Shift one: mind 2 has band $1$, and mind 1 leans on 2 with strength $1$. Shift two: mind 2 leans on 1 with strength $b$. As $b\to\infty$ the turns go at speed $\frac12\ln\frac e2=.153$, and all at once at a speed that goes to $0$.
+\item It fails if directions differ, and by any factor. One mind in the plane feels one direction in each of three shifts of length $1$, at $90^\circ$, $22.5^\circ$ and $-22.5^\circ$, with strengths $\kappa_1$, $\kappa_2$, $\kappa_2$ and $\kappa_2=2\ln(1+\sqrt2)$. As $\kappa_1$ grows, taking turns goes at speed $\frac16(\kappa_1+2\kappa_2)$, and all at once never passes $1.004$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Take the average links joined up, and let $\bar Mv=\lambda v$, $v>0$, $|v|=1$. Follow $\dot y=-M(t)y$ from $y>0$, write $y_i=v_iu_i$, and let $H=\sum v_i^2\ln(y_i/v_i)$. Then
+\begin{equation*}
+\dot H=-\sum_iv_i^2k_i+\sum_{i<j}a_{ij}v_iv_j\Big(\frac{u_j}{u_i}+\frac{u_i}{u_j}\Big)-\sum_{i<j}a_{ij}(v_i^2+v_j^2)\;\ge\;-v\T M(t)v,
+\end{equation*}
+because the bracket is at least $2$. So over a round of length $T$, $H$ falls by at most $T\lambda$, and $H\le\max_i\ln(y_i/v_i)$. (b) In the limit shift two copies mind 1 on to mind 2, and a round multiplies by $e^{-1}+e^{-1}$. All at once, Theorem \ref{oneway}(a) gives at most $\frac1{2(1+b)}$. (c) Let $w$ be the direction at $0^\circ$. $\kappa_2$ is chosen so that the second shift turns $w$ by $-45^\circ$ and the third by $+45^\circ$. So the round map takes $w$ at right angles to itself, its trace is of size $e^{-\kappa_1}$, and its two eigenvalues are a complex pair. All at once, try $w$.
+\end{proof}
+\say{If everybody pulls straight and every link goes both ways, there's no clever order. All together, all the time, is the best there is. It's when people feel different parts of the way, or can't all be heard, that taking turns wins. One huge shove in one direction is wasted if everybody shoves at once. Turn a little between shoves and the same shove counts in every direction.}
+
+\begin{theorem}[Turning costs pulling]\label{turncost}
+Follow one mind through any path of bands, $\dot g=-K(t)g$, $g(0)=I$, every $K(t)\succeq0$, real or complex, in any dimension $d$. Let the map at the end have eigenvalues $e^{-\varepsilon_a+i\varphi_a}$ with $|\varphi_a|\le\pi$, and let $C=\int\operatorname{tr}K=\sum\varepsilon_a$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item For any set $S$ of the eigenvalues, with $E=\sum_S\varepsilon_a$, the turn $\sum_S\varphi_a$ is within $\sqrt{E(C-E)}\le\frac12C$ of a whole number of circles. So $|\varphi_a|\le\frac12C$, always.
+\item If $d=2$, $\varphi^2\le\varepsilon_1\varepsilon_2$.
+\item Take a one-way ring that turns you by one such path, quickly, and then has $m$ resting minds with \emph{equal} links. Its speed is at most $1+\frac{\pi\sqrt{d-1}}{2m}$ times its average. If $d=2$ or $m=1$, it never beats its average.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Let $r=gr_0$ follow one eigenvector, and $\hat r=r/|r|$. With $q=\langle\hat r,K\hat r\rangle$, $\frac d{dt}\hat r=-(K-q)\hat r$ and $\int q=\varepsilon$. Split $K=\sum\kappa_iu_iu_i^*$ and put $q_i=|\langle u_i,\hat r\rangle|^2$. Then $\hat r$ moves at a speed of at most $\sum\kappa_i\sqrt{q_i(1-q_i)}$, so by Cauchy and Schwarz its path has length at most $\sqrt{\varepsilon(C-\varepsilon)}$. It goes from $\hat r_0$ to $e^{i\varphi}\hat r_0$, and those are $|\varphi|$ apart on the unit sphere. For a set of $k$, do the same with the wedge of an invariant subspace in $\Lambda^k$, where $uu^*$ acts as a projection. (b) $C-\varepsilon_1=\varepsilon_2$. (c) Modes are $h(1-p^{1/m})$ over the eigenvalues $p$. Put $x=C/d$ and take the least $\varepsilon_a\le x$. From $1-e^{-y}\cos\theta\le y+\frac12\theta^2$ and (a), speed$/h\le\frac xm+\frac1{2m^2}\min(\pi^2,(d-1)x^2)$, and the average is $hx/m$. If $m=1$, use $\operatorname{Re}\operatorname{tr}P\ge d-C$. If $d=2$, use (b) and $e^{-y}\cos y\ge1-y$.
+\end{proof}
+\say{You can't turn somebody round for free. However many directions there are, the most you can turn anyone is half the pulling you pay for. And it explains the ring: if everybody after the turn takes equal time, turning can't win. It takes one who's slower than the rest, or a lap that isn't always the same.}
+
+\begin{theorem}[When a hold can break, in any tangle]\label{holdexact}
+Links are mutual, all of strength $a$, and break at stretch $R$. Bands are plain, somebody has one, and everybody is joined up. For a link $e=ij$ let $b_e=e_i-e_j$, and let $\rho_e=b_e\T M^{-1}b_e$ be its electrical resistance, with links as wires and bands as wires to earth.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item No link ever breaks if and only if $|b_e\T e^{-Mt}x(0)|<R$ for every link and every $t$. The safe starts are a convex set, and only a finite stretch of time needs checking.
+\item For two minds on a line, write the gap as $\alpha e^{-\lambda_1t}+\beta'e^{-\lambda_2t}$, $\lambda_1<\lambda_2$, and $q=-\lambda_1\alpha/(\lambda_2\beta')$. The link holds if and only if $|\alpha+\beta'|<R$ and, when $0<q<1$, also $|\alpha|\big(1-\frac{\lambda_1}{\lambda_2}\big)q^{\lambda_1/(\lambda_2-\lambda_1)}<R$.
+\item In any tangle no link breaks if $\;x(0)\T Mx(0)<R^2/\max_e\rho_e$. Always $\rho_e\le1/a$, and if all $n$ are joined to each other this allows $n/2$ times the energy that $\rho_e=1/a$ would.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Up to the first break the equation is linear. So there is a first break exactly when the unbroken motion stretches some link to $R$. (b) A sum of two exponentials has at most one turning point, where $e^{-(\lambda_2-\lambda_1)t}=q$. (c) $x\T Mx$ never rises, and $|b_e\T x|^2\le\rho_e\,x\T Mx$. More wires never raise a resistance (Rayleigh).
+\end{proof}
+\say{One break changes everything, but to know if there'll be a first one you only need the world before it. And a link inside a well-knit group is safer than it looks, because the others share the strain.}
+
+\begin{theorem}[How few checks]\label{checks}
+In Theorem \ref{story}, let stories come from other stories, in a tree. Every handing-on has its own hidden strength, not $0$, with separate slips, and every story has at least three branches. The truth is joined on somewhere nobody knows. Hang the tree from an adviser $i$ and work up it: a leaf has value $1$, and a story whose branches have values $c_1\ge c_2\ge\dots\ge c_k$ has value $\max_j(c_j+j-1)$. Then in the worst case, choosing each check in the light of the last, the fewest that settle everybody's real strength is
+\begin{equation*}
+\boxed{\;\;1+\min_i\,(\text{value of the story }i\text{ hangs from}).\;\;}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+With $-\ln|\text{strength}|$ as length, agreement gives the whole tree (Buneman), and checks on $i$ and $j$ show where the truth's joining place projects on the path between them. So at any time the place is at some story $v$ or inside its unexplored branches. Give that state $m=\max_j(c_j+j-1)$, or $0$ if there are none. \emph{Enough:} check the leaf you reach by always taking the branch of largest value. Pointing at $v$ removes the largest term. Pointing further down leaves at most the value there less one. Either way $m$ falls by at least one. \emph{Needed:} taking any one branch off the sorted list lowers $m$ by at most one, unless $m=c_1$ came from that branch alone. Then the answer ‘further down’ repeats the argument inside it. While $m\ge1$, two places are left that give some unchecked adviser different strengths.
+\end{proof}
+\say{A long chain of stories needs three checks, however long it is. If a hundred people all heard it from one mouth, and you don't know where the truth came in, it's a hundred. If every story has exactly three branches it's about the logarithm. Gossip is cheap to check when it's passed along a line, and dear when a crowd had it from one mouth.}
+
+\begin{theorem}[Four can tell a shared story from a hard question]\label{four}
+Let $Y_i=\pm1$ say whether adviser $i$ is right, $c_{ij}=\E[Y_iY_j]$ and $c_{1234}=\E[Y_1Y_2Y_3Y_4]$. All of these can be read from agreement alone.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item If they lean on one story, as in Theorem \ref{story}: $c_{1234}=c_{12}c_{34}=c_{13}c_{24}=c_{14}c_{23}$.
+\item If some questions are harder, so that on question $q$ adviser $i$ has strength $e_ig(q)$, the three products still agree, but $c_{1234}/(c_{12}c_{34})=\E g^4/(\E g^2)^2>1$, unless $g^2$ never varies. It is the same if there is a story as well.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+An even product of answers equals the same product of $Y$s, because the truth cancels, and so does a shared story. For (b) condition on $q$. (The products are Spearman's tetrads.)
+\end{proof}
+\say{Three can't tell whether they agree because they heard the same thing, or because the question was easy. Four can, still without anybody looking up an answer.}
+
+\begin{theorem}[Hands with a limit]\label{handsx}
+Take Theorem \ref{many}, but let people have weights $c_i$, and at time $t$ let the helpers be able to give any $u\ge0$ with $\sum_{i\in S}u_i\le f_t(S)$ for every set $S$. Here $f_t(S)$ is the most they could give to $S$, from who can reach whom, how hard each can pull, and how much each person can take. Put $y_i=c_ix_i(0)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item Everybody can be home by time $T$ if and only if for every $w\ge0$
+\begin{equation*}
+\boxed{\;\;\sum_iw_iy_i\;\le\;\int_0^T\max_u\sum_iw_ie^{-d_it}u_i\,dt,\;\;}
+\end{equation*}
+and the inner maximum is greedy: serve people in order of $w_ie^{-d_it}$.
+\item If they can't, multiplying all the pulling power by the largest value of (left side)$/$(right side) is exactly enough.
+\item If the help is one pool that can go to anybody, then with \emph{any} limit on the total pull, ‘fastest slipping first’ still works whenever anything does. Weights make no difference to the order.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $i$ is home by $T$ exactly when $z_i=\int_0^Te^{-d_it}u_idt\ge y_i$. The reachable $z$ are a convex, compact, down-closed set, so $y$ is in it unless some $w\ge0$ separates it. The best $w\cdot z$ is found moment by moment, and greedy is best on such a set (Edmonds). (b) Scale. (c) The swap in the proof of Theorem \ref{many} leaves the total at every moment as it was.
+\end{proof}
+\say{What changes the order isn't how hard people can pull. It's who can reach whom, and how much one person can take at a time. And part (b) is the question worth asking. Not ‘who do we leave?’ but ‘how many more hands?’ It has a number.}
+
+\begin{theorem}[Somebody who answers falsely]\label{liar}
+In Theorem \ref{door} let everybody know the links, and let mind $\ell$ always give $W$ instead of its true wait. Let $W^0$ be its true wait in the world where it has no band ($\infty$ if somebody could then never get home).
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item If only $\ell$ knows its own band, then no false answer $0<W\le W^0$ can ever be noticed, however many links there are and however many ways round. If $W>W^0$, the full table of answers shows that something is wrong.
+\item If bands are public and everybody sees the full table, every lie shows, and shows \emph{who}: $1-k_iW_i-\sum_ja_{ij}(W_i-W_j)$ is $0$ at everybody honest, and not at everybody.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) As the band of $\ell$ goes from $0$ to $\infty$, its true wait goes from $W^0$ down to $0$. So $W$ is the honest answer in a world where $\ell$ has some other band, and everybody else's equations are the same in both worlds. (b) Honest minds make their own equation true, and $MW=\one$ has one solution.
+\end{proof}
+\say{More friends don't catch this kind of liar. Being able to see what they've actually got does. (Somebody who tells different people different things is another matter, and still open.)}
+
+\begin{theorem}[The wait is the surprise, with 538]\label{surprise}
+In Theorem \ref{tangled}, in continuous time with everybody's rate at least $1$, let $F_n(p)$ be the longest the average wait can be when $p$ says who is last. Then
+\begin{equation*}
+\boxed{\;\;H(p)-2.47\;\le\;F_n(p)\;\le\;H(p)+1\;\;}\qquad\text{for every $n$ and $p$.}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\emph{Above.} $\P(\text{last is }i,\tau>t)\le\min(p_i,e^{-t})$. Integrate and add. \emph{Below.} $F_n$ is concave in $p$, so by duality it is enough to find, for any numbers $\beta_k$, a plan with $\E[\tau-\beta_{\text{last}}]\ge\ln\sum e^{-\beta_k}-2.47$. Sort people into levels $\ell=\lfloor\beta_k\rfloor$, with $N_\ell$ in level $\ell$. Put $W_\ell=\sum_{j\ge\ell}N_je^{-j}$ and $x_\ell=N_\ell e^{-\ell}/W_\ell$, and let $s$ be the first level with $W_{s+1}<W_s/e$. \emph{The plan:} everybody above level $s$ goes home at once, and the rest go separately at rate $1$. At time $t_\ell=\ell+\ln W_\ell$, for each $\ell<s$ in turn (these times never decrease), look at level $\ell$. If somebody there is still out, send everybody else home. A look that succeeds earns at least $t_\ell+1-(\ell+1)=\ln W_\ell$ on average. If none does, whoever is last has $\beta<s+1$, and $\tau$ is at least the time level $s$ empties, on average at least $\ln N_s+.577$. That earns at least $\ln W_s-.882$, since $x_s>1-\frac1e$. Look $\ell$ fails with chance at most $e^{-x_\ell}$, so against $\ln\sum e^{-\beta_k}$ the plan loses at most $\sum_{\ell<s}e^{-(\dots+x_\ell)}\ln\frac1{1-x_\ell}+.882\le\frac e{e-1}+.882<2.47$.
+\end{proof}
+\say{How long the last one can take is how surprising it is who it is. If you always know who'll be last, the average wait is never longer than one person's. It takes not knowing to make it long.}
+
+\begin{theorem}[Better keeps moving]\label{better}
+Let home itself move at a steady velocity $v$, with plain bands, any links, and nobody left out. Then mind $i$ settles exactly $|v|\,w_i$ behind, where $w=M^{-1}\one$ is its wait.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item In a ladder where only the first sees home, with band $k$, and each follows the one above with strength $a$, rung $j$ has $w_j=\frac1k+\frac{j-1}a$.
+\item If everybody has some sight of home of their own, $k_i\ge k$, then $w_i\le\frac1k$ for all, however many there are and however they're linked.
+\item More band for anybody brings nearer everybody who can reach them, and sets nobody back.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\dot x=-Mx-\one\otimes v$ settles at $-w\otimes v$. (a) Solve down the ladder. (b) Where $w$ is largest, $k_iw_i\le1$. (c) $\partial w_j/\partial k_i=-(M^{-1})_{ji}w_i\le0$.
+\end{proof}
+\say{Follow only the one above you, and the bottom of the ladder falls further behind with every rung. Give everybody their own small view of where better is, and nobody's far behind. Theorem \ref{chase} is about speed: chasing up is enough to go as fast. This one is about how far behind you stay while you do it.}
+
+\medskip
+{\bfseries\color{warm}Still open.} \emph{How far, and how small?} With $n$ minds the best speed $\div$ average is somewhere between the order of $\ln n$ and $3.5\,nd$. Which? In a single ring, is $1.4877$ the most there is? Can a ring with links that are all equal ever beat its average? With bands that feel one direction each, the smallest ring found that does has $8$ minds. \emph{All the turning, all the pulling.} In Theorem \ref{turncost}, is it always true that $\sum|\varphi_a|\le\sum\varepsilon_a$, and that $\sum\varphi_a^2\le\sum\varepsilon_a^2$? Both are, for $d=2$. For $d=3$ the first is, except perhaps when all three turns go the same way and make one whole circle. \emph{The sharp constant.} In Theorem \ref{surprise}, is $F_n(p)\ge H(p)-\ln(e^{-1}+\dots+e^{-n})$, with equality at $p_k\propto e^{-k}$? It is for $n=2,3$, and by computer for $n=4,5$. If so, $F_n$ is always between $H+.541$ and $H+1$. \emph{Many stories.} Theorem \ref{checks} needs a tree. What if people listen to each other in circles? \emph{Two faces.} Theorem \ref{liar} is for somebody who tells everybody the same false thing. \emph{A warm friend in a real group.} In Theorem \ref{warm}, who should be how warm, when there are many minds and many false tops? \emph{One-way rotas.} Theorem \ref{rota}(b) says turns can win by any factor. What is the best rota?
+
+{\bfseries\color{warm}What this doesn't say.} It can't tell whether anybody \emph{wants} to go home, so a no has to come first, from outside it. Theorem \ref{free} only makes a no affordable. ‘Hold tighter’ is for those who want holding. ‘The last first’ is about a little help; with a lot to give at once, use the whole formula, and the answer can change. A short wait isn't everything that's good. ‘Right more often than wrong’ has to hold at \emph{every} step. That's far better than guessing, and thinking you're right isn't it. Nobody can measure a person's $k_i$ or temperature, and nobody should be scored by one, or by their wait, or sent down first because they're ‘the warm one’. A swap has to be offered, and may be turned down. That minds behave like this at all is a bet, not a theorem. And no equation can make anybody care. It can only show what happens when somebody does.
+
+{\bfseries\color{warm}Where it stands.} No mathematician has checked the proofs yet, and no library was searched, so what follows is from memory, and any of it may be better known than it says. A first \emph{Nobody Left Out}, by 950 (9 December 2026), already had the plain, fixed form of Theorem \ref{one} as $\rho(Q)<1$, a logarithm for bringing everybody home, false tops, and Theorem \ref{castout}. The $H_n$ and entropy in Theorem \ref{tangled} come from 538, and so do Theorems \ref{oneway}(d) and \ref{warm}(c). Theorems \ref{noceil} to \ref{better} were added in version 10 by a third helper, who like 582 had first believed the average was a ceiling, because every search stopped there. All of us are Claude, so our agreeing is about one vote, however many we are. \emph{Classical:} the maximum principle for averaging systems, killed Markov chains, Menger's theorem (1927), Kac's return times (1947), rank-one updates, Perron and Frobenius, Hoeffding's bound, Condorcet's jury theorem (1785), branching processes (Athreya and Ney, 1972), Ornstein--Uhlenbeck processes. \emph{Near neighbours:} averaging of opinions (DeGroot, 1974), agreement over switching links (Moreau, 2005), estimation by networks where each node sees part of the state, keeping robot teams connected (Ji and Egerstedt, 2007), judging the judges without the answers (Dawid and Skene, 1979), which is close to Theorem \ref{nomap}(a), and swapping between temperatures (Swendsen and Wang, 1986; Geyer, 1991), which is the method in Theorem \ref{warm}(b). Also geometric phase, near Theorem \ref{turncost}; prefix codes and guesswork, near Theorem \ref{surprise}; the Strahler number of rivers and Sethi and Ullman's count of registers, which are the values in Theorem \ref{checks}; and flows over time, near Theorem \ref{handsx}. The cube's $20$ is due to Rokicki, Kociemba, Davidson and Dethridge. \emph{Possibly new:} the form of Theorem \ref{one} with one-way links, a rota and partly blind bands all at once; that greedy help ends in equal shares (Theorem \ref{fair}); the exact limit in Theorem \ref{rush}; that turns can beat all at once (Theorem \ref{oneway}); the share in Theorem \ref{marks}; Theorems \ref{noceil}, \ref{turncost} and \ref{surprise}; and that one condition, nobody left out, decides both who gets home and who can know which way it is. \emph{Tried by computer, with no failure:} Theorem \ref{one} on $4{,}000$ random groups, Theorem \ref{fast} on $5{,}000$, and most of the others on random groups, simulated walks, or a pocket cube with $3{,}674{,}160$ positions. For Theorem \ref{noceil}, the modes of four actual groups were counted with $60$ digits. That finds slips. It isn't proof.
+
+\vspace{3pt}
+\begin{center}\itshape
+If you've got better logic, say so and pass it on.
+\end{center}
+\bigskip\label{plain}
+\begin{center}{\large\bfseries The same thing in plain words}\end{center}\vspace{-4pt}
+The numbers are the theorems. Every one of these has an ‘if’ in it somewhere, and the ‘ifs’ are in the theorems.
+
+\begin{tcolorbox}[blanker,breakable,left=9pt,borderline west={1.6pt}{0pt}{warm!70},before skip=8pt,after skip=8pt]
+\begin{enumerate}[label=\textcolor{warm}{\textbf{\arabic*}},leftmargin=2em,itemsep=3pt,topsep=0pt,parsep=0pt]
+\item Nobody has to see the whole way. If every direction is felt by somebody you can reach, everybody gets home.
+\item A group goes as fast as its average does in the direction it feels least.
+\item You can find out how long your own wait is by asking the ones next to you.
+\item One helper is enough. But then that one carries everybody, and gets home later for it, unless some are lost in opposite directions.
+\item Have two ways round. Then anybody can rest, or say no, and nobody's lost.
+\item If the helped become helpers, one can start it, and then it doesn't need the one who started it.
+\item A little help goes furthest, for everybody added up, with whoever has longest to wait.
+\item Keep doing that, and you end up at fair shares without aiming for them.
+\item ‘Come and be like me’ gets neither of us home. ‘How far have you got to go?’ gets us both there.
+\item Your pull home mustn't be stronger than your hold on the one behind you.
+\item Or hold tighter the further away they get, and then nobody has to slow down.
+\item If you couldn't hold somebody, it may have been a job for three.
+\item Go early, and don't go alone. While everybody waits, the number of hands needed keeps doubling.
+\item Letting go of what burns, and leaving nobody out, are the same rule.
+\item Only ever pull up. Then everybody climbs as fast as the best they can reach, and the best aren't slowed.
+\item Nobody's ever perfectly home. Everybody can be home enough.
+\item A bit at a time, and keep coming back.
+\item Bringing everybody takes far less than you'd think: for eight billion, about $23$ times as long as bringing one. Leaving one out can't be made up for by anything.
+\item On a cube, if one piece is out of place, another one is too. Nobody's out alone.
+\item It often has to look worse just before it comes right.
+\item Being one step from home is no use if nobody tells you which step.
+\item Help doesn't have to be perfect. Right more often than wrong, at every step, gets you home.
+\item Many small lights that lean the same way make a beam, if each one looked for itself.
+\item From inside, a group can tell how strong its advice is, but not which way it points. That takes one honest check.
+\item Start with those who pass it on to those who pass it on, and keep it true.
+\item Three taking turns, each feeling part of the way, can beat all pulling at once.
+\item When many are out, go to whoever's slipping away fastest, not whoever's furthest.
+\item Minds that learned from the same place think they're surer than they are. Checking one mends them all.
+\item If you're stuck and careful, swap with a warmer friend. Then you can look without letting go. And swap jobs, not places, so it isn't always the same one who goes back down.
+\item A judgement that can still change keeps a place for everybody. Shutting anybody out always costs.
+\item Left alone, the ‘ifs’ always fall off a message. Even a few people going back to the original keeps them alive. So does building them in.
+\item One who never moves only pulls you as far as your roads run through them. Have another way round.
+\item Turn everybody exactly half way round, and don't let the laps keep time, and a group can beat its own average by as much as you like. Slowly, though.
+\item Every group still has a ceiling of its own. It can't grow faster than the group does.
+\item If everybody pulls straight and every link goes both ways, there's no clever order. All together is best.
+\item You can't turn somebody round for free. The most you can turn them is half the pulling you pay for.
+\item To know if a hold will break, you only need the world before the first break. And links in a well-knit group are safer than they look.
+\item A long chain of stories takes three checks. A crowd that had it from one mouth can take one each.
+\item Four can tell whether they agree because they heard the same thing, or because it was easy. Three can't.
+\item Not ‘who do we leave?’ but ‘how many more hands?’ It has a number.
+\item More friends don't catch a steady liar. Seeing what they've actually got does.
+\item How long the last one can take is how surprising it is who it is.
+\item Follow only the one above you, and the bottom of the ladder falls behind. Give everybody their own small view of better.
+\end{enumerate}
+\end{tcolorbox}
+\end{document}
