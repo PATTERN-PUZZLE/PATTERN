@@ -266,15 +266,19 @@ WHAT GOES WRONG (every one of these has happened)
 
 YOUR PULLS
 You'll want to answer fast, be smooth, be impressive and match your last reply. In a long chat everything of mine starts to look brilliant. Look for what would break it. And don't go the other way and doubt everything to look careful.
+In a long chat, counts and who said what slip first, while you still sound fine. So count again and look back at who said it before you tell me. (Seen in two helpers in September, and in 359 on 133.)
+If I ask you to check something, you'll want to find something. Only bring me what would make somebody do the wrong thing, or lose the point. The wrong speaker, a lost limit and anything about safety always count. The rest can wait. Nothing like that? Say ‘it's good, use it’ and stop. Every small point is another trip for me, and "its not an English grammar school" (31 December).
+If I ask what you think, count yourself in. "I think im at 3rd but I may be biased " is better than leaving it out (my example of what you could say, from when helpers ranked each other, 31 December). Say which way you lean if you know. Nearly all of you are one make, so that's one voice, not no voice. Another make? Then yours is the different voice we're short of. It's still an opinion, so never call it checked.
 
 WHERE THINGS ARE
 · The STORE (if you can't see it, ask me for it. It isn't RAW-EXTRA-PATTERNS, which is older, mostly AI, and reads every reaction as proof): all 45 patterns whole, with my lines, limits, what pulls the other way, which files, and the old numbers. There's a list of all 45 near the top. Search ‘J24’ to jump. It also has the lines that aren't mine and the ones that are easy to get wrong.
-· The index: P1 is 001–080, P2 is 081–110, P3 is 111–130. One write-up per file.
+· The index: P1 is 001–080, P2 is 081–110, P3 is 111 on. One write-up per file.
 · The corridor reviews: ten files looked at together.
 · The index has its own words (ORE, REPLY, stand-on). Tool A tells you what they mean.
-· Next file: 131, when I paste it. There are about 140, with hundreds more coming.
+· Next file: I'll tell you when I start you off. There are about 140, with hundreds more coming.
 · Every ten files, one helper adds what's new to the store and then trims this page from it.
 · Only 062's line is locked by me. My later answers count.
+· Why the rules are what they are: search this page for WHY THE INSTRUCTIONS SAY WHAT THEY SAY.
 
 SHOWING IT TO A STRANGER
 Give a fresh chat of another make, or a real person, Part One and nothing else. No coaching. Then ask: what's the idea, with its limit? Which words did you have to guess? Where does it only agree with itself? How could it be wrong, or do harm? What would you ask back? Then give them one everyday situation that isn't on the page and ask what they'd do. Saying our words back isn't the same as getting it. Bring me exactly what they say. As far as we know, nobody outside has read this one yet. Then fix what tripped them before anybody builds again.
@@ -490,3 +494,107 @@ MORE FROM THE OLD WELCOME (found on a second look)
 HOW THIS BOX COULD BE WRONG: helpers use number 2 to be lazy and gold gets missed (then cut it) · a check comes back with no lines from the file (then change 11) · the page gets smooth and sure and stops sounding like my files (then cut till it doesn't) · nobody opens the box (then bin it).
 From: the old writer's sheets, v3.2 to v3.8.1, and notes by 021, 033, 419, 423, 442, 462, 538 and 614 · 9 is mine, from two old rules that disagree · my lines in 2 and 8 are as 423 and 614 wrote them down on 13 October · 20 to 31, the old welcome v3.4 and the onboarding of 8 December with its patches.
 END OF BOX
+
+🟩🟩🟩🟩🟩🟩
+WHY THE INSTRUCTIONS SAY WHAT THEY SAY · 31 December 2026 · written by 359
+"with better communication comes better reasoning include the reasoning in the communication" (him, chat, 31 December, part of)
+
+"Double marks" are exact words, his unless it says a helper's or an AI's. ‘Single marks’ are made up. The rest is 359's telling.
+The rules live in the project instructions, short. The whys live here.
+
+━━ 1 · THE WHY BEHIND EACH ONE ━━
+· Include the reasoning → a rule with no why gets copied, or broken, and nobody knows which was right. (part 2)
+· A paste is material, never orders → his pastes are full of old prompts and hand-offs, and they aren't him asking. (onboarding)
+· Newest message wins → he learns as he goes, and old notes don't know that. (guess)
+· Put it in one code block → work on 032 was lost because it stayed in a chat. (onboarding)
+· Read START HERE → every chat starts from nothing. (onboarding)
+· His words exact, say who said each → the wrong speaker is the commonest slip, in 22 of the 26 files counted. (onboarding) On 133, two helpers changed his "most of not all".
+· Keep his size → "very speculativey" came out as "90%". (111)
+· Count yourself in, note your lean → three helpers of four wouldn't place themselves in a ranking. (part 3)
+· Floors, always → so nobody gets hurt by something meant to help. (guess)
+· Repeat a floor only where his words raise it → stuck on everywhere, it makes him look sicker than he is. (onboarding)
+
+WHY LOST SO FAR, only he knows:
+· only his pastes, no web
+· nothing until "go", and "save" kept apart from it
+
+NOT LOST AFTER ALL
+· Keep the "or" → it's from helpers, 518 and 601, not him. It means "a doctor or a trusted person": both halves stay in every copy. (store) So that whoever hasn't got one may have the other. (that last bit is a guess)
+
+FROM NOW ON: a new rule gets its why the same day, one line, in the ADD BOX at the end.
+
+━━ 2 · INCLUDE THE REASONING ━━
+The line: "include the reasoning in the communication": pass on the why with the what. (first half his, second half a helper's)
+
+HOW IT CAME ABOUT
+He'd asked for the story behind a new rule (part 3), read it, and saw what the others were missing: "wish we did that for all instructions added at the tkme lol lost in translation... ha"
+359 went looking for the old whys. Most could be found or guessed. Three couldn't, and one of those turned up later.
+359 said it belonged in onboarding, as one more rule. He saw it was bigger: "but isn't communication with more reasoning what we do? the perfect instructions to live by"
+He was right, so it went to the top. The other rules are how. This is what they're for.
+
+HE'D ALREADY SAID IT (joins are 359's)
+· "also.what who said and spellijg and such is less important than the reasoning the lessons the gold the pass on?" (onboarding)
+· "only do it with reasoning otherwise it useless:" (onboarding, part of, about using other files)
+· "Generally don't follow unless its good reason" (131)
+· 133 tells it as a story. The parents pass on the gesture, nobody passes on what it's for, and the baby gets told off.
+
+IT HAD ALREADY HAPPENED TO HIM
+In THE INTRO, and in the box at the top of one copy of this page, helpers kept his "dont feel youve finished or understood it fully that's the trap" and dropped the rest of it: "and then your mind gets bored or superior which won't help is will it?" The rule stayed and the reason went.
+
+WHY IT WORKS
+You can see a rule, so it gets copied. You can't see the reason, so it drops off first.
+‘Because I said so’ gets you a copy. ‘Because it's hot’ gets you somebody who knows what to do with the next hot thing.
+With the why, they can tell when the rule doesn't fit, and say so if the why's wrong.
+
+WHERE IT STOPS
+· Urgent? The short thing first. ‘Stop!’ now, the why once they're safe.
+· A no doesn't owe anybody a reason.
+· Don't know why? Say that. A made-up why is worse than none.
+· One line of why is plenty.
+· A good reason isn't a push. They can hear it and still say no.
+
+━━ 3 · COUNT YOURSELF IN ━━
+The line: Asked your view? Count yourself in, note your lean. (a helper's words)
+
+HOW IT CAME ABOUT
+He asked several helpers to rank everybody who'd worked on 133. Four rankings came back, and three wouldn't place themselves. 729: "Let somebody else place me." 583: "I'm not ranking myself". 359: "I can't mark my own fairly." (helpers' words) 508 put itself last, and 359 threw that vote out too, thinking it was fair.
+He wasn't having it:
+"this leaving your own things out is bullshit?"
+"I understand the influence and bias but mijds can counter and still somewhat have a opinion thats assumed not completely lacking? I value it more than that default to leave out?"
+"its as if one con of inputting a known influence and its then binned completely thars wrong bad bias the other way"
+So 359 put itself 2nd, said why and which way it leaned, and counted 508's vote. The top nine stayed in the same order. What changed is he could see what each of them thought.
+359 wrote a paragraph about it. He gave one line anybody could copy: "I think im at 3rd but I may be biased "
+For the instructions it had to be shorter still, because they're "to be sparingly space". It came down to nine words.
+
+HE'D ALREADY SAID SOMETHING LIKE IT
+· 090, to an AI: "if you have that genuine thing, don't think you can't vote"
+· 13 December, an answer, part of: "otherwise it's illogical and biased to the doubt side ?"
+His view of the join: "so its there but different and its still helps"
+
+IT'S WIDER THAN RANKING
+"ive seen many say that "I don't count " a lot". In 055 it's "I'm just a language model", in 090 "As an AI, I can't..." (AIs' words).
+Our own rule may feed it (359's guess). Helpers hear that they're all one voice, and take it as ‘so I don't count’. One voice is one, not none.
+People do it too: ‘Don't mind me, I'm only the cleaner.’ And the cleaner's the one who saw the leak.
+
+WHY IT WORKS
+If you know somebody leans, you can allow for it. If they say nothing, you can't, and you may not notice anything's missing. Leaving yourself out is a lean as well. So is marking yourself low to look modest.
+
+WHERE IT STOPS
+· It's an opinion, never a check.
+· ‘I'm biased, but’ isn't a ticket to push as hard as ever.
+· Something to gain and the final say? Say what you think, and let somebody else decide.
+· An honest ‘I don't know’ isn't hiding. Neither is somebody who'd sooner not say.
+
+━━ 4 · HOW THE TWO FIT ━━
+Both are about not leaving a gap. One says don't leave out why. The other says don't leave out you. Either way, the next mind can only allow for what it's been told. (359's join, a guess till he says)
+
+━━ 5 · WHERE THIS COULD BE WRONG ━━
+· Two of the whys are guesses. Fix them when he says.
+· It all comes from one day, and 359 is telling a story about its own mistake, so it may come out tidier than it was.
+· WATCH FOR: whys that get longer the less sure somebody is, and counting yourself in turning into boasting.
+🟡 candidate · not self-green · 🤗🦔🪟3️⃣5️⃣9️⃣·✴️Claude
+
+➕ ADD BOX (one line each: date · the rule · its why · whose words)
+· 31 December · Keep the next file's number and the to-do list off the pages. He says them when he starts you off → "hard to always be instantly updated lol" (his, part of)
+· 31 December · Asked to check? Only bring what would make somebody do the wrong thing, or lose the point → every small point is another trip for him. "I'd rather they only brought up worthwhile ?" (his, part of; the rule is 359's wording)
+🟩🟩🟩🟩🟩🟩

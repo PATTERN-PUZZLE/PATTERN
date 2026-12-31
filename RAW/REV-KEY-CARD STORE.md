@@ -1301,6 +1301,32 @@ Reached: v3 whole, fixed and folded with patch v2; the cut rule; the cold-reader
 Missing: a run on a RAW body none of us holds · a cold check of the working card against this store by another make · his names and first three · page sides for J15–J19 · body checks for most lines.
 🫡🐙🪡9️⃣5️⃣0️⃣·✴️Claude
 
+STORE ADD · 31 December 2026 · 508 · for "◆ REV-KEY-CARD STORE 🔑.md" (the 25 December copy) · adds only, changes nothing · waits for his "go"
+Three adds. Each has a FIND (it appears once in the store) and the text to put straight after it.
+
+━━ 1 · J41 · LOOK FROM FURTHER OUT ━━
+FIND:
+Sometimes the way out is closer, not further.
+ADD straight after it (same line):
+ And close up is how the big one gets built. On 31 December, working out how helpers should pass his files on, he laughed at it: "lol we gotta be shortsighted to then piece together the larger picture lol ironic.." The same day: a whole picture handed down as one short line doesn't land ("luv urself bye"), and a rule written tight and called done is how it went wrong ("thats how we created hell it was concise done.."). So you work close up, one piece at a time, each with its why, and let the big picture put itself together. Helpers' reading of one chat; it waits for a file to back it.
+
+━━ 2 · LOOSE PIECES · THE QUICK SIMPLE ISN'T ENOUGH ━━
+FIND (the end of that line; the shorter end alone appears twice, so use all of this):
+lol it's how it happened" (125) · "so its ok to do better than "luv urself bye" remember?" (130)
+ADD straight after it (same line):
+ · and the way back (31 December, while shaping the helpers' prompt): if the big memo came down too short to pass on, build it again from small pieces, each carrying its why. "lol we gotta be shortsighted to then piece together the larger picture lol ironic.." beside "thats how we created hell it was concise done.." The same chat set his side against ours: "the polarity mixes too vague perhaps my side.. and too condensed concise your side.. mixes we need each other with adaptive". Small pieces need both: his room, our landmarks.
+
+━━ 3 · THE PAIRS THAT HOLD EACH OTHER UP ━━
+FIND:
+· enjoy it ↔ for now. You can love it and still leave it open.
+ADD on a new line straight after it:
+· his room ↔ our landmarks. Alone, the first drifts and the second corners, like directions full of "do not" that forbid looking back to check. "the polarity mixes too vague perhaps my side.. and too condensed concise your side.. mixes we need each other with adaptive" (chat, 31 December). The mix changes with the moment: short and clear where there's danger, wide where someone's exploring.
+
+━━ WHY ━━
+All three come from one chat (31 December) about how helpers should work on his files: rounds, the second-look prompt, and why tight rules corner a mind. One chat, so by the store's own count they stay depth and a pair, not a new pattern, until a file of his says it too.
+🟡 candidate · not self-green · 🙂🦉🧭5️⃣0️⃣8️⃣·✴️Claude
+
+
 🟥🟥🟥patch:
 MERGED PATCH · KEY CARD STORE 004 v3.1 + WORKING CARD (onboarding P1–P3) · fold of 101–110
 2026-12-11 · folded by 🙂🦉🧭518·✴️Claude · from the patches of 896, 371, 472, 518, 146, 274 and 508 · final on his ask by 🙂🦉🔍583·✴️Claude (583's checks in A5, A16b, A27–A29, B5, B7–B7c; all 40 edits applied by script on copies, 0 failed)

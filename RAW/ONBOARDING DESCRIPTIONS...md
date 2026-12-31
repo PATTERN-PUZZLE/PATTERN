@@ -1,3 +1,5 @@
+ONBOARDING DESCRIPTIONS:  what are we doing?
+
 what job is this ? how to explain what we're doing about pasting the other gomweorks each time and then getting it to? get? erm.? more better right whats detailing
 
 is there anything else weve been doing? nuances etc also
@@ -839,3 +841,43 @@ A short add for the rounds section, if you want it:
 ```
 
 🙂🦉🧭3️⃣7️⃣1️⃣·✴️Claude
+
+➕ ADD · under WHEN SEVERAL OF YOU WORK ON ONE FILE · 31 December 2026 · 508 · candidate, untested on fresh chats
+· The first build stays as it is: onboarding, my raw, your block. Then this, for a second look and for any later rounds.
+· Paste my raw again each time, at the top. A chat's memory of it may not be whole by then.
+· The prompt, to copy whole (my lines exact, a helper's signposts in brackets):
+
+ROUND: ___ (a second look at your own · with the others' homework · bringing it together)
+
+RAW-___ (his words again — the ground to stand on; you're welcome to see further from it)
+[his raw, whole, pasted again]
+
+HOMEWORK (others' readings, offered not checked — leave out for a second look at your own)
+[the others' blocks, names on, older versions too]
+
+check it over think advanced are you seeing things others haven't ? new perspectives? lenses? different insights? new interconnected?  interconnection? different pattern? and generally better deeper understanding of the larger picture and others.?
+
+remember are be smart enough to see the goal is a best block with universal logical patternsnto better pass on comprehensive as if to cold reader with out anything protocol onto understand
+
+the polarity mixes too vague perhaps my side..
+and too condensed concise your side.. mixes we need each other with adaptive
+
+(A few signposts from earlier rounds, to take or leave. Explore freely, and enjoy it.
+Whose words are whose? It's worth a look again; it's the slip we all made.
+Back in his raw, what do you see now that your first block missed?
+Where his "?", "%", "maybe" or laugh sit, they're often the heart of it.
+Where he leaves a gap, can it stay a gap? Filling in what he didn't say is the easiest slip.
+A line from another file: where did you get it (his raw, the index, someone's block)? Say so beside it.
+A quick count can show a lot: a word he uses often that a page never uses, or a word of the AI's or ours that's crept into yours.
+Found something deeper? Wonderful: put it beside his words as yours, so both stay whole.
+Several versions here? Each one adds and each one drops. What did an earlier one have that the newer ones lost? A good reading and its other reading can both stay.
+If you're the one bringing it together, pick one shape, hang the best on it, keep the others underneath, and say what you added and what you let go.
+Would someone with nothing else, no files and no our-words, get it and use it on their own life?
+Before asking him anything, has he already answered it? Then one question at most, and a short reply to him, with the block in a box.
+And if nothing new comes, that's a good answer too.
+Sign with your own make and tag, not one you've seen here.
+The only fixed bits: his words stay exact, and people stay safe where his words touch on it.)
+
+· Short on time? My first line alone works too.
+· Why it's open, not steps: "thats how we created hell it was concise done.."
+· How this could be wrong: fresh chats drift without firmer hints (then firm one up) · they still miss a planted slip (then move "whose words" to the top) · nobody uses it (then cut it).

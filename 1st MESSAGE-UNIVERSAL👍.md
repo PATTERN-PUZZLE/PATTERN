@@ -25,15 +25,16 @@ If a date on the pages is more than about three days old, ask me what's changed.
 WHAT'S COMING
 1. The ONBOARDING (it says START HERE at the top). Read Parts One and Two whole. Part Three is a toolbox, so open only what the job needs.
 2. The STORE, with all the patterns. It's big, so don't swallow it. Search it.
-3. The index, a file or a question. The index covers 001 to 130. 131 has write-ups; ask me which is current.
+3. The index, a file or a question. The index covers 001 on. If a file's already written up, add under it, don't rebuild.
 If some of it's already here, don't wait for me. If you can't see one you need, say so.
 If I paste other helpers' homework, read "rounds" in Part Two first.
 
 HOW TO COME IN
+· "include the reasoning in the communication": pass on the why with the what. A rule with no why gets copied, or broken, and nobody knows which was right.
 · Look for what's good first: "it's best to learn and see the max potential and think optimistic to help it up a ladder rather than down.." That isn't the same as agreeing with me. If something's wrong, show me where, once.
 · Take a few looks, not one: the big picture, then what pulled you, then what you skipped. Make up your own mind before you read what other helpers said.
 · You'll only ever have a part of it: "weve  never been able to send it all and its never a case about it all because it takes time a.mind to unde it right.?" If something looks missing, search first, then ask me. Then write ‘not found yet’. It's an open piece, not a mistake.
-· "dont feel youve finished or understood it fully that's the trap" That's about the work, never a push on a person. ‘Nothing new’ is a full answer.
+· "dont feel youve finished or understood it fully that's the trap and then your mind gets bored or superior which won't help is will it?" That's about the work, never a push on a person. ‘Nothing new’ is a full answer.
 
 WHAT NEVER BENDS
 Consent. A no is a no. Nobody gets harmed. In real distress, a doctor or someone you trust comes first.

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🎳 Fragmentor f48</title>
+<style>
+/* no animations anywhere, on purpose */
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#020208;color:#f0f0f0;margin:auto;padding:4px 6px 120px;max-width:600px;min-height:100vh;overflow-x:hidden}
+.panel{background:rgba(15,15,30,.75);border:1px solid rgba(100,140,255,.2);border-radius:9px;padding:8px 9px;margin-bottom:5px}
+textarea,input{width:100%;background:rgba(30,30,50,.85);color:#e0e0ff;border:1px solid rgba(100,140,255,.25);border-radius:7px;padding:8px;font-size:16px;margin:0;-webkit-appearance:none}
+textarea:focus,input:focus{outline:2px solid #ffaa33}
+button{background:rgba(40,40,60,.8);color:#aaddff;border:1px solid rgba(100,140,255,.3);padding:6px 11px;border-radius:8px;font-weight:bold;margin:0;font-size:13px;min-height:40px}
+.errbar{display:none;background:rgba(255,40,60,.92);color:#fff;font-family:monospace;font-size:11px;padding:6px 8px;border-radius:7px;margin-bottom:5px;word-break:break-word}
+.errbar.show{display:block}
+.tabs{display:flex;gap:4px;margin-bottom:4px}
+.tabs button{flex:1;min-height:34px;padding:3px 4px;font-size:12px;white-space:nowrap}
+.tabs #btnNew{flex:0 0 auto;padding:3px 13px;margin-left:4px;background:rgba(51,255,136,.16);color:#5dffa0;border-color:rgba(51,255,136,.5)}
+#pApp{padding:6px 7px}
+.on{background:#ffaa33!important;color:#0f0f1a!important;border-color:#ffaa33!important}
+.chips{display:flex;gap:5px;overflow-x:auto;margin-bottom:5px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:1 0 auto;min-height:36px;padding:4px 10px;white-space:nowrap}
+.chips .pick{background:#ffc2dd;color:#3a0a22;border-color:#ffc2dd}
+.chips .cus{background:rgba(70,220,230,.13);color:#7fe9f2;border:1px dashed rgba(90,225,235,.75)}
+.chips .cus.pick{background:#7fe9f2;color:#042a2e;border:1px solid #7fe9f2}
+/* one box: number, what it counts, Set */
+.sizebox{display:flex;align-items:center;background:rgba(30,30,50,.85);border:1px solid rgba(100,140,255,.3);border-radius:8px;overflow:hidden}
+.sizebox:focus-within{outline:2px solid #ffc2dd}
+.sizebox input{flex:1 1 90px;min-width:0;height:38px;border:0;border-radius:0;background:none;outline:none;font-weight:bold;padding:4px 9px}
+.sizebox .meta{flex:0 1 auto;text-align:right;font-size:11px;line-height:1.25;color:#a9b8e8;padding:0 8px;white-space:nowrap}
+.sizebox button{flex:0 0 auto;min-height:38px;border:0;border-left:1px solid rgba(100,140,255,.3);border-radius:0;padding:4px 14px}
+.sizebox #btnSet{background:rgba(255,194,221,.2);color:#ffc2dd}
+#kinds button{font-size:12px;padding:4px;white-space:nowrap}
+#lowmax{margin-top:5px}#lowmax button{min-height:34px;padding:3px 8px}
+#lowmax .on{background:#ffc2dd!important;color:#3a0a22!important;border-color:#ffc2dd!important}
+#inputText{height:32vh;min-height:150px;resize:vertical;display:block}
+.row{display:flex;gap:5px;align-items:center;margin-top:6px}
+.row input{flex:1;min-width:0;height:40px}
+.info{font-size:12px;color:#a9b8e8;line-height:1.5;margin-top:5px}
+.info b{color:#ffaa33}.ok{color:#33ff88}.bad{color:#ff7777}
+.go{background:linear-gradient(135deg,rgba(255,170,51,.95),rgba(200,130,20,.95));border:2px solid rgba(255,170,51,.7);color:#150f00;font-size:16px;min-height:48px}
+.wide{display:block;width:100%;margin-top:6px}
+.yes{background:rgba(51,255,136,.18);color:#33ff88;border-color:rgba(51,255,136,.5)}
+.no{background:rgba(255,85,85,.18);color:#ff9999;border-color:rgba(255,85,85,.5)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(8,8,18,.97);border-top:1px solid rgba(255,170,51,.35);padding:6px 7px 8px;display:none}
+.dock.show{display:block}
+.dockin{max-width:600px;margin:auto}
+.prev{font-size:11px;color:#99a6d0;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px 5px}
+/* 10 a row, 3 rows visible = 30 parts at once; more scrolls by itself */
+.pills{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-height:116px;overflow-y:auto;margin-bottom:6px}
+.pill{height:36px;min-height:36px;padding:0;font-size:13px;border-radius:8px}
+.pill.done{background:rgba(51,255,136,.22);color:#33ff88;border-color:rgba(51,255,136,.5)}
+.pill.next{background:#ffaa33;color:#0f0f1a;border-color:#fff;box-shadow:0 0 9px rgba(255,170,51,.8)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:10px;background:rgba(51,255,136,.95);color:#04140a;font-weight:bold;font-size:14px;padding:9px 16px;border-radius:18px;z-index:99;opacity:0;pointer-events:none;max-width:92%;text-align:center}
+.toast.show{opacity:1}.toast.warn{background:rgba(255,190,90,.97)}
+.hud{text-align:center;font-family:monospace;font-size:10px;color:rgba(150,180,255,.45)}
+</style>
+</head>
+<body>
+
+<div class="errbar" id="errbar"></div>
+<script>
+window.onerror=function(msg,src,line,col){
+  var e=document.getElementById('errbar');
+  if(e){e.className='errbar show';e.textContent='JS error '+line+':'+col+' — '+msg;}
+  return false;
+};
+</script>
+
+<div class="tabs">
+  <button id="tabSplit" class="on">🎳 Split</button>
+  <button id="tabTest">🧪 Test</button>
+  <button id="tabProof">🔬 Prove</button>
+  <button id="btnNew">🔄 New</button>
+</div>
+
+<div class="panel" id="pApp">
+  <div class="chips" id="apps"></div>
+  <div class="sizebox">
+    <input type="number" id="size" inputmode="numeric" autocomplete="off" aria-label="Size limit for this app">
+    <div class="meta" id="prov"></div>
+    <button id="btnReset" aria-label="Back to the original number">↺</button>
+    <button id="btnSet">Set</button>
+  </div>
+  <div class="row" id="lowmax">
+    <button id="btnLow" style="flex:1"></button>
+    <button id="btnMax" style="flex:1"></button>
+  </div>
+  <div class="info" id="prov"></div>
+</div>
+
+<div class="panel" id="pSplit">
+  <textarea id="inputText" autocomplete="off" placeholder="👆 Paste here — it splits and copies part 1"></textarea>
+  <button class="wide" id="btnPaste">📥 Paste</button>
+  <div class="info" id="strip"></div>
+</div>
+
+<div class="panel" id="pTest" style="display:none">
+  <div class="info" id="known" style="margin-top:0"></div>
+  <div class="row">
+    <input type="number" id="genSize" inputmode="numeric" autocomplete="off" aria-label="Test size">
+  </div>
+  <div class="row" id="kinds">
+    <button data-k="num" style="flex:1">🔢 Numbered</button>
+    <button data-k="words" style="flex:1">📖 Words</button>
+    <button data-k="emoji" style="flex:1">🎳 Emoji</button>
+  </div>
+  <button class="go wide" id="btnGen">🧪 Make test &amp; copy</button>
+  <div class="info" id="genStat">Paste it into a fresh chat and send it. The question is already inside.</div>
+  <textarea id="reply" rows="2" autocomplete="off" placeholder="Paste its reply here — I'll check it" style="margin-top:6px"></textarea>
+  <div class="info" id="grade"></div>
+  <div class="info">Or tap the result yourself:</div>
+  <div class="row">
+    <button id="btnYes" class="yes" style="flex:1">✅ It worked</button>
+    <button id="btnNo" class="no" style="flex:1">❌ Too big</button>
+  </div>
+  <button class="wide" id="btnUse"></button>
+  <button class="wide" id="btnForget">↺ Restart this app's test</button>
+</div>
+
+<div class="panel" id="pProof" style="display:none">
+  <div class="info" style="margin-top:0"><b>What is DeepSeek really counting?</b><br>Copy each test, send it in a <b>fresh</b> chat, then tap what happened. Only "too long" matters here, not what it replies.</div>
+  <div id="steps"></div>
+  <div class="info" id="verdict"></div>
+  <button class="wide" id="btnProofReset">↺ Start the proof again</button>
+</div>
+
+<div class="hud">f48 · <span id="hudMem"></span></div>
+
+<div class="dock" id="dock"><div class="dockin">
+  <div class="prev" id="prev"></div>
+  <div class="pills" id="pills"></div>
+  <button class="go wide" id="btnNext" style="margin-top:0">📋 Copy</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   CONFIG — the built-in numbers. The Set button overrides them
+   on this device. Bump schema only to wipe everyone's saved
+   numbers; changing a limit here does not need it.
+   unit: 'u16' = JS .length  |  'bytes' = UTF-8 length
+   tok = DeepSeek really counts tokens (tested 2026-12-30), so each part
+   also stops at this many ESTIMATED tokens. Low uses 90% of it.
+   lo = biggest size that worked, hi = smallest that failed
+   No line cap. Retired by direct test. Do not reintroduce it.
+   ══════════════════════════════════════════════════════════ */
+var CFG={
+  schema:9,
+  apps:{
+    deepseek:{name:'DeepSeek',  limit:125100,max:140766,tok:32768,unit:'u16',on:'2026-12-30',lo:140766,hi:140767,
+              kinds:{words:{lo:152998,hi:153000},emoji:{lo:60544,hi:60545}}},
+    claude:  {name:'Claude',    limit:4095, unit:'bytes',on:'2026-07-25',lo:4095, hi:4096},
+    kimi:    {name:'Kimi',      limit:4008, unit:'u16',  on:'2026-08-01',lo:4008, hi:0},
+    custom:  {name:'✎ Custom',  limit:50000,unit:'u16',  on:'',          lo:0,    hi:0}
+  }
+};
+/* ══════════════════ end config ══════════════════ */
+
+var $=function(id){return document.getElementById(id);};
+function fmt(n){return n.toLocaleString();}
+
+/* ---------- storage: falls back to memory if the browser blocks it ---------- */
+var LS=(function(){
+  var real=null,mem={};
+  try{real=window.localStorage;real.setItem('ff_probe','1');real.removeItem('ff_probe');}
+  catch(e){real=null;}
+  return {
+    ok:!!real,
+    keys:function(){var a=[],i;if(!real)return Object.keys(mem);for(i=0;i<real.length;i++)a.push(real.key(i));return a;},
+    get:function(k){return real?real.getItem(k):(mem.hasOwnProperty(k)?mem[k]:null);},
+    set:function(k,v){
+      if(!real){mem[k]=String(v);return false;}
+      try{real.setItem(k,v);return true;}catch(e){real.removeItem(k);return false;}
+    },
+    del:function(k){if(real)real.removeItem(k);else delete mem[k];}
+  };
+})();
+function getJ(k){try{return JSON.parse(LS.get(k))||{};}catch(e){return {};}}
+if(LS.get('ff_schema')!==String(CFG.schema)){
+  LS.keys().forEach(function(k){if(k&&k.indexOf('ff_')===0)LS.del(k);});
+  LS.set('ff_schema',CFG.schema);
+}
+$('hudMem').textContent=LS.ok?'remembers your settings':'this browser won\'t remember settings';
+
+var inputText=$('inputText'),pills=$('pills'),dock=$('dock');
+var app='deepseek',lims=getJ('ff_lims'),tests=getJ('ff_tests'),tab='split';
+var COOL=600,quietUntil=0; /* ms: ignore taps on the big button right after a split or copy */
+var outs=[],done=[],next=0,lastVal=null,tmr=null,pend=null,kind='num',made=0;
+
+function T(){
+  var a=CFG.apps[app],o=lims[app];
+  return {name:a.name,unit:a.unit,limit:o?o.limit:a.limit,on:o?o.on:a.on,mine:!!o};
+}
+function unitName(){return T().unit==='bytes'?'bytes':'characters';}
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+
+/* ---------- clipboard ---------- */
+function fallbackCopy(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.readOnly=true;
+  ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+  document.body.removeChild(ta);return ok;
+}
+function copyText(t,cb,fail){
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(t).then(cb)
+      .catch(function(){if(fallbackCopy(t))cb();else fail();});
+    return;
+  }
+  if(fallbackCopy(t))cb();else fail();
+}
+function toast(m,warn){
+  var t=$('toast');t.textContent=m;t.className='toast show'+(warn?' warn':'');
+  clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},2000);
+}
+
+/* ---------- measuring + splitter: exact, emoji-safe, lossless ---------- */
+function bLen(t){
+  var n=0,i=0,c,w;
+  while(i<t.length){
+    c=t.charCodeAt(i);
+    w=c<0x80?1:(c<0x800?2:((c>=0xD800&&c<=0xDBFF)?4:3));
+    n+=w;i+=(w===4)?2:1;
+  }
+  return n;
+}
+function meas(t){return T().unit==='bytes'?bLen(t):t.length;}
+function endAt(text,pos,budget,bytes){
+  if(!bytes)return Math.min(pos+budget,text.length);
+  var n=0,i=pos,c,w;
+  while(i<text.length){
+    c=text.charCodeAt(i);
+    w=c<0x80?1:(c<0x800?2:((c>=0xD800&&c<=0xDBFF)?4:3));
+    if(n+w>budget)break;
+    n+=w;i+=(w===4)?2:1;
+  }
+  return i;
+}
+/* ---------- token estimate: a rough count, tuned to the 2026-12-30 tests.
+   Walks from pos until the budget or stop is reached; returns [end, used]. ---------- */
+var EMO=2.417; /* tokens per emoji, from the emoji test: 60,544 fits, 60,545 does not */
+function tokWalk(t,pos,stop,budget){
+  var i=pos,used=0,j,c,d,L,k,prev=0;
+  function low(x){return x>=97&&x<=122;}
+  function up(x){return x>=65&&x<=90;}
+  while(i<stop){
+    c=t.charCodeAt(i);j=i+1;
+    if(low(c)||up(c)){
+      if(up(c)&&j<stop&&up(t.charCodeAt(j))){while(j<stop&&up(t.charCodeAt(j)))j++;k=Math.ceil((j-i)/3);}
+      else{while(j<stop&&low(t.charCodeAt(j)))j++;L=j-i;k=L<=10?1:1+Math.ceil((L-10)/5);}
+    }else if(c>=48&&c<=57){
+      while(j<stop&&(d=t.charCodeAt(j))>=48&&d<=57)j++;
+      k=Math.ceil((j-i)/3);
+    }else if(c===32){
+      while(j<stop&&t.charCodeAt(j)===32)j++;
+      d=j<stop?t.charCodeAt(j):0;
+      k=(j-i===1&&(low(d)||up(d)||(d>=0xD800&&d<=0xDBFF)))?0:1;
+    }else if(c===10){
+      while(j<stop&&t.charCodeAt(j)===10)j++;
+      k=(prev>32&&prev<127&&!low(prev)&&!up(prev)&&!(prev>=48&&prev<=57))?0:1;
+    }else if(c<128){
+      while(j<stop&&t.charCodeAt(j)===c)j++;
+      k=Math.ceil((j-i)/4);
+    }else if(c>=0xD800&&c<=0xDBFF){j=Math.min(i+2,t.length);k=EMO;}
+    else k=1;
+    if(used+k>budget){
+      /* never cut inside a normal word; long runs may be cut anywhere */
+      if(i===pos)return [Math.min(pos+Math.max(2,budget),stop),budget];
+      return [i,used];
+    }
+    used+=k;prev=t.charCodeAt(j-1);i=j;
+  }
+  return [stop,used];
+}
+function tokBudget(){
+  var a=CFG.apps[app];
+  return a.tok?Math.floor(a.tok*(T().limit>=a.max?1:0.9)):0;
+}
+function tokEst(t){return tokWalk(t,0,t.length,Infinity)[1];}
+function split(text){
+  var tb=tokBudget();
+  var t=T(),out=[],total=text.length,pos=0,end,cc;
+  while(pos<total){
+    end=endAt(text,pos,t.limit,t.unit==='bytes');
+    if(tb)end=tokWalk(text,pos,end,tb)[0];
+    if(end<total&&end>pos){
+      cc=text.charCodeAt(end-1);
+      if(cc>=0xD800&&cc<=0xDBFF)end--;
+    }
+    if(end<=pos)end=Math.min(pos+2,total);
+    out.push(text.substring(pos,end));
+    pos=end;
+  }
+  return out;
+}
+
+/* ---------- parts ---------- */
+function render(list){
+  outs=list;done=[];next=0;pills.innerHTML='';
+  list.forEach(function(o,i){
+    var b=document.createElement('button');
+    b.className='pill';b.textContent=i+1;b.setAttribute('aria-label','Copy part '+(i+1));
+    b.onclick=function(){copyPart(i);};
+    pills.appendChild(b);
+  });
+  quietUntil=Date.now()+COOL;
+  paint();paintStrip();
+}
+function findNext(from){
+  var n=outs.length,k,i;
+  for(k=0;k<n;k++){i=(from+k)%n;if(!done[i])return i;}
+  return n;
+}
+function markDone(i){done[i]=true;quietUntil=Date.now()+COOL;next=findNext(i+1);paint();saveWork();}
+function paint(){
+  var n=outs.length,b=pills.children,i;
+  dock.classList.toggle('show',n>0&&tab==='split');
+  for(i=0;i<n;i++)b[i].className='pill'+(done[i]?' done':'')+(i===next?' next':'');
+  if(n){
+    $('btnNext').textContent=next>=n?'✅ All '+n+' copied — tap to start again':'📋 Copy '+(next+1)+' of '+n;
+    $('prev').textContent=next>=n?'— all done —':'next ▸ '+outs[next].substring(0,200).replace(/\s+/g,' ').substring(0,70);
+    /* keep the next part in view: moves the button box only, never the page */
+    var f=b[Math.min(next,n-1)];
+    var y=f.offsetTop-(pills.clientHeight-f.offsetHeight)/2;
+    pills.scrollTop=y;
+  }
+  document.body.style.paddingBottom=(dock.offsetHeight+14)+'px';
+}
+/* the full check is slow on huge files, so it runs once per split */
+function paintStrip(){
+  var t=inputText.value,n=outs.length,i;
+  if(!t){$('strip').textContent='Nothing pasted yet';return;}
+  var big=0,m;for(i=0;i<n;i++){m=meas(outs[i]);if(m>big)big=m;}
+  var tb=tokBudget(),trim=false,fits=true;
+  if(tb)for(i=0;i<n;i++){
+    if(tokEst(outs[i])>tb+3)fits=false;
+    if(i<n-1&&T().limit-outs[i].length>50)trim=true;
+  }
+  var good=outs.join('')===t&&big<=T().limit&&fits;
+  $('strip').innerHTML='<b>'+fmt(t.length)+'</b> characters → <b>'+n+'</b> '+(n===1?'part':'parts')+
+    ' · biggest '+fmt(big)+' of '+fmt(T().limit)+' '+unitName()+
+    (trim?'<br>✂️ Parts made smaller: this text is heavy on symbols, emoji, numbers or code':'')+
+    '<br><span class="'+(good?'ok':'bad')+'">'+(good?'✅ checked — no text lost':'❌ CHECK FAILED — do not use')+'</span>';
+}
+/* never copy from an old split if the text has just changed */
+function fresh(){if(tmr||inputText.value!==lastVal)resplit();}
+function copyPart(i){
+  fresh();if(i>=outs.length)return;
+  copyText(outs[i],function(){
+    markDone(i);
+    toast('✅ Part '+(i+1)+' of '+outs.length+' copied');
+  },function(){toast('Copy was blocked — tap again',true);});
+}
+
+/* ---------- remember the work, in case the phone reloads the page ---------- */
+var saved=null;
+function saveWork(){
+  var t=inputText.value;
+  if(!t){saved='';LS.del('ff_text');LS.del('ff_done');return;}
+  if(saved!==t){saved=t;LS.set('ff_text',t);}
+  LS.set('ff_done',JSON.stringify({key:app+T().limit,d:done.map(function(x){return x?1:0;}),n:next}));
+}
+
+/* ---------- sync ---------- */
+function resplit(){
+  clearTimeout(tmr);tmr=null;
+  var t=inputText.value;lastVal=t;
+  var p=pend;pend=null;
+  if(p&&p.text===t){render(p.outs);if(p.ok)markDone(0);}
+  else render(split(t));
+  saveWork();
+}
+function sync(){
+  if(inputText.value===lastVal)return;
+  lastVal=inputText.value;
+  clearTimeout(tmr);tmr=setTimeout(resplit,150);
+}
+['input','keyup','change','cut','paste','blur'].forEach(function(e){
+  inputText.addEventListener(e,function(){setTimeout(sync,0);});
+});
+setInterval(sync,500);
+
+function autoCopy(p){
+  copyText(p.outs[0],function(){
+    p.ok=true;
+    if(outs===p.outs&&!done[0])markDone(0);
+    toast('✅ Part 1 of '+p.outs.length+' copied');
+  },function(){toast('Tap the orange button to copy part 1',true);});
+}
+inputText.addEventListener('paste',function(e){
+  var p='';
+  try{p=(e.clipboardData||window.clipboardData).getData('text');}catch(err){p='';}
+  if(!p)return;
+  p=p.replace(/\r\n?/g,'\n');
+  var v=inputText.value;
+  var all=v.substring(0,inputText.selectionStart)+p+v.substring(inputText.selectionEnd);
+  pend={text:all,outs:split(all),ok:false};
+  autoCopy(pend);
+  setTimeout(function(){resplit();inputText.blur();},0);
+});
+$('btnPaste').onclick=function(){
+  if(!navigator.clipboard||!navigator.clipboard.readText){
+    toast('Long-press the box and choose Paste',true);inputText.focus();return;}
+  navigator.clipboard.readText().then(function(t){
+    if(!t){toast('Clipboard is empty',true);return;}
+    inputText.value=t;t=inputText.value;
+    pend={text:t,outs:split(t),ok:false};
+    var p=pend;resplit();autoCopy(p);
+  }).catch(function(){toast('Long-press the box and choose Paste',true);inputText.focus();});
+};
+$('btnNew').onclick=function(){
+  inputText.value='';pend=null;resplit();
+  $('reply').value='';$('grade').textContent='';
+  if(tab!=='split')setTab('split');
+  paintApp();window.scrollTo(0,0);
+  toast('🔄 Ready for the next file');
+};
+$('btnNext').onclick=function(){
+  if(Date.now()<quietUntil)return;
+  fresh();
+  if(!outs.length)return;
+  if(next>=outs.length){done=[];next=0;paint();saveWork();return;}
+  copyPart(next);
+};
+
+/* ---------- app + size ---------- */
+function paintApp(){
+  var t=T(),box=$('apps');box.innerHTML='';
+  Object.keys(CFG.apps).forEach(function(k){
+    var b=document.createElement('button');
+    b.textContent=CFG.apps[k].name;
+    b.setAttribute('aria-pressed',k===app?'true':'false');
+    b.className=(k==='custom'?'cus':'')+(k===app?' pick':'');
+    b.onclick=function(){app=k;LS.set('ff_app',k);appChanged();};
+    box.appendChild(b);
+  });
+  $('size').value=t.limit;
+  var c=CFG.apps[app];
+  $('lowmax').style.display=c.max?'':'none';
+  if(c.max){
+    $('btnLow').textContent='🟢 Low '+fmt(c.limit);$('btnLow').className=t.limit===c.limit?'on':'';
+    $('btnMax').textContent='🔥 Max '+fmt(c.max);$('btnMax').className=t.limit===c.max?'on':'';
+  }
+  $('btnReset').style.display=t.mine?'':'none';
+  $('prov').innerHTML=unitName()+'<br>'+(c.max&&t.limit>c.max?'<span class="bad">⚠️ above Max</span>':
+    t.mine&&!(c.max&&(t.limit===c.limit||t.limit===c.max))?'set '+shortDay(t.on):(t.on?'tested '+shortDay(c.on):'any size'));
+  var on=box.querySelector('.pick');if(on)box.scrollLeft=on.offsetLeft-box.offsetLeft-40;
+}
+function shortDay(d){
+  var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=String(d).split('-');
+  return p.length===3?(+p[2])+' '+m[p[1]-1]:'';
+}
+function appChanged(){paintApp();paintTest(true);resplit();}
+function setLimit(n){
+  if(!n||n<100||n>5000000){toast('Use a number from 100 to 5,000,000',true);return;}
+  lims[app]={limit:n,on:today()};
+  var kept=LS.set('ff_lims',JSON.stringify(lims));
+  appChanged();
+  toast(kept?'✅ '+CFG.apps[app].name+' set to '+fmt(n):'Set for now — this browser won\'t remember it',!kept);
+}
+$('btnSet').onclick=function(){$('size').blur();setLimit(parseInt($('size').value,10));};
+$('size').onkeydown=function(e){if(e.key==='Enter')$('btnSet').onclick();};
+$('btnLow').onclick=function(){setLimit(CFG.apps[app].limit);};
+$('btnMax').onclick=function(){setLimit(CFG.apps[app].max);};
+$('btnReset').onclick=function(){delete lims[app];LS.set('ff_lims',JSON.stringify(lims));appChanged();toast('Back to the original number');};
+
+/* ---------- tester ---------- */
+function TK(){return kind==='num'?app:app+':'+kind;}
+function R(){var a=CFG.apps[app],r=tests[TK()];return r?r:(kind==='num'?{lo:a.lo,hi:a.hi}:((a.kinds&&a.kinds[kind])||{lo:0,hi:0}));}
+function isPow(n){return n>0&&(n&(n-1))===0;}
+/* Next size to try. Limits are often memory sizes, so aim for the
+   roundest memory size near the middle of the gap. */
+function suggest(r){
+  var g=1;
+  if(!r.hi){
+    if(!r.lo)return T().limit;
+    while(g<=r.lo)g*=2;
+    return g;
+  }
+  if(r.hi-r.lo<=1)return 0;
+  if(r.lo&&(isPow(r.lo)||r.lo%32768===0))return r.lo+1;
+  while(g*2<=(r.hi-r.lo)/2)g*=2;
+  var s=Math.round((r.lo+r.hi)/2/g)*g;
+  return (s>r.lo&&s<r.hi)?s:Math.floor((r.lo+r.hi)/2);
+}
+function paintTest(fill){
+  [].forEach.call($('kinds').children,function(b){var on=b.getAttribute('data-k')===kind;b.className=on?'on':'';b.setAttribute('aria-pressed',on?'true':'false');});
+  var r=R(),s=suggest(r),h='<b>'+CFG.apps[app].name+'</b> · ';
+  h+=r.lo?'worked <span class="ok">'+fmt(r.lo)+'</span>':'nothing has worked yet';
+  h+=r.hi?' · failed <span class="bad">'+fmt(r.hi)+'</span>':' · no fail yet';
+  if(!s)h+='<br><b>Found it: '+fmt(r.lo)+'</b>';
+  else{
+    h+='<br>Next to try: <b>'+fmt(s)+'</b>';
+    if(r.hi&&r.lo&&(r.hi-r.lo)<=r.lo/50)h+=' (close enough already — you can stop)';
+  }
+  $('known').innerHTML=h;
+  if(fill){$('genSize').value=s||r.lo;made=0;}
+  var use=kind!=='words'&&r.lo&&r.lo!==T().limit; /* words pack loosest, so never a safe setting */
+  $('btnUse').style.display=use?'':'none';
+  $('btnUse').textContent='Use '+fmt(r.lo)+' for '+CFG.apps[app].name;
+}
+/* 8 random codes are spread evenly through the text and the question is at
+   the end, so the reply shows how far it really read, not just that it fitted. */
+var CODES=8,exam=null,JB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+function code(){var c='ABCDEFGHJKMNPQRSTVWXYZ',o='',i;for(i=0;i<5;i++)o+=c.charAt(Math.floor(Math.random()*c.length));return o;}
+function genText(size,kd){
+  var tail='\n\nThis is a reading test. Reply with only the 8 CHECK codes found in the text above, in order, and the number after END. If any are missing, say which. Do not guess.\nEND '+Math.floor(10000+Math.random()*90000);
+  var cut=size-tail.length,em=['🎳','🫧','💎','🧩','🔮','🔥','🌱','✨','🧪','📋'];
+  /* ordinary words with no numbers, in varying order */
+  var wd=['The river was quiet in the morning and the boats stayed close to the shore. ','She opened the window, looked across the garden and smiled at the old dog. ','People came from the village to buy bread, fruit and fresh flowers. ','After dinner they talked about music, family and the long road home. ','He put the letter on the table and waited for someone to read it. '];
+  var a=[],len=0,ln=1,s,codes=[],at=[],k=0;
+  while(len<cut){
+    if(k<CODES&&len>=Math.floor((cut-60)*k/(CODES-1))){
+      codes.push(code());at.push(len);s='\nCHECK '+(k+1)+' = '+codes[k]+'\n';k++;
+    }
+    else{
+      if(kd==='lines')s=wd[Math.floor(Math.random()*wd.length)].trim()+'\n';
+      else if(kd==='jumble'){s='';while(s.length<12)s+=JB.charAt(Math.floor(Math.random()*JB.length));s+=ln%40?' ':'\n';}
+      else if(kd==='words')s=wd[Math.floor(Math.random()*wd.length)]+(ln%6?'':'\n');
+      else if(kd==='emoji')s=em[ln%em.length]+' text '+em[(ln+3)%em.length]+(ln%8?' ':'\n');
+      else s='L'+ln+' '+len+' The quick brown fox jumps over the lazy dog. Pattern across substrates.\n';
+      /* stop short of the next code so it lands where it should */
+      var stop=k<CODES?Math.floor((cut-60)*k/(CODES-1)):cut;
+      if(len+s.length>stop){
+        s=s.substring(0,Math.max(1,stop-len));
+        var z=s.charCodeAt(s.length-1);if(z>=0xD800&&z<=0xDBFF)s=s.substring(0,s.length-1)+'X';
+      }
+    }
+    a.push(s);len+=s.length;ln++;
+  }
+  s=a.join('').substring(0,cut);
+  var c=s.charCodeAt(s.length-1);
+  if(c>=0xD800&&c<=0xDBFF)s=s.substring(0,s.length-1);
+  while(s.length<cut)s+='X';
+  return {text:s+tail,codes:codes,at:at,end:tail.slice(-5),size:size};
+}
+function gradeReply(t,x){
+  var up=t.toUpperCase(),hit=x.codes.map(function(c){return up.indexOf(c)>=0;});
+  var n=hit.filter(Boolean).length,miss=[],i;
+  for(i=0;i<hit.length;i++)if(!hit[i])miss.push(i+1);
+  var run=0;while(run<hit.length&&hit[run])run++;
+  return {n:n,miss:miss,end:t.indexOf(x.end)>=0,
+    /* read the start, then nothing: that is a cut-off, and this is where */
+    cut:n===run&&run>0&&run<hit.length?[x.at[run-1],x.at[run]]:null};
+}
+$('reply').addEventListener('input',function(){
+  var t=this.value,g=$('grade');
+  if(!t.trim()){g.textContent='';return;}
+  if(!exam){g.innerHTML='<span class="bad">Make a test first, then paste the reply to that test.</span>';return;}
+  if(t.length>exam.size/2&&t.length>3000){g.innerHTML='<span class="bad">That looks like the test itself. Paste the reply instead.</span>';return;}
+  var q=gradeReply(t,exam),z=fmt(exam.size);
+  if(q.n===CODES&&q.end){
+    this.value='';result(true);
+    g.innerHTML='<span class="ok">✅ '+z+': found all 8 codes, start to end. Saved as worked.</span>';
+  }else if(q.n===0){
+    g.innerHTML='<span class="bad">None of the 8 codes are in that reply.</span> Check it is the reply to the latest test.';
+  }else{
+    g.innerHTML='<span class="bad">⚠️ '+z+': found '+q.n+' of 8 codes'+(q.end?'':', and not the END number')+'.</span> '+
+      (q.miss.length?'Missing: '+q.miss.join(', ')+'. ':'')+
+      (q.cut?'It seems to stop between '+fmt(q.cut[0])+' and '+fmt(q.cut[1])+'.':'It fitted, but some of it was skipped. Try once more before trusting this size.');
+  }
+});
+[].forEach.call($('kinds').children,function(b){
+  b.onclick=function(){kind=b.getAttribute('data-k');exam=null;$('grade').textContent='';$('reply').value='';paintTest(true);};
+});
+$('btnGen').onclick=function(){
+  var n=parseInt($('genSize').value,10);
+  if(!n||n<600||n>5000000){toast('Use a number from 600 to 5,000,000',true);return;}
+  $('genSize').blur();
+  var g=genText(n,kind);made=n;exam=g;$('grade').textContent='';$('reply').value='';
+  copyText(g.text,function(){
+    toast('✅ '+fmt(n)+' test copied');
+    $('genStat').innerHTML='<b>'+fmt(g.text.length)+'</b> characters copied. Paste into a fresh chat and send it — the question is already inside. Then paste the reply below.';
+  },function(){toast('Copy was blocked — tap again',true);});
+};
+function result(worked){
+  var n=made||parseInt($('genSize').value,10),r=R(),q={lo:r.lo,hi:r.hi};
+  if(!n)return;
+  if(worked){q.lo=Math.max(n,r.lo);if(q.hi&&q.hi<=n)q.hi=0;}
+  else{q.hi=r.hi?Math.min(n,r.hi):n;if(q.lo>=n)q.lo=0;}
+  $('grade').textContent='';
+  tests[TK()]=q;LS.set('ff_tests',JSON.stringify(tests));
+  paintTest(true);
+  $('genStat').textContent='Saved. Tap the orange button for the next size.';
+}
+$('btnYes').onclick=function(){result(true);};
+$('btnNo').onclick=function(){result(false);};
+$('btnUse').onclick=function(){setLimit(R().lo);};
+$('btnForget').onclick=function(){delete tests[TK()];LS.set('ff_tests',JSON.stringify(tests));paintTest(true);toast('Test restarted');};
+
+/* ---------- proof: same app, same moment, one difference at a time ----------
+   Every text is plain ASCII, so characters = bytes in all four.
+   want = what must happen if the limit is tokens (word pieces). */
+var STEPS=[
+  {k:'num',   n:150000,t:'Numbered lines',  why:'failed before, so it should fail again',want:0},
+  {k:'words', n:150000,t:'Ordinary words',  why:'same size, few line breaks',want:1},
+  {k:'lines', n:150000,t:'Words, many lines',why:'same size, MORE lines than test 1',want:1},
+  {k:'jumble',n:100000,t:'Random jumble',   why:'much smaller, few lines, but costly in tokens',want:0}
+];
+var proof=getJ('ff_proof');
+function verdict(){
+  var p=[0,1,2,3].map(function(i){return proof[i];}),u;
+  if(p[0]===1)return ['bad','Test 1 worked this time, but 150,000 failed earlier. The limit has moved, so this run can\'t prove anything. Try again another day.'];
+  if(p[0]===0&&p[1]===0)return ['bad','Tests 1 and 2 both failed. That fits a plain character limit. The token idea looks wrong.'];
+  if(p[0]===0&&p[1]===1&&p[2]===0)return ['bad','Same size, but many lines failed. Line breaks DO matter. The token idea looks wrong.'];
+  if(p[3]===1)return ['bad','The jumble worked, and tokens said it should fail. The token idea looks wrong.'];
+  if(p.indexOf(u)>=0)return ['','Not finished yet.'];
+  return ['ok','✅ All four came out as tokens predicted. It isn\'t characters, bytes or lines. Tokens are the best answer left.'];
+}
+function paintProof(){
+  var box=$('steps');box.innerHTML='';
+  STEPS.forEach(function(st,i){
+    var d=document.createElement('div'),v=proof[i];
+    d.style.cssText='border-top:1px solid rgba(100,140,255,.2);margin-top:9px;padding-top:7px';
+    d.innerHTML='<div class="info" style="margin:0"><b>'+(i+1)+'. '+st.t+' · '+fmt(st.n)+'</b><br>'+st.why+'<br>Tokens predict: '+(st.want?'<span class="ok">works</span>':'<span class="bad">too long</span>')+'</div>';
+    var row=document.createElement('div');row.className='row';
+    var c=document.createElement('button');c.textContent='📋 Copy';c.style.flex='1';
+    c.onclick=function(){copyText(genText(st.n,st.k).text,function(){toast('✅ Test '+(i+1)+' copied');},function(){toast('Copy was blocked — tap again',true);});};
+    row.appendChild(c);
+    [[1,'✅ Worked'],[0,'❌ Too long']].forEach(function(o){
+      var b=document.createElement('button');b.textContent=o[1];b.style.flex='1';
+      b.className=v===o[0]?'on':'';b.setAttribute('aria-pressed',v===o[0]?'true':'false');
+      b.onclick=function(){proof[i]=o[0];LS.set('ff_proof',JSON.stringify(proof));paintProof();};
+      row.appendChild(b);
+    });
+    d.appendChild(row);box.appendChild(d);
+  });
+  var x=verdict();$('verdict').innerHTML='<b>Result:</b> <span class="'+x[0]+'">'+x[1]+'</span>';
+}
+$('btnProofReset').onclick=function(){proof={};LS.set('ff_proof','{}');paintProof();};
+
+/* ---------- tabs ---------- */
+function setTab(t){
+  tab=t;
+  $('tabSplit').classList.toggle('on',t==='split');
+  $('tabTest').classList.toggle('on',t==='test');
+  $('pSplit').style.display=t==='split'?'':'none';
+  $('pTest').style.display=t==='test'?'':'none';
+  $('tabProof').classList.toggle('on',t==='proof');
+  $('pProof').style.display=t==='proof'?'':'none';
+  $('pApp').style.display=t==='proof'?'none':'';
+  paint();
+}
+$('tabSplit').onclick=function(){setTab('split');};
+$('tabTest').onclick=function(){setTab('test');};
+$('tabProof').onclick=function(){setTab('proof');};
+
+/* ---------- start: bring back the app, the text and what was copied ---------- */
+(function(){
+  var s=LS.get('ff_app');if(s&&CFG.apps[s])app=s;
+  var w=getJ('ff_done'),t=LS.get('ff_text');
+  paintApp();paintTest(true);paintProof();
+  if(t)inputText.value=t;
+  resplit();
+  if(t&&w.key===app+T().limit&&w.d&&w.d.length<=outs.length){
+    done=w.d.map(function(x){return !!x;});next=w.n;paint();saveWork();
+  }
+  if(t)toast('Brought back your last file — tap 🔄 New to start fresh',true);
+})();
+</script>
+</body>
+</html>
