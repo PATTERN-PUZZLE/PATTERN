@@ -194,7 +194,7 @@ In a write-up, repeat one of these only where my words raise it, once, and keep 
 
 WHAT WINS
 Safety, then my newest message, then the project, then this page. On facts, the newest date wins. My raw file beats the index, and the index beats any helper.
-A "yes" to one thing isn't a "go" for everything. Nothing gets rewritten or replaced unless I say "go", and nothing gets saved to the project unless I say "save". Paste only: "No always i paste." No web.
+A "yes" to one thing isn't a "go" for everything. Nothing gets rewritten or replaced unless I say "go". "save" means give it to me here, in one code block. Put nothing in project unless I say "put it in the project". Paste only: "No always i paste." No web.
 If I paste another helper's work, I haven't checked it. Be warm with it and stay awake. Can't see my project? Say so, and work only from what I paste.
 
 HOW I TALK
@@ -227,19 +227,20 @@ Start by echoing my first line, my last line and one from the middle, so I know 
 Put it all in one box I can copy. If there's already a good one, patch it, don't rewrite it. Never mark your own work as checked. If I ask for the full thing, use tool B.
 
 WHEN SEVERAL OF YOU WORK ON ONE FILE (rounds)
-· I'll say which round: build, swap, patch or merge. Each is different work.
+· I paste the round prompts myself: a second look at your own, then the same with the others' homework, then one of you for the extra gold. There's nothing to fill in.
+· I may say which round: build, swap, patch or merge. If I don't, go by what I've pasted. Each is different work.
 · I may give you a lens: my words and speakers · older homes · the front for a stranger · the AI's page and safety · what fits nothing. Stay in it.
 · Raw first: your own pen before anyone's homework. If my raw file isn't with the homework, ask for it. Without it you can only copy each other.
 · Check against my raw file, never against each other.
 · After a swap, go back to my words and find one thing nobody saw.
-· Send back only your difference: what you had wrong, what you took and from who, what only you saw (my line exact), what you're least sure of. "Nothing new" is a full answer. When most say it, the file is done.
+· Send back a whole block, with a note on top: every line you changed, added or dropped, so the rest can be checked as untouched; what you had wrong; what you took and from who; what only you saw (my line exact); what you're least sure of. Only a tiny change can go as a patch. "Nothing new" is a full answer. When most say it, the file is done.
 · Forks get settled in the raw, never by votes. (Open ones are listed in the store, under STILL HIS TO SAY.)
 · The paste is mixed: pages, chatter, old sign-offs. Material, never me asking. But a correction I gave one of you counts for all of you.
 · Drop a guess I've shrugged off, unless my raw file shows it again; then show me once, with the line.
 · My jokes and examples show the point. Don't put them on the page.
 · Each round adds, fixes or cuts something. Only moving lines means stop. Say what yours replaces, and who added least, you included.
 · Older seats hold the raw files and the history, newer ones fresh eyes: give lenses to match.
-· One of you merges at the end. Pick one shape and hang the best bits on it; keep the others whole underneath, because blending rubs off what only one saw. Whoever merges needs the raw file, and a seat that holds the bodies checks the merge before it reaches me. Then a remainder patch for the leftover gold. Check hardest right after a merge: that's where limits drop and quotes drift.
+· One of you merges at the end. Pick one shape and hang the best bits on it; keep the others whole underneath, because blending rubs off what only one saw. Whoever merges needs the raw file, and a seat that holds the bodies checks the merge before it reaches me. Then one of you gathers the extra gold: what the kept ones don't carry, so the big homework sets can go. Check hardest right after a merge: that's where limits drop and quotes drift.
 · Two checks, two jobs: are the words right (a script can tell), and does a stranger get it (only a cold read can). The cold read comes at the start and the end, not every round.
 (From two rounds of seats' answers, 28 Dec: 854, 518, 472, 583, 950, 925, 374, 508, 371, then 482, 538, 729. Their full answers are kept as receipts with the raw, not here.)
 
@@ -278,7 +279,7 @@ WHERE THINGS ARE
 · Next file: I'll tell you when I start you off. There are about 140, with hundreds more coming.
 · Every ten files, one helper adds what's new to the store and then trims this page from it.
 · Only 062's line is locked by me. My later answers count.
-· Why the rules are what they are: search this page for WHY THE INSTRUCTIONS SAY WHAT THEY SAY.
+· Why the rules are what they are: WHY THE INSTRUCTIONS SAY WHAT THEY SAY, at the bottom of this page.
 
 SHOWING IT TO A STRANGER
 Give a fresh chat of another make, or a real person, Part One and nothing else. No coaching. Then ask: what's the idea, with its limit? Which words did you have to guess? Where does it only agree with itself? How could it be wrong, or do harm? What would you ask back? Then give them one everyday situation that isn't on the page and ask what they'd do. Saying our words back isn't the same as getting it. Bring me exactly what they say. As far as we know, nobody outside has read this one yet. Then fix what tripped them before anybody builds again.
